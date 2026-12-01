@@ -1,0 +1,199 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ART",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "The big-bang rollout to 2,500+ producers is planned for October 22, 2026, which is 52 days after the Work Assignment Term end date of August 31, 2026, and 99 days after the baseline Go-Live end date of July 15, 2026. No amendment or extension to the Work Assignment Term is documented in the sources. (ART - Work Assignment, EMS - Milestones, ALT - Watchlist Summary)",
+            "condition": "If the rollout proceeds without a formal amendment to the Work Assignment Term and SOW dates.",
+            "consequence": "The project may operate outside contractual coverage, creating ambiguity in scope, payment terms, liability, and support obligations, and may expose both parties to contractual disputes or unplanned cost absorption."
+          },
+          "category": "Schedule overrun and contractual misalignment",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish formal Work Assignment amendment with revised Term end date, milestone dates, and payment schedule before rollout completion.",
+          "contingencyCorrectiveAction": "Upon discovery of contractual dispute or payment rejection, escalate to SVP level and engage legal counsel within 48 hours to negotiate retrospective amendment.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "30-Oct-2026",
+          "status": "Open",
+          "reasoning": "The rollout is already occurring 52 days after the Work Assignment Term end with no documented amendment, making the likelihood very likely. The impact is high because operating outside contractual terms creates legal, financial, and operational risk."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "The Hypercare milestone baseline end date is August 31, 2026, and the big-bang rollout to 2,500+ producers is planned for October 22, 2026, which is 52 days after the Hypercare baseline end. The Work Assignment specifies Hypercare as dedicated post-go-live support for four weeks after Go-Live, but no extension or amendment is documented. (EMS - Milestones, ART - Work Assignment, ALT - Watchlist Summary)",
+            "condition": "If the rollout encounters production issues requiring incident resolution and user support.",
+            "consequence": "The project may lack formal Hypercare coverage during the rollout period, delaying incident response, increasing user dissatisfaction, and requiring unplanned support effort outside the contracted scope."
+          },
+          "category": "Support coverage gap",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Define Hypercare extension scope, SLA targets, and resource allocation through formal SOW amendment before rollout completion.",
+          "contingencyCorrectiveAction": "If critical incident occurs during rollout without formal Hypercare coverage, activate emergency support team and escalate to client SVP within 24 hours to authorize extended support.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "30-Oct-2026",
+          "status": "Open",
+          "reasoning": "The rollout is occurring 52 days after Hypercare baseline end with no documented extension, making the likelihood likely. The impact is high because the absence of formal support coverage during a mass rollout increases the risk of delayed incident response."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The Producer Portal application is fully deployed to Production, and Premera planned to send registration emails to 2,500+ producers on October 22, 2026 using a big-bang rollout approach. ALT flags that if an issue is encountered during the mass producer onboarding, the rollout may need to be rolled back and remediated. The rollout status is awaited as of October 23, 2026. (ALT - Watchlist Summary)",
+            "condition": "If the big-bang rollout to 2,500+ producers encounters a critical issue during mass onboarding.",
+            "consequence": "The rollout may need to be rolled back, requiring remediation effort, delaying full production adoption, and potentially impacting user confidence and client satisfaction."
+          },
+          "category": "Production rollback",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct daily rollout status reviews with client PO and IT validation team to detect issues within first 48 hours of mass onboarding.",
+          "contingencyCorrectiveAction": "If critical defect affects 10% or more producers during onboarding, initiate rollback to pre-deployment state and activate remediation sprint within 24 hours.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "The rollout has been planned and executed with status awaited, and ALT explicitly flags rollback risk, making the likelihood possible. The impact is high because a rollback would delay production adoption and require unplanned remediation effort."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "The resolved Data Hub API integration risk description states that performance and NFR issues will only become visible after integration. The end-to-end registration process was tested with 11 users on October 22, 2026, and all checks passed. The big-bang rollout to 2,500+ producers represents a 227x scale increase from the testing baseline. (EMS - Risk, ALT - Watchlist Summary)",
+            "condition": "If the production system experiences load from 2,500+ concurrent or near-concurrent user registrations during the big-bang rollout.",
+            "consequence": "Performance degradation, system slowdowns, or NFR failures may surface, causing user registration failures, rollback requirements, and reputational damage."
+          },
+          "category": "Performance and scalability",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Monitor Data Hub API response time, throughput, and error rate hourly during first 72 hours of rollout using Application Insights and Dynatrace.",
+          "contingencyCorrectiveAction": "Should API response time exceed 5 seconds or error rate breach 5%, throttle registration email batches and engage Azure support for infrastructure scaling within 4 hours.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "27-Oct-2026",
+          "status": "Open",
+          "reasoning": "The 227x scale increase from testing to rollout and the explicit NFR visibility gap noted in the resolved risk description make the likelihood possible. The impact is high because performance or NFR failures during a mass rollout would require rollback and remediation."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "The scope change risk has been open since June 29, 2026, with 14 scope changes already absorbed equivalent to 0.75–1 sprint of additional effort. The mitigation plan states mitigation needs to be arrived, and the mitigation status is Assessed, but no mitigation actions or ETA are defined. The risk has been open for 116 days as of October 23, 2026. (EMS - Risk, ALT - Watchlist Summary)",
+            "condition": "If further scope additions are requested during or after the production rollout without a formal change control process.",
+            "consequence": "Additional unplanned effort may be absorbed, impacting post-production support capacity, delaying enhancements, and eroding margin without formal change request approval or budget adjustment."
+          },
+          "category": "Overdue mitigation",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement formal change control gate requiring client PO approval and impact assessment for all post-rollout scope additions before sprint planning.",
+          "contingencyCorrectiveAction": "When scope addition request arrives without formal approval, defer to next sprint and escalate to client Engagement Manager for change request authorization and budget review.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The risk has been open for 116 days with no mitigation progress, and 14 scope changes have already been absorbed, making the likelihood likely. The impact is medium because further scope additions would consume support capacity and margin."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "EMS milestone data reports all 7 milestones as Yet to Start with no actual start or end dates, while ALT reports production deployment complete and big-bang rollout planned for October 22, 2026. EMS project stage is Build + SIT, while ALT reports production rollout. No RAG, EQ, SLA, KPI, or finance actuals are recorded in EMS. (EMS - Milestones, EMS - Project Details, EMS - RAG, EMS - EQ, EMS - SLA, EMS - KPI, EMS - Finance, ALT - Watchlist Summary)",
+            "condition": "If EMS data continues to lag actual project progress and health indicators are not captured.",
+            "consequence": "Stakeholders may lack accurate status visibility, preventing early detection of emerging risks, delaying escalation of issues, and hindering proactive decision-making for post-production support and enhancements."
+          },
+          "category": "Data quality and reporting gap",
+          "probability": "Very Likely",
+          "impact": "Medium",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish weekly EMS data update checkpoint with milestone actuals, RAG status, and finance actuals entry before governance meeting preparation.",
+          "contingencyCorrectiveAction": "Upon discovery of critical status misrepresentation in governance meeting, issue immediate correction memo and mandate daily EMS updates until data lag is resolved.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The severe data lag and absence of RAG, EQ, SLA, KPI, and finance data make the likelihood very likely. The impact is medium because the data gap hinders proactive risk management but does not directly cause production failure."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "The Work Assignment specifies a $650,000 fixed-price contract with milestone-based invoicing across 7 milestones. No invoice status, payment status, or finance actuals are recorded in EMS. The Work Assignment Term ended August 31, 2026, and the rollout is occurring October 22, 2026, which is 52 days after Term end, with no amendment documented. (ART - Work Assignment, EMS - Finance, ALT - Watchlist Summary)",
+            "condition": "If milestone completion dates and payment triggers are ambiguous due to the schedule overrun and lack of amendment.",
+            "consequence": "Invoicing and payment may be delayed or disputed, impacting cash flow, creating financial uncertainty, and requiring retrospective contract negotiation to align payment terms with actual delivery dates."
+          },
+          "category": "Billing and payment ambiguity",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Align milestone completion dates with actual delivery dates through Work Assignment amendment and submit outstanding invoices before November 15, 2026.",
+          "contingencyCorrectiveAction": "If client disputes milestone payment due to date misalignment, escalate to Ascendion SVP Sales and client SVP Group Markets for retrospective contract negotiation within 5 business days.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "08-Nov-2026",
+          "status": "Open",
+          "reasoning": "The absence of finance actuals, the 52-day schedule overrun past the Work Assignment Term end, and the lack of documented amendment make the likelihood likely. The impact is medium because payment delays create financial uncertainty."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "The project team consists of 9 members, including 2 Ascenders who cover Scrum Master, Architect, Development, Functional Testing, and Regression Testing roles. The offshore count is 0, indicating an onshore or nearshore team. The BA role is marked as NA. (EMS - Resource, EMS - Project Details)",
+            "condition": "If one or both Ascenders become unavailable during the post-rollout period or for post-production enhancements.",
+            "consequence": "Critical roles may lack coverage, delaying incident response, defect resolution, and enhancement delivery, and increasing the risk of knowledge loss."
+          },
+          "category": "Key-person dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct knowledge transfer sessions and document architecture, code review checklist, and test strategy before November 15, 2026 to enable role backup.",
+          "contingencyCorrectiveAction": "When Ascender becomes unavailable, reallocate Scrum Master and Testing responsibilities to existing team members and engage Ascendion bench architect for interim coverage within 3 business days.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "The concentration of multiple critical roles in 2 Ascenders and the small team size make the likelihood possible. The impact is medium because the absence of one or both Ascenders would delay incident response and enhancements."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Customer and Relationship",
+          "riskDescription": {
+            "context": "The big-bang rollout to 2,500+ producers was planned for October 22, 2026, and the ALT Watchlist Summary dated October 23, 2026 states status is awaited. No rollout outcome, issue escalation, or follow-up action is recorded in the sources. (ALT - Watchlist Summary)",
+            "condition": "If the rollout outcome is not communicated or escalated within a reasonable timeframe after the planned rollout date.",
+            "consequence": "Stakeholders may lack visibility into rollout success or failure, delaying issue escalation, preventing proactive remediation, and hindering decision-making for next steps."
+          },
+          "category": "Outcome visibility gap",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish daily rollout status update to client PO and Ascendion Engagement Manager with registration success rate and incident count for first 5 business days.",
+          "contingencyCorrectiveAction": "If rollout status remains unreported 48 hours after planned date, escalate to client SVP Group Markets and request immediate status briefing and issue triage meeting.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "The rollout was planned for October 22, 2026, and the ALT date is October 23, 2026 with status still awaited, making the likelihood likely. The impact is medium because the outcome visibility gap delays issue escalation and decision-making."
+        }
+      ]
+    }
+  ]
+}
