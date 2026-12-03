@@ -1,0 +1,379 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT",
+        "ART"
+      ],
+      "sourcesNotAvailable": [],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Production Rollout Stability",
+          "riskDescription": {
+            "context": "The application was deployed to production and a single-day, big-bang registration email was planned for over two thousand producers simultaneously (ALT - Key Triggers). Only eleven users completed the end-to-end registration process in pre-rollout validation, and the status of mass producer onboarding remains awaited (ALT - Key Triggers). No rollback runbook or phased fallback approach is documented in the available artifacts (ART - WSR).",
+            "condition": "",
+            "consequence": "Thousands of producers would be unable to access the portal, damaging client confidence in the solution, triggering escalation to executive stakeholders, and potentially requiring a formal incident response that extends well beyond the planned hypercare window."
+          },
+          "category": "Operational/Support",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish phased rollout validation checkpoints with defined thresholds before proceeding to full-scale producer onboarding.",
+          "contingencyCorrectiveAction": "Upon detection of authentication or infrastructure failures affecting more than five percent of onboarding attempts, immediately halt mass registration, activate rollback procedures, and escalate to executive stakeholders within two hours.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "15-Oct-2026",
+          "status": "Open",
+          "reasoning": "The gap between eleven validated users and a simultaneous rollout to thousands of producers is a significant untested scale jump, and no rollback plan is documented. A similar-project pattern shows that big-bang deployments without phased validation carry a high probability of surfacing issues at scale, and the ALT watchlist placement confirms active concern."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Unresolved Security Vulnerabilities",
+          "riskDescription": {
+            "context": "Static analysis and software composition scans have identified eighty-six unresolved vulnerabilities including several rated critical and a large number rated high, all attributed to the base container image (ART - WSR). Penetration testing has not yet commenced and its scheduling decision remains pending approval (ART - WSR). The SOW requires security testing to be completed before go-live (ART - SOW Terms).",
+            "condition": "",
+            "consequence": "Exploitation of an unpatched vulnerability in a healthcare portal handling producer and book-of-business data could result in unauthorized data access, regulatory exposure, and reputational damage to the client, potentially triggering contractual liability under the engagement."
+          },
+          "category": "Security/Compliance",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement immediate container base image upgrade to patched version and complete penetration testing before November fifteen.",
+          "contingencyCorrectiveAction": "If critical CVE exploitation is detected in production, immediately isolate affected components, activate incident response team, notify client security officer within one hour, and deploy emergency patches within twenty-four hours.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "Unresolved critical and high CVEs are confirmed in the latest status report with no closure date, and penetration testing has not started despite production deployment having occurred. A similar-project pattern shows that unresolved scan findings carried into production in healthcare-adjacent engagements consistently escalate to compliance incidents."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Scope Governance",
+          "riskDescription": {
+            "context": "The project has already absorbed a substantial number of scope changes equivalent to nearly a full sprint of additional effort, and the open risk for further scope additions has no mitigation plan defined (EMS - Risk). The change control process requires a change control form, impact assessment, and authorization sign-off before work proceeds, but the existing absorbed changes indicate work was taken on before formal amendment (ART - SOW Terms, ART - WSR). A dual-role entitlement requirement and additional field mapping changes are still pending decision (ART - WSR).",
+            "condition": "",
+            "consequence": "Work performed beyond the contracted scope without a formally approved change order could lead to disputed obligations at the end of the engagement, with the client disputing what is included in the fixed-bid price and the delivery team unable to claim additional compensation for the effort already expended."
+          },
+          "category": "Scope/Change Control",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement mandatory change control approval gate requiring signed change order before any additional scope work commences.",
+          "contingencyCorrectiveAction": "If client disputes scope at engagement close, immediately escalate to portfolio leadership, provide documented evidence of absorbed scope changes, and invoke formal commercial dispute resolution process within five business days.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "The pattern of absorbing scope without a defined mitigation is confirmed in the open risk register, and two specific pending items (dual-role logic and field mapping) are already identified as undecided. A similar-project pattern shows that fixed-bid engagements with repeated uncontrolled scope additions consistently result in contractual disputes at closure."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Client Tool Access for Integration",
+          "riskDescription": {
+            "context": "Access to the client's specific collaboration and storage tools required for the AI agent integration layer has been open as a critical dependency since mid-June with no estimated resolution date (ART - WSR). The AI agent platform is used for a significant portion of development and test case generation tasks, and the integration layer depends on this access being available (ART - WSR).",
+            "condition": "",
+            "consequence": "Manual workarounds would reduce the productivity gains the AI agent platform was expected to deliver, increase the effort required to complete remaining integration and validation tasks, and may leave the integration layer incompletely tested before the hypercare period ends."
+          },
+          "category": "Dependency",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Escalate access provisioning to client executive sponsor and obtain temporary sandbox credentials to enable limited integration testing.",
+          "contingencyCorrectiveAction": "If access remains blocked beyond October thirty, switch to fully manual development workflows, reallocate AI agent tasks to onshore developers, and extend hypercare coverage by two weeks to compensate for reduced productivity.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "30-Oct-2026",
+          "status": "Open",
+          "reasoning": "The dependency has been open and critical since mid-June with no ETA, making continued delay highly plausible. A similar-project pattern confirms that client-side tool provisioning delays with no owner-assigned ETA tend to remain unresolved for extended periods, and the AI agent platform's role in delivery amplifies the impact."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "UAT Stakeholder Availability",
+          "riskDescription": {
+            "context": "UAT had not commenced as of the latest weekly status report, and the SOW places accountability for UAT on the client, requiring the client to nominate UAT stakeholders and ensure their reasonable availability per the agreed timeline (ART - SOW Terms, ART - WSR). No dedicated UAT team or named UAT lead from the client side is confirmed in the available artifacts (ART - WSR).",
+            "condition": "",
+            "consequence": "Without formal UAT sign-off, the engagement cannot close milestone payments tied to UAT completion, and business-specific defects that escaped integration testing may surface during hypercare or after, creating a support burden beyond the contracted stabilization period."
+          },
+          "category": "Customer/Stakeholder",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Secure firm UAT tester commitments with specific timeslots and prioritize critical flows for business owner review before production.",
+          "contingencyCorrectiveAction": "If dedicated UAT team is not available by November first, conduct hybrid UAT with business owners reviewing test results, document acceptance in writing, and defer non-critical test scenarios to hypercare validation with client approval.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "UAT is a client-owned activity with no confirmed team or lead, and the project is already in production deployment. A similar-project pattern shows that absence of a dedicated UAT team in healthcare portal projects consistently leads to delayed sign-off and post-go-live defect escalations."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Data Hub Pending Fields",
+          "riskDescription": {
+            "context": "Confirmation from the Data Hub team on total premium fields required for the book-of-business view remains an open dependency, and support for producer entity search by a specific identifier is also awaited from the same team (ART - WSR). Both items have an estimated resolution date that falls within the active sprint, and the team is dependent on the Data Hub team's continued cooperation for upstream data setup of integration and end-to-end scenarios (ART - WSR).",
+            "condition": "",
+            "consequence": "Incomplete field data in the book-of-business view would prevent full integration test coverage, potentially allowing data accuracy defects to reach production and undermining producer confidence in the portal's data reliability at launch."
+          },
+          "category": "Third-Party",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish escalation path with Data Hub leadership for field confirmation and implement daily coordination calls for data setup.",
+          "contingencyCorrectiveAction": "If Data Hub fields are not delivered by July thirty, deploy book-of-business feature with placeholder data, display clear user notification of pending fields, and schedule incremental release within two weeks of field availability.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "30-Jul-2026",
+          "status": "Open",
+          "reasoning": "The dependency is open with a near-term ETA, and the Data Hub team has previously delivered on similar dependencies, which moderates likelihood. However, the impact is high because incomplete field data directly affects the core book-of-business feature that producers will use at launch."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Contractual Coverage at Engagement Close",
+          "riskDescription": {
+            "context": "The engagement is structured as a fixed-bid contract with a defined not-to-exceed amount and a SOW end date in late November (ART - SOW Terms). The hypercare period is defined as four weeks post go-live, and production deployment occurred in late October (ALT - Key Triggers). Several scope additions have been absorbed without confirmed change order amendments, and the mitigation plan for the scope change risk remains undefined (EMS - Risk, ART - SOW Terms).",
+            "condition": "",
+            "consequence": "The engagement could continue operating without valid contract coverage for the support and remediation effort, leading to disputed obligations, delayed invoice settlement, and potential legal exposure if the client contests the scope of work delivered."
+          },
+          "category": "Contractual",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct formal scope reconciliation with client by November first and obtain signed amendment for absorbed changes before SOW end.",
+          "contingencyCorrectiveAction": "If hypercare extends beyond SOW end date, immediately negotiate time-and-materials extension agreement, document all post-November support activity separately, and escalate to portfolio leadership for commercial resolution within three business days.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The combination of a fixed-bid structure, absorbed scope without formal amendments, and a rollout that may require extended remediation creates a plausible path to contract coverage gaps. A similar-project pattern confirms that fixed-bid engagements with unresolved scope additions frequently surface contractual disputes at closure."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "AI Agent Platform Continuity",
+          "riskDescription": {
+            "context": "The proprietary AI agent platform is used for a significant share of development tasks, test case generation, and backlog creation (ART - WSR). The team has already performed agent refactoring due to tool integration delays, and mock API development was required when upstream dependencies were unavailable (ART - WSR). Access to the client's tools required for the agent integration layer remains blocked (ART - WSR).",
+            "condition": "",
+            "consequence": "Loss of the AI agent platform's productivity contribution would significantly increase the effort required to address post-launch defects or configuration changes during hypercare, potentially exhausting the remaining engagement capacity before stabilization is complete."
+          },
+          "category": "Technical/Architecture",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Document manual workflows for critical tasks and establish pairing sessions for code development to compensate for potential AI tool unavailability.",
+          "contingencyCorrectiveAction": "If AI agent platform becomes unavailable during hypercare, activate manual development workflows, deploy open-source AI alternatives for non-critical tasks, and reallocate onshore developers to high-priority defect resolution within twenty-four hours.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "28-Oct-2026",
+          "status": "Open",
+          "reasoning": "A similar-project pattern shows the same AI agent platform becoming non-functional for extended periods on other engagements, and the current blocked access to client tools for the integration layer creates a live precondition for this failure. The impact is high because the platform underpins a substantial portion of the team's delivery capacity."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Authentication Integration Stability",
+          "riskDescription": {
+            "context": "The super user login via enterprise identity federation was added as a scope change, and the team has noted a need for continued support from the identity provider pipeline if any issues arise (ART - WSR). The Auth0 database connection configuration dependency was only recently closed, and the end-to-end registration process was validated with a small number of users prior to mass rollout (ART - WSR, ALT - Key Triggers).",
+            "condition": "",
+            "consequence": "Authentication failures at scale would prevent producers from completing registration or logging in, directly blocking portal adoption and requiring coordinated troubleshooting across the delivery team and the client's identity infrastructure team during a high-visibility launch period."
+          },
+          "category": "Technical/Architecture",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct load testing of authentication layer with two thousand concurrent users and establish on-call support from client identity team.",
+          "contingencyCorrectiveAction": "When authentication failure rate exceeds three percent during onboarding, immediately throttle registration email distribution, engage client identity infrastructure team, and implement temporary manual registration approval workflow within four hours.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "20-Oct-2026",
+          "status": "Open",
+          "reasoning": "The authentication layer was validated at small scale only, and the identity federation scope addition was recent. The dependency on continued client-side identity team support with no confirmed SLA makes failure under load a plausible scenario, particularly given the big-bang rollout approach."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Knowledge Continuity",
+          "riskDescription": {
+            "context": "All three open risks in the register are owned by a single engineering manager, who is also the sole named owner across the entire engagement (EMS - Risk). No secondary technical lead, backup owner, or knowledge transfer plan is documented in the available artifacts (ART - WSR). The project is entering the hypercare phase, which requires the team to support and stabilize the portal for producers (ART - SOW Terms).",
+            "condition": "",
+            "consequence": "Loss of the single point of technical ownership during the most operationally sensitive phase of the engagement would leave the client without a clear escalation path, delay incident resolution, and risk the delivery team being unable to meet the stabilization commitments defined in the SOW."
+          },
+          "category": "Knowledge Continuity",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Identify backup technical lead and document critical decision workflows and escalation paths before hypercare commencement.",
+          "contingencyCorrectiveAction": "If primary engineering manager becomes unavailable during hypercare, immediately activate backup technical lead, escalate all critical decisions to portfolio leadership, and conduct daily stakeholder briefings until primary owner returns or permanent succession is established.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "22-Oct-2026",
+          "status": "Open",
+          "reasoning": "Single-person ownership concentration across all risks and decisions is confirmed in the register, and the hypercare phase creates a high-consequence window for this gap. A similar-project pattern shows that key-person dependency without documented succession consistently leads to delivery disruption when the individual is unavailable."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Hypercare Scope and Support Boundaries",
+          "riskDescription": {
+            "context": "The SOW defines a four-week stabilization period post go-live and explicitly excludes maintenance and support beyond that period (ART - SOW Terms). The big-bang rollout to thousands of producers may generate a volume of support requests, defect reports, and configuration queries that exceeds what a four-week hypercare window can absorb, particularly if rollback and re-onboarding are required (ALT - Key Triggers, ART - SOW Terms).",
+            "condition": "",
+            "consequence": "The delivery team would be providing support outside the contracted period without agreed coverage, creating disputed obligations and leaving the client without a defined support structure for a portal that thousands of producers depend on."
+          },
+          "category": "Contractual",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Define measurable hypercare exit criteria and establish weekly support volume tracking to identify extension needs early.",
+          "contingencyCorrectiveAction": "If support activity extends beyond four-week hypercare window, negotiate time-and-materials extension agreement with client, document all post-hypercare support separately, and transition to BAU support team with formal handover within five business days.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "The combination of a big-bang rollout, potential rollback scenarios, and a fixed four-week hypercare window creates a plausible path to support activity exceeding the contracted period. A similar-project pattern confirms that hypercare periods on large-scale portal rollouts frequently require extension when mass onboarding issues arise."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R - 012",
+          "subjectArea": "Offshore Team Productivity",
+          "riskDescription": {
+            "context": "Citrix server slowness and timeouts have been reported as an active challenge impacting the offshore team's efforts during the build and integration testing phase (ART - WSR). The offshore team contributes to development, testing, and integration activities that are critical to completing the remaining sprint work and supporting hypercare (ART - WSR).",
+            "condition": "",
+            "consequence": "Degraded offshore team productivity during hypercare would slow defect resolution and configuration changes, increasing the risk that producer-facing issues remain unresolved for longer than the client expects, and potentially requiring onshore resources to absorb additional workload beyond their capacity."
+          },
+          "category": "Environment/Infrastructure",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Provide VDI support coverage during offshore hours and escalate Citrix infrastructure issues to client IT operations team.",
+          "contingencyCorrectiveAction": "If Citrix performance degrades below usable threshold during hypercare, immediately provision alternative remote access solution, reallocate critical defect work to onshore team, and extend offshore team working hours to overlap with onshore support window.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "28-Oct-2026",
+          "status": "Open",
+          "reasoning": "The Citrix issue is an active, confirmed challenge with no documented resolution, and the hypercare phase will require the offshore team to be responsive to production issues. The impact is medium because onshore resources can partially compensate, but the overall team capacity would be reduced."
+        },
+        {
+          "sNo": 13,
+          "riskId": "R - 013",
+          "subjectArea": "Dual-Role Entitlement Requirement",
+          "riskDescription": {
+            "context": "A complex dual-role entitlement requirement, where a user's access is determined by the combination of the user and the agency selected at login, has been raised as a pending decision with no resolution confirmed (ART - WSR). The field mapping for book-of-business UX changes also remains pending confirmation from the Data Hub team (ART - WSR). Both items were identified after the main build phase was substantially complete.",
+            "condition": "",
+            "consequence": "Implementing a significant authorization change during hypercare without formal scope coverage would consume stabilization capacity, introduce regression risk into the live portal, and could result in entitlement defects that expose producers to incorrect data or unauthorized access."
+          },
+          "category": "Scope/Change Control",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Obtain formal client decision on dual-role requirement by October thirty and require signed change order before implementation.",
+          "contingencyCorrectiveAction": "If dual-role entitlement is approved during hypercare without change order, defer implementation to post-hypercare release, document scope addition as out-of-contract work, and escalate commercial impact to portfolio leadership within two business days.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "30-Oct-2026",
+          "status": "Open",
+          "reasoning": "The dual-role requirement is explicitly flagged as pending and undecided, making its formal addition to scope a plausible near-term event. The complexity of the entitlement logic and its late-stage identification make the impact significant even though the likelihood is moderated by the fact that no decision has yet been made."
+        },
+        {
+          "sNo": 14,
+          "riskId": "R - 014",
+          "subjectArea": "Upstream Data Setup for End-to-End Testing",
+          "riskDescription": {
+            "context": "The team has flagged a need for continued client-side support for upstream data setup to enable integration and end-to-end test scenarios, with daily coordination calls established to manage this dependency (ART - WSR). The Data Hub team's cooperation is required for test data creation, and this support is described as ongoing rather than a one-time deliverable (ART - WSR).",
+            "condition": "",
+            "consequence": "Insufficient test data coverage during hypercare would mean that defect fixes and configuration changes cannot be fully validated before being applied to the live portal, increasing the risk of introducing new issues for producers already using the system."
+          },
+          "category": "Dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish RACI matrix with Data Hub team for test data support and prioritize critical-path test scenarios first.",
+          "contingencyCorrectiveAction": "If Data Hub team reduces availability during hypercare, utilize alternative test environments with limited data coverage, execute regression testing on available datasets, and document test coverage gaps for client acceptance before applying fixes to production.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "28-Oct-2026",
+          "status": "Open",
+          "reasoning": "The dependency on ongoing client-side data support is confirmed and active, and the transition to hypercare typically reduces the urgency felt by client-side support teams. A similar-project pattern shows that upstream data dependencies that require daily coordination tend to become less reliable as the project moves past go-live."
+        },
+        {
+          "sNo": 15,
+          "riskId": "R - 015",
+          "subjectArea": "Penetration Testing Completion",
+          "riskDescription": {
+            "context": "Penetration testing had not commenced as of the latest status report, and the decision to split it into two phases remains pending approval (ART - WSR). The SOW includes security testing as a required deliverable, and the prerequisites for penetration testing include all application components being deployed to the acceptance environment and UAT being completed (ART - WSR, ART - SOW Terms).",
+            "condition": "",
+            "consequence": "Operating a healthcare-adjacent producer portal in production without completed penetration testing would leave the client exposed to undiscovered security vulnerabilities and could constitute a gap in the security assurance obligations defined in the SOW, creating compliance and reputational risk for the client."
+          },
+          "category": "Security/Compliance",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Obtain client approval for split-phase penetration testing approach and schedule initial phase before November fifteen.",
+          "contingencyCorrectiveAction": "If penetration testing cannot be completed within engagement timeline, negotiate formal waiver from client security officer, document security assessment gap in writing, and schedule post-hypercare penetration test with separate commercial agreement within thirty days of hypercare close.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "The portal is already in production and penetration testing has not started, with a pending approval decision creating a further delay. The impact is high because the portal handles producer and book-of-business data in a regulated healthcare context, and an incomplete security assessment is a material gap."
+        },
+        {
+          "sNo": 16,
+          "riskId": "R - 016",
+          "subjectArea": "Client Stakeholder Decision Availability",
+          "riskDescription": {
+            "context": "The SOW assumes that the client's product owner or business lead will be available for decision-making authority and that stakeholders will be reasonably available for clarifications and governance meetings (ART - SOW Terms). Several decisions in the decision log remain pending, including the dual-role entitlement approach and book-of-business field mapping, both of which require client input to resolve (ART - WSR).",
+            "condition": "",
+            "consequence": "Unresolved decisions on entitlement logic and field mapping would block the team from completing or validating those features, and the absence of timely client input during hypercare could delay defect resolution and extend the stabilization period beyond the contracted window."
+          },
+          "category": "Customer/Stakeholder",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish decision escalation matrix with defined turnaround times and obtain delegated authority for hypercare decisions before go-live.",
+          "contingencyCorrectiveAction": "If client stakeholders become unavailable during hypercare and decisions remain blocked for more than three business days, escalate to client executive sponsor, defer blocked features to post-hypercare release, and document decision delays as client-side impact to timeline.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "22-Oct-2026",
+          "status": "Open",
+          "reasoning": "Multiple decisions are confirmed as pending in the decision log, and the post-go-live period is a well-known pattern for reduced client stakeholder availability. The impact is medium because the team can continue other hypercare activities while awaiting decisions, but the blocked items carry downstream risk."
+        },
+        {
+          "sNo": 17,
+          "riskId": "R - 017",
+          "subjectArea": "Governance and Process Continuity",
+          "riskDescription": {
+            "context": "The engagement follows a defined governance cadence including monthly program reviews, sprint reviews, and quarterly business reviews aligned to the client's planning calendar (ART - SOW Terms). The project is transitioning from active build into hypercare, a phase that typically has less structured sprint governance and fewer formal ceremonies (ART - WSR, ART - SOW Terms).",
+            "condition": "",
+            "consequence": "Reduced governance visibility during hypercare could allow open risks, pending decisions, and scope boundary questions to go unaddressed until they escalate, reducing the delivery team's ability to manage the engagement to a clean close."
+          },
+          "category": "Governance/Process",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Maintain weekly governance checkpoints during hypercare and track open risks and decisions in formal status reports.",
+          "contingencyCorrectiveAction": "If governance cadence lapses and risks escalate without visibility, immediately reinstate daily status briefings, conduct emergency program review with client leadership, and document all open issues in formal risk register within two business days.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "22-Oct-2026",
+          "status": "Open",
+          "reasoning": "The transition from sprint-based delivery to hypercare is a structural change in governance cadence, and the number of open decisions and risks with no mitigation plans defined makes this a plausible gap. The impact is medium because the issues are manageable if governance is maintained but could compound if oversight lapses."
+        },
+        {
+          "sNo": 18,
+          "riskId": "R - 018",
+          "subjectArea": "Third-Party Links Integration",
+          "riskDescription": {
+            "context": "The portal scope includes links to several third-party systems as identified during discovery (ART - SOW Terms). Integration with systems not identified during discovery is explicitly out of scope, and the SOW notes that required third-party API access and credentials will be provided by the client (ART - SOW Terms). No specific status of third-party link validation is documented in the latest status report (ART - WSR).",
+            "condition": "",
+            "consequence": "A broken third-party link in a live producer portal would degrade the user experience for producers attempting to access commission or reporting tools, and any remediation work required after the hypercare period would fall outside the contracted scope, creating a support gap."
+          },
+          "category": "Third-Party",
+          "probability": "Unlikely",
+          "impact": "Medium",
+          "rag": "Green",
+          "mitigationPreventiveAction": "Validate all third-party system links in production environment and establish monitoring alerts for link availability.",
+          "contingencyCorrectiveAction": "If third-party link fails post-hypercare, provide user notification of temporary unavailability, coordinate with client to restore access, and document remediation as out-of-scope support activity requiring separate commercial agreement if effort exceeds four hours.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "Third-party link stability is a well-known recurring risk for portal integrations, but there is no current signal of instability in the available artifacts. The likelihood is low given that the links were identified and validated during discovery, but the post-go-live period creates a window where changes outside the team's control could occur."
+        }
+      ]
+    }
+  ]
+}
