@@ -1,0 +1,201 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Watchlist",
+      "riskPredictionDate": "23-Oct-2026",
+      "sourcesUsed": [
+        "ART",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [
+        "EMS",
+        "PEER"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Premera is planning to send registration emails to 2,500+ producers on 22 October 2026 using a big-bang rollout approach, with no pilot or phased onboarding stated, following successful end-to-end registration process with 11 users on 10/22 (ALT - Watchlist).",
+            "condition": "If an issue is encountered during the mass producer onboarding on or after 22 October 2026.",
+            "consequence": "The rollout may need to be rolled back and remediated, delaying producer access to the portal and impacting business operations."
+          },
+          "category": "Operational",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish phased rollout plan with pilot cohort of 100 producers before mass onboarding to validate scalability and identify issues early.",
+          "contingencyCorrectiveAction": "Upon detection of critical issue during mass onboarding, immediately halt registration emails, activate rollback to last stable state, and escalate to project board within 2 hours.",
+          "owner": "",
+          "targetDate": "21-Oct-2026",
+          "status": "Open",
+          "reasoning": "The big-bang approach to 2,500+ users with only 11-user validation and no stated pilot increases likelihood of encountering issues at scale. Impact is High because rollback and remediation would delay producer access and disrupt business operations. Likelihood is Possible rather than Likely because IT validation and high-level PO/business validation were completed successfully, and the 11-user test was successful."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Backend unit test coverage is 57% as of PI4 Sprint 3, 23 percentage points below the 80% minimum target stated in the Work Assignment (ART - WSR, week of 22 July).",
+            "condition": "If backend code changes are deployed to production without achieving the 80% coverage target.",
+            "consequence": "Defect leakage to production may increase, requiring post-deployment fixes and impacting portal stability during the mass producer onboarding."
+          },
+          "category": "Operational",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement automated unit test coverage reporting via Jenkins pipeline and mandate 80% coverage gate before each production deployment to prevent defect leakage.",
+          "contingencyCorrectiveAction": "If defect leakage occurs post-deployment, activate hotfix process with priority triage, deploy patch within 24 hours, and notify producers via email of temporary workaround.",
+          "owner": "",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "Backend coverage has been 23 percentage points below target as of 22 July, and the application was deployed to production by 23 October with no stated coverage improvement. Likelihood is Likely because the gap persisted through deployment. Impact is Medium because defect leakage may occur but no production defects are reported yet, and the 11-user test was successful."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Code smells total 190 as of PI4 Sprint 3, including 2 Critical and 80 Major severity issues, with majority due to comments and mocking (ART - WSR, week of 22 July).",
+            "condition": "If the 2 Critical and 80 Major code smells are not remediated before or during the mass producer onboarding.",
+            "consequence": "Code maintainability and stability may degrade, increasing the effort required to diagnose and fix issues encountered during the rollout."
+          },
+          "category": "Operational",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct code review sprint to remediate 2 Critical and 80 Major code smells using SonarQube checklist before next production release.",
+          "contingencyCorrectiveAction": "If code quality issues surface during rollout, allocate dedicated refactoring team to address critical smells within 48 hours and communicate remediation plan to stakeholders.",
+          "owner": "",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "Code smells were present as of 22 July, and the application was deployed to production by 23 October with no stated remediation. Likelihood is Possible because the smells may or may not cause immediate production issues, and the 11-user test was successful. Impact is Medium because code quality issues increase maintenance effort but do not constitute a breach or production failure."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "86 CVEs are detected as of PI4 Sprint 3, including 4 Critical and 82 High severity vulnerabilities, all on the alpine base image (ART - WSR, week of 22 July).",
+            "condition": "If the 4 Critical and 82 High CVEs are not remediated before or during the mass producer onboarding.",
+            "consequence": "The portal may be exposed to security exploits, potentially leading to data breach, regulatory non-compliance, or service disruption during the rollout."
+          },
+          "category": "Operational",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Upgrade alpine base image to latest patched version and validate 4 Critical and 82 High CVEs are resolved via JFrog scan before production rollout.",
+          "contingencyCorrectiveAction": "If security exploit is detected during rollout, immediately isolate affected services, activate incident response plan, and notify CISO within 1 hour for breach assessment.",
+          "owner": "",
+          "targetDate": "31-Oct-2026",
+          "status": "Open",
+          "reasoning": "CVEs were present as of 22 July, and the application was deployed to production by 23 October with no stated remediation. Likelihood is Possible because the vulnerabilities are on the base image and may or may not be exploited, and the 11-user test was successful. Impact is High because security exploits could lead to data breach or regulatory non-compliance."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "The SOW term ended 31 August 2026, yet as of 23 October 2026 the application is deployed to production and the big-bang rollout is planned for 22 October, with no extension or new SOW stated in the sources (ART - Work Assignment; ALT - Watchlist).",
+            "condition": "If the mass producer onboarding proceeds on or after 22 October 2026 without a signed SOW extension or new agreement.",
+            "consequence": "Work performed beyond the SOW term may be unbilled or disputed, and contractual coverage for post-deployment support and issue remediation may be unclear."
+          },
+          "category": "Financial",
+          "probability": "Very Likely",
+          "impact": "Medium",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Secure signed SOW extension or interim contractual arrangement from Premera covering work from 1 September 2026 to stabilization period end by 25 October.",
+          "contingencyCorrectiveAction": "Should SOW extension not be signed by 25 October, halt non-critical work, escalate to commercial leadership, and invoice for work performed to date under Notice to Mobilize.",
+          "owner": "",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "The SOW term ended 31 August 2026, and work is continuing as of 23 October 2026 (52 days beyond SOW end) with no stated extension. Likelihood is Very Likely because the event is already occurring. Impact is Medium because work may be unbilled or disputed, but no financial loss or contractual breach is reported yet."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Six agent-related risks (Single LLM, Tools Integration, Agent Hardening, Agent Learning, Client Template Alignment, Tool/API Invocation Failures, Agent Orchestration) were opened in March 2026 with no ETA stated and no movement reported as of 22 July 2026 (ART - WSR, week of 22 July).",
+            "condition": "If any of these agent-related issues materialize during or after the mass producer onboarding.",
+            "consequence": "Agent-driven automation may underperform or fail, increasing manual effort and delaying issue resolution during the rollout."
+          },
+          "category": "Operational",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct agent performance review with AAVA team to prioritize Single LLM and Tools Integration risks and define remediation roadmap by 29 November.",
+          "contingencyCorrectiveAction": "If agent automation fails during rollout, activate manual fallback process with additional QA resources and notify stakeholders of extended resolution time within 4 hours.",
+          "owner": "",
+          "targetDate": "29-Nov-2026",
+          "status": "Open",
+          "reasoning": "The risks have been open for 7 months with no ETA or movement, indicating low mitigation priority. Likelihood is Possible because the risks may or may not materialize during the rollout, and agent adoption metrics show 42-75% efficiency. Impact is Medium because agent underperformance increases manual effort but does not constitute a breach or production failure."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "No dedicated DevOps resource is planned for the project, with DevOps support provided on-need basis by David from AI Platform Build Claims POD as of 22 July 2026 (ART - WSR, week of 22 July).",
+            "condition": "If a DevOps issue arises during or after the mass producer onboarding on 22 October 2026 and David is unavailable or engaged on another project.",
+            "consequence": "Infrastructure or deployment issues may be delayed in resolution, impacting portal availability and the rollout timeline."
+          },
+          "category": "Operational",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Cross-skill two team members on Azure infrastructure and deployment pipelines to provide backup DevOps coverage by 8 November.",
+          "contingencyCorrectiveAction": "If DevOps issue occurs and David is unavailable, escalate to AI Platform Build Claims POD manager for immediate resource allocation and prioritize operations over project delivery.",
+          "owner": "",
+          "targetDate": "08-Nov-2026",
+          "status": "Open",
+          "reasoning": "The single-person on-need dependency has persisted since at least 22 July, and the application was deployed to production by 23 October with no stated change. Likelihood is Possible because David may or may not be available when needed. Impact is Medium because delayed issue resolution may impact availability but does not constitute a breach or production failure."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "Four scope changes have status Pending or Discussions underway as of 22 July 2026: Export UI & Design (status not stated), DR Strategy (status not stated), BoB DH API (status Pending), Dual Role (status Discussions underway) (ART - WSR, week of 22 July).",
+            "condition": "If these scope changes are not resolved before or during the mass producer onboarding on 22 October 2026.",
+            "consequence": "Deliverable ambiguity may lead to rework, user confusion, or unmet expectations during the rollout."
+          },
+          "category": "Financial",
+          "probability": "Possible",
+          "impact": "Low",
+          "rag": "Green",
+          "mitigationPreventiveAction": "Establish formal scope change approval procedure and resolve four pending scope items via governance meeting with Premera by 1 November.",
+          "contingencyCorrectiveAction": "Should scope ambiguity cause user confusion during rollout, deploy feature toggle to disable affected functionality and communicate workaround to producers via email within 24 hours.",
+          "owner": "",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The scope changes have been pending or under discussion since at least 22 July, and the application was deployed to production by 23 October with no stated resolution. Likelihood is Possible because the changes may or may not cause issues during the rollout. Impact is Low because the changes are minor (Small or Extra Small effort) and do not constitute a breach or production failure."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Three dependencies have ETA 85-105 days past the as-of date of 23 October 2026: DH Integration (ETA 15 July, 100 days past), Total Premium (ETA 30 July, 85 days past), Auth0 Change propagation (ETA 10 July, 105 days past) (ART - WSR, week of 22 July).",
+            "condition": "If any of these dependencies are not fully resolved and issues arise during or after the mass producer onboarding on 22 October 2026.",
+            "consequence": "Data integration or authentication issues may surface during the rollout, requiring urgent remediation and impacting producer access."
+          },
+          "category": "Operational",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate DH Integration, Total Premium, and Auth0 Change propagation are fully resolved via end-to-end regression test with production data by 1 November.",
+          "contingencyCorrectiveAction": "If data or authentication issue surfaces during rollout, revert to synthetic data workaround, engage DH and Auth0 teams for emergency fix within 6 hours, and communicate impact to producers.",
+          "owner": "",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The dependencies have been overdue for 85-105 days, yet the application was deployed to production by 23 October and the 11-user test was successful, suggesting the dependencies were resolved or worked around. Likelihood is Possible because residual issues may or may not surface during the rollout. Impact is Medium because data or authentication issues may impact producer access but do not constitute a breach or production failure."
+        }
+      ]
+    }
+  ]
+}
