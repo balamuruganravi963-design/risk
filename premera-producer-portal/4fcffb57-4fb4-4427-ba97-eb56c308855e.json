@@ -1,0 +1,201 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Producer Portal Development - Phase 1",
+      "projectStatus": "Watchlist",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "ART",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [
+        "EMS",
+        "PEER"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Customer and Relationship",
+          "riskDescription": {
+            "context": "The Producer Portal application is deployed to Production and technically ready for producer onboarding, with E2E registration process completed successfully with 11 users on October 22, 2026. Premera is planning to send registration emails to 2,500+ producers on October 22 using a big-bang rollout approach, with status awaited. (ALT - Watchlist Report)",
+            "condition": "If an issue is encountered during the mass producer onboarding process.",
+            "consequence": "The rollout may need to be rolled back and remediated, delaying full production launch and potentially triggering customer escalation."
+          },
+          "category": "Mass onboarding rollback",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement phased rollout starting with 100 pilot users, validate for 48 hours, then scale in batches of 500 to prevent mass failures.",
+          "contingencyCorrectiveAction": "Upon detection of critical onboarding failure affecting more than 5% of users, activate rollback procedure, notify customer within 2 hours, and switch to manual registration process while root cause is resolved.",
+          "owner": "",
+          "targetDate": "23-Oct-2026",
+          "status": "Open",
+          "reasoning": "The big-bang approach to 2,500+ users without a phased rollout increases the likelihood of encountering issues at scale. While E2E testing with 11 users was successful, this represents less than 0.5% of the target user base, and the absence of a stated mitigation plan and the Watchlist status indicate elevated concern."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "The Work Assignment term is March 1, 2026 to August 31, 2026, with a total contract value of $650,000 across 7 milestone-based payments. Production deployment was completed on October 22, 2026, 52 days after the contract term end, with no extension or amendment documented. (ART - Work Assignment; ALT - Watchlist Report)",
+            "condition": "If the 52 days of work beyond the contract term are not covered by a formal extension or change request.",
+            "consequence": "Effort overrun may remain unbilled or uncovered, eroding margin and creating commercial exposure."
+          },
+          "category": "Work beyond contract coverage",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Initiate formal change request immediately to document work performed from September 1 to October 22, quantify effort, and secure customer approval before Hypercare completion.",
+          "contingencyCorrectiveAction": "If change request is not approved by November 5, escalate to executive sponsor, prepare detailed effort log with 19 scope changes as evidence, and invoke commercial dispute resolution clause within 10 business days.",
+          "owner": "",
+          "targetDate": "05-Nov-2026",
+          "status": "Open",
+          "reasoning": "The 52-day overrun is a measured fact, and the absence of extension or amendment evidence in the sources indicates potential commercial coverage gap. Additionally, 19 scope changes were documented with 7 Medium-effort additions, all marked Agreed but with no stated impact on contract value."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "Nineteen scope changes were documented as of July 22, 2026, including significant additions: Auth0 configuration ownership shifted to Ascendion (Medium effort), CCS APIs implementation and ownership shifted to Ascendion, infrastructure provisioning shifted to Ascendion (Medium effort), agent refactoring due to tool integration delays (Medium effort), and mock API development due to DH API delays (Medium effort). All are marked Agreed but no change request or amendment evidence exists, and no impact on contract value is stated. (ART - WSR - Scope Change Tracker)",
+            "condition": "If the 19 scope changes, particularly the 7 Medium-effort additions, are not covered by a formal change request or contract amendment.",
+            "consequence": "Effort overrun from scope changes may remain unbilled, further eroding margin beyond the 52-day contract term overrun."
+          },
+          "category": "Scope growth without commercial coverage",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Consolidate all 19 scope changes into a single change request, quantify effort per change using Medium=40 hours baseline, and submit for customer approval by October 30.",
+          "contingencyCorrectiveAction": "If customer disputes scope change billing, escalate to program governance within 5 days, provide detailed audit trail of Agreed status from WSR, and negotiate partial recovery targeting 7 Medium-effort items as minimum acceptable outcome.",
+          "owner": "",
+          "targetDate": "30-Oct-2026",
+          "status": "Open",
+          "reasoning": "The 19 scope changes represent significant scope growth, with 7 Medium-effort additions that shifted ownership and responsibility to Ascendion. The absence of change request or amendment evidence and the lack of stated impact on contract value suggest potential commercial coverage gap."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Seven agent and AAVA-related risks were opened in March 2026, including Single LLM limitation, Agent Hardening, Agent Learning, Client Template Alignment, Tool/API Invocation Failures, Agent Orchestration, and AAVA-Premera tools integration. All remain open with no ETAs as of July 22, 2026, and no resolution evidence exists as of October 22, 2026. (ART - WSR - Risk & Issue Register)",
+            "condition": "If these agent risks remain unresolved during the mass producer onboarding and Hypercare phases.",
+            "consequence": "Agent-related issues could surface in production, requiring manual intervention and increasing support effort during Hypercare."
+          },
+          "category": "Unresolved technical risks",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish weekly AAVA platform touchpoints with Premera DevOps, prioritize agent hardening and orchestration stabilization, and document fallback to manual processes for each agent task by October 28.",
+          "contingencyCorrectiveAction": "When agent failure rate exceeds 10% during Hypercare, activate manual workaround procedures, allocate 2 additional support resources, and escalate AAVA tool integration to vendor within 24 hours to restore automation.",
+          "owner": "",
+          "targetDate": "28-Oct-2026",
+          "status": "Open",
+          "reasoning": "The risks have been open for 7+ months with no ETAs or resolution, and production deployment proceeded on October 22 with these risks still open. Agent productivity is moderate (35-75%) but manual effort remains significant, indicating the risks are not fully mitigated."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Three integration risks were opened in late June and early July 2026: DH Integration data mapping risk (opened June 25, ETA July 15), Total Premium fields delay risk (opened July 3, ETA July 30), and Auth0 change propagation risk (opened July 6, ETA July 10). All remain open as of July 22, 2026, with no resolution evidence as of October 22, 2026. (ART - WSR - Risk & Issue Register)",
+            "condition": "If these integration risks remain unresolved during the Hypercare phase.",
+            "consequence": "Data accuracy or authentication issues could surface in production, requiring remediation and increasing support effort during Hypercare."
+          },
+          "category": "Overdue integration risks",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct daily handshake with DH and Edge teams to validate total premium calculation and Auth0 configuration, complete data mapping reconciliation by October 25, and deploy hotfix if discrepancies are found.",
+          "contingencyCorrectiveAction": "Once data accuracy issue is reported by producer, isolate affected records within 4 hours, apply manual correction, notify customer of workaround, and escalate to DH team for permanent fix within 48 hours.",
+          "owner": "",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "The three integration risks are 3+ months past their ETAs with no resolution evidence, despite production deployment on October 22. The risks relate to data mapping, total premium calculation, and Auth0 configuration, all of which are critical for production operation."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Three dependencies remain open as of July 22, 2026: AAVA access to Premera-specific tools with ETA June 15, 2026; confirmation from DH on total premium fields with ETA July 6, 2026; and DH API for BoB availability (needed by May 1, 2026) with ETA June 16, 2026. All ETAs have passed by 4+ months relative to the as-of date of October 22, 2026, with no closure evidence. (ART - WSR - Dependencies & Blockers)",
+            "condition": "If these dependencies remain unresolved during the Hypercare phase.",
+            "consequence": "Post-production issues related to AAVA tool integration or data accuracy could surface, requiring remediation and extending the Hypercare period."
+          },
+          "category": "Overdue dependencies",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate AAVA tool access and DH total premium fields by October 26 through end-to-end test with production data, document any gaps, and secure customer commitment to resolve before Hypercare ends.",
+          "contingencyCorrectiveAction": "If dependency remains unresolved after Hypercare week 2, escalate to program governance, extend Hypercare by 2 weeks with customer approval, and deploy interim workaround to maintain service continuity.",
+          "owner": "",
+          "targetDate": "26-Oct-2026",
+          "status": "Open",
+          "reasoning": "The dependencies are 4+ months overdue with no closure evidence, despite production deployment on October 22. The DH API for BoB was needed by May 1 but had an ETA of June 16, indicating a 46-day delay on a critical path item."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "Penetration testing was 0% complete as of July 15, 2026, and was required before Go-Live planned for September 2, 2026. Production deployment occurred on October 22, 2026, but no evidence of penetration test completion is documented in the sources. (ART - WSR - Sprint Demo Metrics; ART - WSR - Timelines Check; ALT - Watchlist Report)",
+            "condition": "If the penetration test was not completed before production deployment.",
+            "consequence": "Security vulnerabilities could be present in production, creating compliance risk and potential exposure during mass producer onboarding."
+          },
+          "category": "Security testing gap",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Secure InfoSec team approval to conduct penetration test on production within 7 days, prioritize critical vulnerabilities, and remediate High/Critical findings before onboarding 500th producer.",
+          "contingencyCorrectiveAction": "Should penetration test identify Critical vulnerability during onboarding, pause rollout immediately, isolate affected component, deploy emergency patch within 24 hours, and resume onboarding only after InfoSec signoff.",
+          "owner": "",
+          "targetDate": "29-Oct-2026",
+          "status": "Open",
+          "reasoning": "Penetration testing was 0% complete as of July 15, and no completion evidence exists before production deployment on October 22. The 86 CVEs (4 Critical, 82 High) detected in June add to the concern, and the Watchlist status indicates elevated security and compliance risk."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "As of June 18, 2026, backend code coverage was 57% vs 80% target (23 percentage points below), test failure rate was 15% (11 of 71 tests failed), and 86 CVEs were detected (4 Critical, 82 High). No quality metrics are available between June 18 and production deployment on October 22, 2026. (ART - WSR - Sprint Demo PI04 Sprint 3 Metrics; ALT - Watchlist Report)",
+            "condition": "If the quality issues identified in June were not resolved before production deployment.",
+            "consequence": "Defects could surface during mass producer onboarding or Hypercare, increasing support effort and potentially triggering customer escalation."
+          },
+          "category": "Quality metrics gap",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Execute regression test suite on production within 3 days, validate backend code coverage improvement to 75% minimum, and resolve all Critical CVEs before 1,000th producer onboards.",
+          "contingencyCorrectiveAction": "When defect is reported during onboarding, triage within 2 hours, apply hotfix for High/Critical defects within 8 hours, and escalate to customer if workaround impacts more than 50 producers.",
+          "owner": "",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "The 4-month gap in quality metrics before production deployment creates uncertainty about whether the June issues were resolved. Backend coverage was 23 percentage points below target, and 86 CVEs (including 4 Critical) were unresolved."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Integration testing was 0% complete as of July 15, 2026, and support was requested on July 22, 2026, for upstream data setup for integration and E2E scenarios. Production deployment occurred on October 22, 2026, with no evidence of integration testing completion. (ART - WSR - Sprint Demo Metrics; ART - WSR - Project Health Summary; ALT - Watchlist Report)",
+            "condition": "If integration testing was not completed before production deployment.",
+            "consequence": "Integration issues could surface during mass producer onboarding, requiring remediation and potentially triggering rollback."
+          },
+          "category": "Integration testing gap",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct integration test with DH and Edge teams using production data by October 27, validate all API endpoints and data flows, and document test results for customer signoff.",
+          "contingencyCorrectiveAction": "Once integration failure is detected during onboarding, isolate affected integration point within 1 hour, activate synthetic data workaround, and coordinate with DH team for permanent fix within 12 hours to restore live data flow.",
+          "owner": "",
+          "targetDate": "27-Oct-2026",
+          "status": "Open",
+          "reasoning": "Integration testing was 0% complete as of July 15, and no completion evidence exists before production deployment on October 22. The E2E registration test with 11 users was successful, but this does not constitute full integration testing."
+        }
+      ]
+    }
+  ]
+}
