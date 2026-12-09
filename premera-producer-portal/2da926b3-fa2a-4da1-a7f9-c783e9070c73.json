@@ -1,0 +1,319 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT",
+        "ART"
+      ],
+      "sourcesNotAvailable": [],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R-001",
+          "subjectArea": "Production Rollout",
+          "riskDescription": {
+            "context": "The application has been deployed to production and validated end-to-end with a small pilot group of 11 users. The client is proceeding with a big-bang rollout approach targeting 2,500+ producers simultaneously, and no formal mitigation or rollback plan has been documented for this rollout.",
+            "condition": "If issues are encountered during the mass onboarding event such as identity registration failures, integration errors, or platform instability under load, the rollout may need to be halted and rolled back.",
+            "consequence": "A rollback affecting thousands of producers would severely damage client confidence in the solution, disrupt the client's business operations, and require unplanned remediation effort that could extend the engagement beyond its current scope and timeline."
+          },
+          "category": "Operational/Support",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish phased rollout approach with 10% producer cohorts, validating registration success rate and system stability before each wave.",
+          "contingencyCorrectiveAction": "Upon registration failure rate exceeding 5% or critical system error, immediately halt rollout, activate backup support team, and escalate to client executive sponsor within 2 hours with rollback decision.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "15-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 2,
+          "riskId": "R-002",
+          "subjectArea": "Scope Governance",
+          "riskDescription": {
+            "context": "The project has already absorbed approximately 14 scope changes representing nearly a full sprint of additional effort, and the mitigation plan for this open risk has not yet been finalized. The project is still in the Build + SIT stage with delivery continuing through the end of the year.",
+            "condition": "The client may continue to introduce additional scope items without a formal change control process in place, further expanding the work absorbed by the team beyond what is covered under the current work assignment.",
+            "consequence": "Continued uncontrolled scope absorption could exhaust available sprint capacity, leave formally agreed deliverables incomplete, and create disputes over what is and is not covered under the current contractual arrangement."
+          },
+          "category": "Scope/Change Control",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement formal scope change evaluation procedure with impact assessment, client approval, and change order requirement for all requests exceeding 2 story points.",
+          "contingencyCorrectiveAction": "Once absorbed scope exceeds 1.5 sprint capacity, freeze new requests, rebaseline delivery plan with client, and defer non-critical features to Phase 2 with documented approval.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "30-Sep-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 3,
+          "riskId": "R-003",
+          "subjectArea": "Integration Dependency",
+          "riskDescription": {
+            "context": "Integration with live backend data APIs was previously flagged as pending, with the observation that performance and non-functional requirement issues would only become visible after live integration was completed. Although this risk was marked resolved, the project is now in the Build + SIT stage where live integration testing is actively under way.",
+            "condition": "Non-functional issues such as latency, throughput limitations, or data consistency failures may surface during or after live integration testing, requiring rework that was not planned in the current sprint cycle.",
+            "consequence": "Late discovery of integration performance issues could force unplanned rework cycles, compress the remaining delivery window, and reduce the team's ability to complete agreed features before the contract end date."
+          },
+          "category": "Dependency",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct performance and load testing against live Data Hub APIs with production-scale data volumes before UAT sign-off, validating all NFRs.",
+          "contingencyCorrectiveAction": "If API response time exceeds 3 seconds or throughput drops below 100 TPS, escalate to Data Hub team immediately, prioritize critical-path APIs, and defer non-critical integrations to post-production phase.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "15-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 4,
+          "riskId": "R-004",
+          "subjectArea": "Contract Coverage",
+          "riskDescription": {
+            "context": "The project has absorbed approximately a sprint's worth of additional effort through scope changes that were not formally processed through a change order. The work assignment has a defined end date and scope boundary, and the mitigation plan for the open scope risk has not yet been finalized.",
+            "condition": "Work may continue to be delivered against scope items that fall outside the formally agreed work assignment without a corresponding change order being raised and approved, leaving the additional effort without contractual coverage.",
+            "consequence": "If the volume of out-of-scope work is not formally documented and agreed, the engagement could face disputes over deliverable obligations, unrecoverable effort, and ambiguity over what the client is entitled to receive under the current agreement."
+          },
+          "category": "Contractual",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Document all absorbed scope changes with effort estimates, obtain retroactive client acknowledgment, and establish change order requirement for future scope additions.",
+          "contingencyCorrectiveAction": "If client disputes out-of-scope effort exceeding 1 sprint, immediately freeze additional work, escalate to Delivery Manager and client executive sponsor, and negotiate formal change order or scope reduction within 5 business days.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "30-Sep-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 5,
+          "riskId": "R-005",
+          "subjectArea": "Client Rollout Decision",
+          "riskDescription": {
+            "context": "The client has chosen a big-bang rollout approach to onboard several thousand producers simultaneously, and the status of the rollout execution was awaited as of the last reporting date. No phased or staged alternative has been documented.",
+            "condition": "The client may proceed with or modify the rollout approach without adequate coordination with the delivery team, or may request urgent changes to the application or registration flow based on early rollout feedback, without a formal change process.",
+            "consequence": "Uncoordinated client decisions during the rollout phase could require the team to implement emergency fixes or configuration changes under time pressure, increasing the risk of introducing new defects into a live production environment."
+          },
+          "category": "Customer/Stakeholder",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish weekly rollout coordination meetings with client business and IT stakeholders, documenting all decisions and change requests with formal approval workflow.",
+          "contingencyCorrectiveAction": "Upon client request for emergency production change, assess impact within 4 hours, obtain written approval from client sponsor, and deploy only with rollback plan and hypercare monitoring in place.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "15-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 6,
+          "riskId": "R-006",
+          "subjectArea": "Identity and Access Management",
+          "riskDescription": {
+            "context": "The end-to-end registration process including OKTA identity provider integration was validated with a small pilot group of 11 users prior to the mass rollout. The production environment is hosted on a private cloud platform, and the identity registration flow is a critical path for all producer onboarding.",
+            "condition": "The identity and access management configuration may not behave consistently at scale, or configuration changes applied during the pilot may not have been fully propagated to the production environment, leading to registration failures for a subset of producers during the mass rollout.",
+            "consequence": "Widespread registration failures would block producers from accessing the portal, require emergency investigation and remediation in a live environment, and damage the client's confidence in the platform's readiness."
+          },
+          "category": "Security/Compliance",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate OKTA configuration consistency across all environments, conduct load testing with 500+ concurrent registrations, and document all identity provider settings before rollout.",
+          "contingencyCorrectiveAction": "Should registration failure rate exceed 3%, immediately engage OKTA support team, activate backup manual registration process, and communicate alternative onboarding path to affected producers within 1 hour.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "10-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 7,
+          "riskId": "R-007",
+          "subjectArea": "Team Continuity",
+          "riskDescription": {
+            "context": "The project is led by a single engineering manager who owns all three open and resolved risk records and is the named owner for delivery decisions. The project has no recorded secondary technical lead or backup ownership structure in the available data, and the engagement runs through the end of the year.",
+            "condition": "If the engineering manager becomes unavailable due to attrition, reassignment, or extended absence, there may be no designated successor with equivalent context over the integration architecture, scope history, and client relationships.",
+            "consequence": "Loss of the primary technical lead mid-engagement would create a knowledge gap that slows decision-making, increases the risk of misaligned scope judgements, and could reduce client confidence in the team's ability to deliver the remaining scope."
+          },
+          "category": "Resource/Talent",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Identify and document backup technical lead from senior offshore team, conduct weekly knowledge transfer sessions, and maintain shared decision log for all architectural and scope decisions.",
+          "contingencyCorrectiveAction": "Upon engineering manager absence exceeding 3 days, activate backup technical lead, escalate to Delivery Manager for client communication, and conduct daily stand-ups with client stakeholders until continuity is restored.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "30-Sep-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 8,
+          "riskId": "R-008",
+          "subjectArea": "Knowledge Continuity",
+          "riskDescription": {
+            "context": "The project has accumulated a significant number of scope changes and integration decisions over the Build + SIT phase, with context held primarily by the engineering lead. No assumptions, dependency records, or documented knowledge transfer artefacts are present in the available project data.",
+            "condition": "If key technical decisions, integration configurations, and scope change history are not formally documented, the team may be unable to reconstruct the rationale for architectural choices or scope boundaries if personnel change or the engagement transitions to a support phase.",
+            "consequence": "Undocumented decisions could lead to incorrect assumptions during post-production support, increase the time needed to diagnose production issues, and create disputes with the client over what was agreed and why."
+          },
+          "category": "Knowledge Continuity",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish technical decision log documenting all architectural choices, integration configurations, and scope change rationale with weekly updates maintained in shared repository.",
+          "contingencyCorrectiveAction": "If key personnel depart before knowledge transfer completion, conduct emergency knowledge capture sessions with remaining team members, engage client for historical context validation, and extend transition period by 2 weeks.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "30-Sep-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 9,
+          "riskId": "R-009",
+          "subjectArea": "Post-Production Support Readiness",
+          "riskDescription": {
+            "context": "The application has been deployed to production and is entering the mass rollout phase. The project is currently scoped as application development and testing, and no support model, hypercare plan, or operational handover artefact is referenced in the available project data.",
+            "condition": "If a formal support and hypercare model is not defined and agreed before the mass rollout completes, the team may be expected to provide production support and incident response beyond the scope of the current work assignment.",
+            "consequence": "Unplanned support obligations could consume delivery capacity needed for remaining in-scope development, create contractual ambiguity over support responsibilities, and leave the client without a clear escalation path for production incidents."
+          },
+          "category": "Operational/Support",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Define hypercare support model with SLA, incident escalation matrix, and coverage hours, obtaining client approval before mass rollout and documenting out-of-scope support boundaries.",
+          "contingencyCorrectiveAction": "Should production incidents exceed 10 per day during rollout, activate extended hypercare team with 24x7 coverage, escalate to client for support scope clarification, and negotiate formal support extension within 3 business days.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "10-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 10,
+          "riskId": "R-010",
+          "subjectArea": "Governance and Escalation",
+          "riskDescription": {
+            "context": "The project has an open risk with an unfinalized mitigation plan and no recorded observations, assumptions, or dependency artefacts in the EMS data. The ALT deck classifies the project as watchlist with no documented mitigation actions for the identified deployment risk.",
+            "condition": "If the project's governance cadence does not include a structured process for finalizing open mitigation plans and escalating watchlist items, risks may remain unaddressed until they materialize, with no pre-agreed response.",
+            "consequence": "Unresolved risks without active mitigation could escalate into delivery or client relationship issues that require reactive management, reducing the team's ability to respond effectively and increasing the likelihood of client dissatisfaction."
+          },
+          "category": "Governance/Process",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct bi-weekly risk review sessions with delivery leadership, finalizing all open mitigation plans within 5 business days and escalating Red/Amber risks to PMO.",
+          "contingencyCorrectiveAction": "When watchlist risk materializes without mitigation plan, immediately convene emergency response team, document incident and root cause, and implement interim controls within 24 hours pending formal mitigation approval.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "30-Sep-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 11,
+          "riskId": "R-011",
+          "subjectArea": "Environment and Infrastructure",
+          "riskDescription": {
+            "context": "The application is deployed on Azure private cloud platform and the project is in the Build + SIT stage with active integration testing under way. The prior integration dependency risk noted that performance issues would only become visible after live integration, suggesting the environment configuration has not yet been fully stress-tested.",
+            "condition": "Infrastructure components such as network configurations, scaling policies, or environment-specific settings may not be validated for production-level load, and issues may only surface when the mass rollout introduces real user traffic.",
+            "consequence": "Infrastructure failures or performance degradation under production load could disrupt the rollout, require emergency configuration changes, and delay the client's ability to onboard producers as planned."
+          },
+          "category": "Environment/Infrastructure",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct load and stress testing simulating 3,000+ concurrent users on Azure infrastructure, validating auto-scaling policies and network throughput before production rollout.",
+          "contingencyCorrectiveAction": "If infrastructure performance degrades below SLA during rollout, immediately engage Azure support, activate pre-configured scaling policies, and throttle user onboarding to 50% capacity until stability is restored.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "10-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 12,
+          "riskId": "R-012",
+          "subjectArea": "Third-Party Integration Platform",
+          "riskDescription": {
+            "context": "The application integrates with a backend Data Hub platform and OKTA identity provider as core dependencies for the producer registration flow. The prior risk record noted that integration with live data APIs was pending and that performance issues would only be visible post-integration.",
+            "condition": "The third-party integration platform or identity provider may introduce breaking changes, rate limits, or availability issues that are outside the delivery team's control, particularly as production traffic scales up during the mass rollout.",
+            "consequence": "Unexpected third-party platform behaviour at scale could cause registration failures or data retrieval errors for producers, requiring the team to implement workarounds or wait for the third-party vendor to resolve issues, with no direct control over resolution timelines."
+          },
+          "category": "Third-Party",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish escalation path with Data Hub and OKTA support teams, validate API rate limits and SLAs, and implement circuit breaker patterns for all third-party integrations.",
+          "contingencyCorrectiveAction": "Upon third-party API failure exceeding 5 minutes, activate cached data fallback for read operations, switch to manual registration workflow for identity provider outage, and escalate to vendor support with P1 severity within 15 minutes.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "10-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 13,
+          "riskId": "R-013",
+          "subjectArea": "Data Readiness",
+          "riskDescription": {
+            "context": "The project is in the Build + SIT stage with active integration testing against live backend data APIs. The prior risk record noted that performance and non-functional issues would only become visible after live integration, implying that the full range of production data scenarios has not yet been validated.",
+            "condition": "Production data may contain edge cases, volumes, or formats that were not represented in the test data used during SIT, causing unexpected application behaviour when real producer data is processed during the rollout.",
+            "consequence": "Data-driven defects surfacing during the live rollout could cause incorrect information to be displayed to producers, require emergency data fixes, and undermine producer trust in the portal's accuracy."
+          },
+          "category": "Data Readiness",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct data profiling on production Data Hub, validate all edge cases and data formats, and execute comprehensive data quality testing before UAT sign-off.",
+          "contingencyCorrectiveAction": "Should data quality issues surface in production affecting more than 5% of producers, activate data correction workflow, communicate known issues to affected users, and deploy data fix within 24 hours with client approval.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "10-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 14,
+          "riskId": "R-014",
+          "subjectArea": "Communication and Stakeholder Alignment",
+          "riskDescription": {
+            "context": "The client is executing a large-scale rollout decision independently, with the delivery team's role limited to monitoring. No client feedback, governance review records, or formal communication artefacts are present in the available project data.",
+            "condition": "If there is no structured communication channel between the delivery team and the client's business and IT stakeholders during and after the rollout, misaligned expectations about the application's behaviour, support responsibilities, or next-phase scope may go unaddressed.",
+            "consequence": "Misaligned expectations could lead to client dissatisfaction, informal requests for out-of-scope changes, and a deterioration of the working relationship at a critical point in the engagement."
+          },
+          "category": "Communication",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish weekly stakeholder alignment meetings with documented agenda, decision log, and action items, ensuring client business and IT representatives participate throughout rollout phase.",
+          "contingencyCorrectiveAction": "When stakeholder misalignment surfaces causing scope dispute, immediately schedule emergency alignment session with client executive sponsor, document all expectations in writing, and obtain formal approval before proceeding with additional work.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "30-Sep-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 15,
+          "riskId": "R-015",
+          "subjectArea": "Organizational Readiness",
+          "riskDescription": {
+            "context": "The client is planning to onboard 2,500+ producers through a single big-bang rollout event. The end-to-end registration flow was validated with only a small pilot group of 11 users, and no phased adoption or user readiness programme is referenced in the available data.",
+            "condition": "The client's internal teams may not be adequately prepared to support the volume of producer queries, access issues, or onboarding exceptions that arise from a simultaneous large-scale rollout, leading to a surge in support requests directed at the delivery team.",
+            "consequence": "An unmanaged surge in support requests could overwhelm the delivery team's capacity, divert resources from remaining in-scope development work, and create pressure to extend the engagement beyond its current contractual boundaries."
+          },
+          "category": "Organizational/External",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Coordinate with client to establish producer support readiness plan including help desk training, FAQ documentation, and escalation procedures before mass rollout begins.",
+          "contingencyCorrectiveAction": "If support request volume exceeds 50 per day during rollout, activate supplemental support team from delivery side with time-boxed 2-week coverage, document all requests, and negotiate formal support agreement with client within 5 business days.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "10-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        }
+      ]
+    }
+  ]
+}
