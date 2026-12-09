@@ -1,0 +1,260 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Producer Portal Development - Phase 1",
+      "projectStatus": "WATCHLIST",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "ALT",
+        "ART"
+      ],
+      "sourcesNotAvailable": [
+        "EMS"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R-001",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The Development and Testing milestone is scheduled for August 14, 2026, 23 days from the latest status date of July 22. Four additional total premium fields required for Book of Business calculations are delayed to July 30, leaving only a 15-day window to integrate and test before the milestone date. (ART - WSR - Dependencies & Blockers, ART - Work Assignment - Compensation and Payment)",
+            "condition": "If the Data Hub total premium fields are delivered on July 30 as currently estimated, or if integration issues arise during the 15-day window.",
+            "consequence": "The Development and Testing milestone completion on August 14 may be delayed, compressing the subsequent 11-day UAT window (August 14-25) and putting the Go-Live date of September 2 at risk."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish daily Data Hub field delivery tracking with escalation trigger at July 28 to prevent integration delay.",
+          "contingencyCorrectiveAction": "Upon Data Hub field delay beyond July 30, activate parallel synthetic data testing and escalate milestone extension request to program board within 24 hours.",
+          "owner": "",
+          "targetDate": "28-Jul-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 2,
+          "riskId": "R-002",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "UAT is scheduled for an 11-day window from August 14 to August 25, 2026, with no buffer between Development and Testing completion and UAT start. As of July 22, UAT test cases are not yet available, and upstream data setup for integration and end-to-end scenarios is still in progress, requiring continued support. (ART - WSR - Project Health Summary, ART - Work Assignment - Compensation and Payment)",
+            "condition": "If Development and Testing completion is delayed beyond August 14, or if UAT test cases and upstream data are not ready by the UAT start date.",
+            "consequence": "The 11-day UAT window will be insufficient to complete testing and obtain client sign-off by August 25, causing UAT completion to extend beyond the target date and delaying the Go-Live milestone of September 2."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement weekly UAT readiness checkpoints with client by August 1 covering test case and data availability to prevent start delay.",
+          "contingencyCorrectiveAction": "Should UAT readiness slip beyond August 14, deploy phased UAT approach prioritizing critical paths and escalate Go-Live date revision to steering committee immediately.",
+          "owner": "",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 3,
+          "riskId": "R-003",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "Scope change request number 19, addressing dual role handling where a user's role is specific to an agency rather than the highest role of the user, is marked as 'Discussions underway' with Medium effort size and no estimated completion date. The change impacts authentication, authorization, and user profile modules, which are currently at 90%, 85%, and 10% progress respectively. (ART - WSR - Scope Change Tracker)",
+            "condition": "If the dual role scope change is agreed and requires design rework after authentication and authorization modules are substantially complete.",
+            "consequence": "Development effort may be consumed reworking completed modules, delaying the Development and Testing milestone of August 14 and compressing the downstream UAT and Go-Live schedule."
+          },
+          "category": "Scope creep",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct dual role decision workshop with business stakeholders by July 29 to finalize scope and prevent late rework.",
+          "contingencyCorrectiveAction": "If dual role change is approved after July 29, defer implementation to Phase 2 release and communicate revised feature scope to business within 48 hours.",
+          "owner": "",
+          "targetDate": "29-Jul-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 4,
+          "riskId": "R-004",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Backend code coverage is at 57% as of the latest sprint metrics, 23 percentage points below the 80% minimum unit testing framework target specified as a deliverable acceptance criterion. Frontend code coverage is at 98%, meeting the target. (ART - WSR - PI04 Sprint 3 Metrics, ART - Work Assignment - Deliverables and Acceptance Criteria)",
+            "condition": "If backend code coverage is not raised to the 80% threshold by the Development and Testing milestone date of August 14.",
+            "consequence": "The Development and Testing deliverable may not meet acceptance criteria, blocking milestone sign-off and delaying the start of UAT on August 14."
+          },
+          "category": "Quality gate failure",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement daily backend unit test sprint with coverage tracking dashboard and bi-weekly review to prevent acceptance block.",
+          "contingencyCorrectiveAction": "Upon coverage shortfall at August 10 checkpoint, activate dedicated test writing team and request conditional milestone acceptance with remediation plan within 5 days.",
+          "owner": "",
+          "targetDate": "10-Aug-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 5,
+          "riskId": "R-005",
+          "subjectArea": "Customer and Relationship",
+          "riskDescription": {
+            "context": "The Producer Portal application and supporting infrastructure are fully deployed to Production, and an end-to-end registration process was completed successfully with 11 users as of October 22, 2026. Premera is planning to send registration emails to 2,500+ producers on October 22 using a big-bang rollout approach, representing a 227-fold scale increase from the test. (ALT - Watchlist Report)",
+            "condition": "If an issue is encountered during the mass producer onboarding due to scale, load, or data volume that was not evident in the 11-user test.",
+            "consequence": "The rollout may need to be rolled back and remediated, delaying producer access to the portal, impacting business operations, and extending the hypercare period beyond the planned four weeks."
+          },
+          "category": "Escalation",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct load testing with 3,000 concurrent users and validate email service capacity by September 15 to prevent rollout failure.",
+          "contingencyCorrectiveAction": "If critical issue emerges during mass onboarding, halt registration email batch immediately and activate phased rollout plan with 500-user cohorts and 48-hour monitoring intervals.",
+          "owner": "",
+          "targetDate": "15-Sep-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 6,
+          "riskId": "R-006",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "The Work Assignment term is from March 1, 2026 to August 31, 2026. The Go-Live milestone is scheduled for September 2, 2026, two days after the SOW end date, and the Hypercare period extends four weeks beyond Go-Live to approximately September 30, 2026, 30 days after the SOW end. (ART - Work Assignment - Term, ART - Work Assignment - Compensation and Payment)",
+            "condition": "If Go-Live occurs on September 2 as planned, or if any delays push Go-Live further beyond the SOW end date.",
+            "consequence": "Work performed after August 31 may fall outside the contractual term, requiring a contract amendment or change order to cover Go-Live and Hypercare activities, and potentially delaying final milestone payments."
+          },
+          "category": "Scope and Contract",
+          "probability": "Very Likely",
+          "impact": "Medium",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Initiate contract amendment request with legal by August 1 extending term to September 30 to prevent payment delay.",
+          "contingencyCorrectiveAction": "Upon contract amendment delay beyond August 15, activate interim work authorization letter and escalate payment terms clarification to procurement within 24 hours.",
+          "owner": "",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 7,
+          "riskId": "R-007",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Overall project progress is at 19% as of July 22, 2026, with 40 days remaining to the SOW end date of August 31. Linear projection indicates that 81% of work must be completed in the remaining 40 days, requiring a pace of 2% per day compared to the historical pace of 0.13% per day over the prior 143 days, representing a 15-fold acceleration. (ART - WSR - WHERE WE ARE, WHERE WE ARE GOING, ART - Work Assignment - Term)",
+            "condition": "If the project pace does not accelerate substantially from the historical 0.13% per day to the required 2% per day.",
+            "consequence": "The Development and Testing, UAT, and Go-Live milestones may not be completed within the SOW term, requiring a schedule extension and potentially impacting the planned October 22 producer onboarding date."
+          },
+          "category": "Schedule overrun",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement weekly velocity tracking with variance analysis and resource augmentation trigger at 10% deviation to prevent schedule overrun.",
+          "contingencyCorrectiveAction": "Once overall progress falls 15% behind weekly target, activate reserve resource pool and escalate revised milestone forecast to executive sponsor within 48 hours.",
+          "owner": "",
+          "targetDate": "29-Jul-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 8,
+          "riskId": "R-008",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "Seven risks related to agent development and AI tooling have been open for 127 to 135 days as of July 22, 2026, including Single LLM limitations, Tools integration delays, Agent hardening concerns, Agent learning constraints, Client template alignment, Tool/API invocation failures, and Agent orchestration issues. None of these risks have an estimated resolution date or mitigation plan with a committed timeline. (ART - WSR - Risk & Issue Register)",
+            "condition": "If these long-running risks remain unmitigated and impact agent productivity or output quality during the final development and testing phase.",
+            "consequence": "Development velocity may decline, agent-generated code may require additional manual rework, and the Development and Testing milestone of August 14 may be delayed due to reduced automation efficiency."
+          },
+          "category": "Overdue mitigation",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct agent risk closure workshop by July 29 with mitigation owners and ETA assignment to prevent velocity decline.",
+          "contingencyCorrectiveAction": "If agent productivity drops below 40% by August 5, redirect development to manual coding approach and communicate revised delivery estimate to stakeholders within 24 hours.",
+          "owner": "",
+          "targetDate": "29-Jul-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 9,
+          "riskId": "R-009",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "Infrastructure creation using IaC pipelines and DevOps activities are in scope for the Ascendion Producer Portal team, but there is no dedicated DevOps resource planned for the project. DevOps support is provided on an on-need basis by David from the AI Platform Build Claims POD. (ART - WSR - Key Decision Items)",
+            "condition": "If David is unavailable due to competing priorities in his primary POD, or if multiple DevOps issues arise concurrently during the final development, testing, and deployment phases.",
+            "consequence": "Infrastructure provisioning, CI/CD pipeline issues, or deployment blockers may experience delays, impacting the Development and Testing milestone of August 14 and the Go-Live deployment on September 2."
+          },
+          "category": "Key-person dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Secure backup DevOps resource commitment from platform team by August 1 with 48-hour response SLA to prevent deployment delay.",
+          "contingencyCorrectiveAction": "If David is unavailable for critical deployment issue, engage external DevOps contractor within 24 hours and escalate resource gap to program leadership.",
+          "owner": "",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 10,
+          "riskId": "R-010",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Three critical dependencies are overdue as of July 22, 2026: Data Hub integration data mapping issue resolution was due July 15 (7 days overdue), confirmation on Data Hub total premium fields was due July 6 (16 days overdue), and access to Premera-specific tools for AAVA integration was needed by June 15 (37 days overdue with no ETA). (ART - WSR - Dependencies & Blockers)",
+            "condition": "If these overdue dependencies remain unresolved and block integration testing, agent tool connectivity, or data validation activities.",
+            "consequence": "Integration testing progress may stall, agent productivity may remain constrained, and the Development and Testing milestone of August 14 may be delayed due to incomplete integration work."
+          },
+          "category": "Dependency delay",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Escalate overdue dependencies to client executive sponsor by July 25 with resolution deadline of August 1 to prevent milestone delay.",
+          "contingencyCorrectiveAction": "Upon dependency delay beyond August 1, activate workaround using mock data for testing and escalate milestone impact assessment to steering committee within 24 hours.",
+          "owner": "",
+          "targetDate": "25-Jul-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 11,
+          "riskId": "R-011",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The Development and Testing milestone is scheduled for August 14, UAT for August 14-25 (11-day window), and Go-Live for September 2, 2026. There is zero buffer between Development and Testing completion and UAT start, and zero buffer between UAT completion and Go-Live. The UAT window is only 11 days, and Go-Live is only 8 days after UAT completion. (ART - Work Assignment - Compensation and Payment, ART - WSR - Timelines Check)",
+            "condition": "If any delay occurs in Development and Testing completion, or if UAT identifies defects requiring remediation beyond the 11-day window.",
+            "consequence": "The compressed schedule will cause delays to cascade immediately to downstream milestones, pushing Go-Live beyond September 2 and potentially beyond the SOW end date of August 31, requiring a contract extension."
+          },
+          "category": "Milestone clustering",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish 3-day buffer allocation between milestones through scope prioritization review by July 29 to prevent cascade delay.",
+          "contingencyCorrectiveAction": "Upon first milestone delay, activate fast-track UAT protocol with parallel defect remediation and escalate revised Go-Live date to business within 48 hours.",
+          "owner": "",
+          "targetDate": "29-Jul-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 12,
+          "riskId": "R-012",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "As of the latest sprint metrics, the codebase contains 86 CVEs (4 critical, 82 high), 190 code smells (2 critical, 80 major, 104 minor), and a 15% functional test failure rate (11 of 71 tests failed). All CVEs are noted as residing on the alpine base image, and the majority of code smells are attributed to comments and mocking. (ART - WSR - PI04 Sprint 3 Metrics)",
+            "condition": "If the critical and high-severity CVEs and code smells are not remediated before the Penetration Test phase, or if the 15% test failure rate persists into UAT.",
+            "consequence": "The Penetration Test may identify security vulnerabilities requiring remediation, delaying Go-Live approval, and UAT may uncover functional defects that extend the testing window beyond August 25, compressing the Go-Live schedule."
+          },
+          "category": "Defect leakage",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement critical CVE and code smell remediation sprint by August 5 with security review checkpoint to prevent Pen Test delay.",
+          "contingencyCorrectiveAction": "If Pen Test identifies blocking vulnerabilities, deploy emergency patch cycle with 72-hour turnaround and communicate Go-Live risk to business immediately.",
+          "owner": "",
+          "targetDate": "05-Aug-2026",
+          "status": "Open",
+          "reasoning": ""
+        }
+      ]
+    }
+  ]
+}
