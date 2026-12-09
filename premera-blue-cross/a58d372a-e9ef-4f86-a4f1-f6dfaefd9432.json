@@ -1,0 +1,301 @@
+{
+  "clientName": "Premera Blue Cross",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Producer Portal Development - Phase 1",
+      "projectStatus": "Watchlist",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "ART",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [
+        "EMS",
+        "PEER PROJECT RISKS"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "E2E milestone dated July 15, 2026 has passed as of July 22, 2026 with 0% progress shown as of July 15, 2026 and no update on whether E2E started or was rescheduled. (ART - WSR - Timelines Check; ART - WSR - Project Health Summary)",
+            "condition": "If E2E testing does not start or complete before UAT Signoff date of August 14, 2026.",
+            "consequence": "UAT start will be delayed and the UAT Signoff milestone (August 14, 2026) will slip, shortening the window for Prod Deploy (August 25) and Go LIVE (September 2) and increasing the risk of Go LIVE delay."
+          },
+          "category": "Milestone slippage",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct detailed review with QE leadership immediately to rebaseline E2E scope, prioritize critical-path test scenarios, and confirm revised E2E completion date before August 7, 2026.",
+          "contingencyCorrectiveAction": "Upon E2E delay beyond August 7, rebaseline UAT scope with client to prioritize critical functionality, defer non-critical testing to post-Go-LIVE, and escalate to program leadership within 24 hours.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "E2E milestone is 7 days overdue with no update, no revised date, and no plan stated. UAT depends on E2E completion per testing sequence. UAT Signoff is 23 days away with three critical milestones clustered within 19 days. Very likely because milestone has already passed; High impact because UAT and Go LIVE are at risk."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Backend unit test coverage is at 57% as of June 18, 2026 (PI4 Sprint 3), 23 percentage points below the 80% minimum required by Work Assignment Deliverables and Acceptance Criteria. (ART - WSR - PI04 Sprint 3 Metrics; ART - Work Assignment - Deliverables and Acceptance Criteria)",
+            "condition": "If Backend unit test coverage is not raised to 80% before Development and Testing milestone submission.",
+            "consequence": "The Development and Testing deliverable may be rejected by the client, triggering a 15-day acceptance window reset, requiring rework, and withholding the $97,500 milestone payment until the gap is closed."
+          },
+          "category": "Deliverable acceptance failure",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Allocate dedicated backend developers to write unit tests for uncovered modules, conduct daily coverage reviews, and achieve 80% coverage by August 5, 2026 before milestone submission.",
+          "contingencyCorrectiveAction": "If coverage remains below 80% at submission, document coverage gap with risk acceptance request, commit to post-deployment remediation plan, and negotiate partial milestone payment release with client within 5 business days.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "05-Aug-2026",
+          "status": "Open",
+          "reasoning": "Work Assignment explicitly requires 80% test coverage; current coverage is 23 percentage points below. No plan or ETA stated for remediation. Likely because gap is significant and no mitigation is in progress; Medium impact because rework is recoverable but delays milestone payment and may delay UAT."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Confirmation from DH on 4 total premium fields was needed by July 6, 2026 (date passed 16 days ago); new ETA is July 30, 2026 (8 days from July 22, 2026). (ART - WSR - Dependencies & Blockers; ART - WSR - Risk & Issue Register)",
+            "condition": "If DH does not provide the 4 total premium fields by July 30, 2026 or if the fields require design changes.",
+            "consequence": "BoB functionality will remain incomplete, and E2E and UAT testing scope may be reduced or delayed, increasing the risk of defects leaking to Production during mass producer onboarding on October 22, 2026."
+          },
+          "category": "Dependency delay",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct daily status calls with DH and Edge teams to confirm July 30 delivery, validate field mappings immediately upon receipt, and complete BoB integration by August 3, 2026.",
+          "contingencyCorrectiveAction": "If fields are delayed beyond July 30, implement workaround using estimated premium values with business approval, document known limitation, and schedule post-Go-LIVE enhancement once actual fields are available.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "30-Jul-2026",
+          "status": "Open",
+          "reasoning": "Original need-by date passed 16 days ago; new ETA is 8 days away. Mitigation is to test other scenarios first while awaiting fields. Possible because new ETA is near and mitigation is in progress; Medium impact because testing scope may be reduced but is recoverable if fields arrive on time."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "Contract term is March 1, 2026 to August 31, 2026; ALT shows project activity continuing as of October 22, 2026 - project is operating 52 days beyond contract term end date with no amendment shown. (ART - Work Assignment - Term; ALT - Executive Dashboard)",
+            "condition": "If no contract amendment or extension is executed to cover the period beyond August 31, 2026.",
+            "consequence": "There will be no contractual basis for ongoing work, payment terms will be unclear, and liability exposure will increase. Contractor may cease work or client may refuse payment, causing project stall and potential legal dispute."
+          },
+          "category": "Contract term overrun",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Initiate contract amendment process immediately with Premera procurement and legal teams, document all work performed beyond August 31, and secure formal extension or SOW revision by August 15, 2026.",
+          "contingencyCorrectiveAction": "If amendment is not executed by August 31, halt all non-critical work immediately, issue formal notice to client of contract expiry, and engage legal counsel to protect contractor interests and negotiate payment terms.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "15-Aug-2026",
+          "status": "Open",
+          "reasoning": "Contract term ended 52 days ago and project continues with no amendment shown. Very likely because overrun is already occurring; High impact because it creates contractual, financial and legal risk and may cause project stall."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Customer and Relationship",
+          "riskDescription": {
+            "context": "Big-bang rollout to 2,500+ producers is planned for October 22, 2026; end-to-end registration process was tested with only 11 users successfully; E2E milestone dated July 15, 2026 has passed with 0% progress. (ALT - Executive Dashboard; ART - WSR - Timelines Check; ART - WSR - Project Health Summary)",
+            "condition": "If an issue is encountered during the mass producer onboarding on October 22, 2026.",
+            "consequence": "The rollout may need to be rolled back and remediated, delaying producer access to the portal, causing reputational damage with Premera, and requiring additional effort to re-test and re-deploy."
+          },
+          "category": "Escalation",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct phased pilot rollout with 100 producers by October 10, validate all critical workflows, establish 24/7 war room support for October 22 rollout, and prepare rollback runbook.",
+          "contingencyCorrectiveAction": "Upon detection of critical issue affecting more than 5% of users during rollout, activate rollback procedure immediately, revert to prior registration process, and communicate revised onboarding timeline to all producers within 2 hours.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "10-Oct-2026",
+          "status": "Open",
+          "reasoning": "Big-bang approach with limited prior testing (11 users) and E2E milestone 7 days overdue with 0% progress increases risk. Possible because Production deployment and IT validation are complete, but E2E gap and limited testing reduce confidence; High impact because rollback affects 2,500+ users and causes reputational damage."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "DH Integration Risk ETA July 15, 2026 (passed 7 days ago) and Auth0 Change Propagation Issue ETA July 10, 2026 (passed 12 days ago) are both still open with no closure update. (ART - WSR - Risk & Issue Register)",
+            "condition": "If the underlying issues for DH Integration and Auth0 Change Propagation are not resolved before UAT or Production.",
+            "consequence": "Integration failures or configuration issues may persist into UAT and Production, causing defects, test failures, or Production incidents during mass producer onboarding."
+          },
+          "category": "Overdue mitigation",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Escalate both risks to Ganesh and Drew immediately, conduct root cause analysis, assign dedicated resources to resolve DH and Auth0 issues, and close both risks by July 28, 2026.",
+          "contingencyCorrectiveAction": "If issues persist beyond July 28, implement manual workaround for Auth0 configuration, use synthetic data for DH integration testing, and schedule post-UAT resolution with business sign-off on known limitations.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "28-Jul-2026",
+          "status": "Open",
+          "reasoning": "Both risks have ETAs that passed 7 and 12 days ago with no closure update. Mitigations are in progress (daily collaboration with DH & Edge, working with Ganesh and Drew) but no resolution is confirmed. Likely because ETAs are overdue and no closure is shown; Medium impact because issues may cause defects but are recoverable if resolved before Production."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Access to Premera Specific Tools for AAVA integration was needed by June 15, 2026 (passed 37 days ago) and is still open; Confirmation from DH on total premium fields was needed by July 6, 2026 (passed 16 days ago) and is still open. (ART - WSR - Dependencies & Blockers)",
+            "condition": "If AAVA tool access and DH total premium fields are not provided before UAT or Production.",
+            "consequence": "Agent functionality and BoB functionality may be incomplete or untested, increasing the risk of defects leaking to Production and reducing the productivity gains expected from AI agents."
+          },
+          "category": "Dependency delay",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Escalate AAVA tool access request to Premera IT security and procurement teams, confirm DH total premium fields delivery by July 30, and complete integration testing by August 5, 2026.",
+          "contingencyCorrectiveAction": "If AAVA tools remain unavailable, revert to manual workflows for affected tasks, document AI-assisted and manual paths, and defer agent functionality to post-Go-LIVE enhancement with client approval.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "05-Aug-2026",
+          "status": "Open",
+          "reasoning": "Both dependencies have need-by dates that passed 37 and 16 days ago with no resolution. Total Premium has new ETA July 30, but AAVA tool access has no ETA. Likely because both are significantly overdue; Medium impact because functionality may be incomplete but is recoverable if dependencies are resolved."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Six agent-related risks (Single LLM, Tools Integration, Agent Hardening, Agent Learning, Client Template Alignment, Tool/API Invocation Failures, Agent Orchestration) were opened in March 2026 and are still open as of July 22, 2026 with no ETA. (ART - WSR - Risk & Issue Register)",
+            "condition": "If agent-related risks are not resolved before Production deployment or mass producer onboarding.",
+            "consequence": "Agent functionality may underperform, fail, or produce incorrect outputs in Production, requiring manual intervention, reducing productivity gains, and increasing support effort during Hypercare."
+          },
+          "category": "Technical risk",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Document dual-path workflows for AI-assisted and manual tasks, implement retry logic and timeout handling for agent API calls, conduct 2-month velocity assessment, and complete agent hardening by August 10, 2026.",
+          "contingencyCorrectiveAction": "If agent performance is inadequate during UAT, disable underperforming agents, revert affected workflows to manual execution, and schedule post-Go-LIVE agent optimization with dedicated sprint allocation.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "10-Aug-2026",
+          "status": "Open",
+          "reasoning": "Six risks have been open for 4+ months with no ETA and no closure plan. Mitigations are defined (document limitations, use prompt-engineering workarounds, define hardening checklist, plan phased rollout, implement retry logic, define orchestration patterns) but no progress or ETA is shown. Possible because mitigations are defined but not completed; Medium impact because agent underperformance is recoverable with manual intervention but reduces expected benefits."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Work Assignment assumes test data and test environment will be made available by Company for all testing phases; WSR states 'Need support for upstream Data setup of integration & E2E scenarios' as of July 22, 2026. (ART - Work Assignment - Assumptions; ART - WSR - Project Health Summary)",
+            "condition": "If test data for integration and E2E scenarios is not provided before E2E and UAT testing.",
+            "consequence": "Integration and E2E testing may be incomplete or delayed, increasing the risk of defects leaking to Production during mass producer onboarding on October 22, 2026."
+          },
+          "category": "Test data dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish daily status calls with DH and Edge teams to expedite test data setup, create synthetic test data for critical scenarios, and complete data provisioning by August 1, 2026.",
+          "contingencyCorrectiveAction": "If test data remains unavailable by August 1, execute E2E testing with synthetic data only, document testing limitations, and schedule post-Go-LIVE validation with production data and business sign-off.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "Test data dependency was assumed to be met but is not fully met as of July 22. Support is being requested with daily calls enabled. Possible because support is in progress but no resolution is confirmed; Medium impact because incomplete testing increases defect leakage risk but is recoverable if data is provided."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "DevOps Engineer David from AI Platform Build Claims POD provides support on-need basis only; no dedicated DevOps resource is planned for this project. (ART - WSR - Key Decision Items)",
+            "condition": "If David is unavailable or overcommitted when infrastructure issues arise during UAT, Prod Deploy, Go LIVE, or Hypercare.",
+            "consequence": "Infrastructure issues may not be resolved timely, delaying Prod Deploy (August 25) or Go LIVE (September 2), or causing Production incidents during mass producer onboarding or Hypercare."
+          },
+          "category": "Key-person dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Identify backup senior DevOps resource from Ascendion pool, document all infrastructure runbooks and escalation procedures, and conduct knowledge transfer session with backup resource by August 1, 2026.",
+          "contingencyCorrectiveAction": "If David is unavailable during critical deployment or incident, engage backup DevOps resource immediately, escalate to Ascendion DevOps leadership for priority support, and rebaseline deployment timeline if resolution exceeds 4 hours.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "DevOps support is on-need basis only with no dedicated resource. David is shared with another POD. Possible because no issue has occurred yet but dependency is a structural risk; Medium impact because infrastructure issues could delay critical milestones but are recoverable if David is available."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "19 scope changes are documented with 12 marked as scope increase; 19 story points were Spike/Mid Sprint Changes and 16 story points were Carry Over in PI4 Sprint 3. (ART - WSR - Scope Change Tracker; ART - WSR - PI04 Sprint 3 Metrics)",
+            "condition": "If further scope additions are accepted without impact assessment or if Dual Role requirement (Medium effort, discussions underway) is approved.",
+            "consequence": "Further scope additions may consume remaining buffer, delaying UAT Signoff (August 14) and Go LIVE (September 2), or requiring additional effort beyond the $650,000 contract value."
+          },
+          "category": "Scope creep",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish formal change control board with Premera stakeholders, require impact assessment for all new requests, freeze scope for PI5 Sprint 3 except critical defects, and defer Dual Role to post-Go-LIVE.",
+          "contingencyCorrectiveAction": "If scope additions are mandated by client, invoke change request process immediately, document schedule and cost impact, and negotiate contract amendment or defer non-critical enhancements to Phase 2.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "25-Jul-2026",
+          "status": "Open",
+          "reasoning": "19 scope changes with 12 increases show pattern of scope volatility. 1 pending change (Dual Role) is under discussion. Change control process is defined but scope increases have been accepted. Possible because pattern exists and 1 change is pending; Medium impact because further additions may delay milestones but are recoverable within contract if managed."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R - 012",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "UAT Signoff (August 14), Prod Deploy (August 25), and Go LIVE (September 2) are three critical milestones within 19 days; UAT Signoff is 23 days from July 22, 2026. (ART - WSR - Timelines Check)",
+            "condition": "If UAT Signoff slips due to E2E delay, Backend unit test coverage gap, Total Premium fields delay, or test data dependency.",
+            "consequence": "Insufficient time will remain to complete Prod Deploy and Go LIVE by September 2, causing Go LIVE delay and extending Hypercare beyond the contract term end date of August 31, 2026."
+          },
+          "category": "Milestone clustering",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct daily milestone tracking with all stakeholders, prioritize critical-path activities for UAT, allocate buffer resources for Prod Deploy, and confirm all dependencies resolved by August 10, 2026.",
+          "contingencyCorrectiveAction": "Upon UAT Signoff delay beyond August 14, rebaseline Prod Deploy and Go LIVE dates immediately, negotiate phased Go-LIVE with client to protect critical functionality, and escalate to program leadership within 24 hours.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "10-Aug-2026",
+          "status": "Open",
+          "reasoning": "Three critical milestones are clustered within 19 days with no buffer. E2E milestone is 7 days overdue, Backend unit test coverage is 23 percentage points below target, Total Premium fields are delayed, and test data dependency is not fully met. Likely because multiple upstream risks threaten UAT Signoff; High impact because Go LIVE delay affects mass producer onboarding and extends work beyond contract term."
+        },
+        {
+          "sNo": 13,
+          "riskId": "R - 013",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "Go-Green plan states 'daily collaboration with DH & Edge and business team' but provides no specific actions, ETAs, or success criteria; no plan is stated for E2E milestone that passed with 0% progress, closing 6 agent-related risks with no ETA, or closing Backend unit test coverage gap. (ART - WSR - Project Health Summary; ART - WSR - Risk & Issue Register)",
+            "condition": "If specific actions with ETAs and success criteria are not defined and executed to address E2E delay, Backend unit test coverage gap, and 6 agent-related risks.",
+            "consequence": "Schedule Minor Deviation (yellow) may escalate to Missed/Delayed (red), causing UAT Signoff (August 14) and Go LIVE (September 2) to slip, and requiring escalation to client leadership."
+          },
+          "category": "Weak mitigation plan",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct emergency risk review with all stakeholders by July 25, define specific actions with owners and ETAs for E2E, Backend coverage, and agent risks, and publish revised Go-Green plan.",
+          "contingencyCorrectiveAction": "If Go-Green plan remains incomplete by July 28, escalate to Ascendion and Premera program leadership immediately, request emergency governance meeting, and rebaseline all at-risk milestones with client approval.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "25-Jul-2026",
+          "status": "Open",
+          "reasoning": "Go-Green plan lacks specific actions, ETAs, and success criteria. E2E is 7 days overdue with no plan, 6 agent risks are open 4+ months with no ETA, and Backend unit test coverage gap has no plan. Likely because multiple issues are unaddressed and no concrete plan exists; Medium impact because escalation is likely but is recoverable if plan is defined and executed."
+        },
+        {
+          "sNo": 14,
+          "riskId": "R - 014",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Code Smells are 190 total with 2 Critical and 80 Major; CVEs are 86 total with 4 Critical and 82 High (all on alpine base image); Test Failure Rate is 15% (11 of 71 test cases failed); 1 bug spilled from prior sprint. (ART - WSR - PI04 Sprint 3 Metrics)",
+            "condition": "If code quality issues, CVEs, and test failures are not resolved before Production deployment.",
+            "consequence": "Defects may leak to Production, causing failures during mass producer onboarding on October 22, 2026, requiring rollback, and causing reputational damage with Premera."
+          },
+          "category": "Defect leakage",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct effectiveness review of all QA artifacts, resolve 2 Critical and 80 Major Code Smells by August 5, upgrade alpine base image to address CVEs, and re-execute failed test cases.",
+          "contingencyCorrectiveAction": "If Critical CVEs remain unresolved by Prod Deploy, implement compensating security controls, increase manual code review frequency, document known vulnerabilities, and schedule post-Go-LIVE remediation with InfoSec approval.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "05-Aug-2026",
+          "status": "Open",
+          "reasoning": "Code Smells and CVEs are present but majority are due to comments and alpine base image per WSR. Test Failure Rate is 15% but all tests are executed. 1 bug spilled but total bugs are 11 with 1 open. Possible because issues are present but some are explained and mitigated; Medium impact because defect leakage could cause Production issues but is recoverable if issues are resolved before deployment."
+        }
+      ]
+    }
+  ]
+}
