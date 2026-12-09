@@ -1,0 +1,319 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT",
+        "ART"
+      ],
+      "sourcesNotAvailable": [],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Mass Producer Onboarding Rollback",
+          "riskDescription": {
+            "context": "The portal has been deployed to production and a big-bang rollout approach was chosen to onboard several thousand producers simultaneously (ALT - Key Triggers). End-to-end registration was validated with only a small pilot group prior to the mass send (ALT - Risk). The project is on the active watchlist with a high-concern classification (ALT - Key Triggers).",
+            "condition": "If issues are encountered during or after the mass onboarding event, the rollout may need to be rolled back and the registration process remediated across a large user base.",
+            "consequence": "A rollback would disrupt producer access to the portal across all lines of business, require significant remediation effort, and damage client confidence in the solution's readiness, potentially triggering escalation and reputational impact."
+          },
+          "category": "Operational/Support",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish phased rollout with cohorts of 250 producers per wave, validating registration and authentication success before next wave activation.",
+          "contingencyCorrectiveAction": "Upon detection of registration failure rate exceeding 5%, immediately halt onboarding emails, activate incident bridge with client and identity provider, and execute rollback within 4 hours.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "20-Oct-2026",
+          "status": "Open",
+          "reasoning": "The ALT deck explicitly names this as an escalation trigger and the project is on the active watchlist. Validation was performed with only a small pilot group before a very large simultaneous rollout, leaving limited evidence that the system will behave consistently at full scale. A similar-project pattern confirms that insufficient pre-production scale testing raises rollback likelihood."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Scope Change Governance",
+          "riskDescription": {
+            "context": "The project has already absorbed approximately fourteen scope changes equivalent to nearly a full sprint of additional effort, and the risk is currently identified with mitigation still being developed (EMS - Risk). The work assignment defines a formal change control process requiring sign-off before new scope is actioned (ART - SOW Terms).",
+            "condition": "Further scope additions may continue to be absorbed informally without invoking the agreed change control process, particularly as the project moves through later build and testing phases.",
+            "consequence": "Uncontrolled scope growth could exhaust available sprint capacity, leave agreed deliverables incomplete, and create disputes about what is covered under the current work assignment, potentially requiring renegotiation of obligations."
+          },
+          "category": "Scope/Change Control",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement mandatory change request approval gate requiring client product owner sign-off and impact assessment before any new scope enters sprint backlog.",
+          "contingencyCorrectiveAction": "When cumulative unplanned scope exceeds 1.5 sprints effort, escalate to client executive sponsor and invoke formal change control to renegotiate deliverables or extend timeline.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "The volume of changes already absorbed without a finalised mitigation plan indicates the change control process is not yet consistently enforced (EMS - Risk). A similar-project pattern shows that mid-cycle scope additions without formal governance tend to persist and compound. The risk is corroborated by both EMS and ART evidence."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Contract Coverage Gap",
+          "riskDescription": {
+            "context": "The work assignment term ends in late August 2026, while the project end date recorded in the delivery system extends to the end of December 2026 (ART - SOW Terms). Activities including hypercare, knowledge transfer, and final documentation are scoped to occur after the development and testing phases (ART - SOW Terms).",
+            "condition": "Delivery activities, including hypercare support and knowledge transfer, may continue beyond the work assignment's stated end date without a formally executed extension or amendment in place.",
+            "consequence": "Work performed outside the covered term would lack contractual backing, creating disputed obligations around scope, effort, and support responsibilities, and exposing both parties to unresolved liability."
+          },
+          "category": "Contractual",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Initiate contract amendment negotiation by November 1 to extend SOW term through December 31, 2026, covering hypercare and knowledge transfer phases.",
+          "contingencyCorrectiveAction": "If amendment is not executed by August 15, immediately issue stop-work notice for post-August activities and escalate to legal and client procurement for expedited resolution.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The gap between the SOW end date and the project end date is several months, and the SOW explicitly scopes hypercare and knowledge transfer as post-go-live activities, making it highly plausible that work will extend beyond the current term. A similar-project pattern confirms that engagements operating without a signed extension create contractual ambiguity. No evidence of a renewal or amendment in progress was found in the context."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Identity Provider Integration at Scale",
+          "riskDescription": {
+            "context": "The portal's authentication and user registration depend on an identity provider integration, which was validated end-to-end with only a small pilot group before the mass rollout (ALT - Key Triggers). The work assignment lists the identity provider as a third-party dependency requiring availability and API access (ART - SOW Terms).",
+            "condition": "The identity provider service may experience throttling, rate-limiting, or configuration issues when processing simultaneous registration and authentication requests from a very large number of users.",
+            "consequence": "Producers could be unable to complete registration or log in, rendering the portal inaccessible at the point of maximum business need and requiring emergency remediation with the third-party provider."
+          },
+          "category": "Third-Party",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct load testing with identity provider simulating 500 concurrent registrations and 1,000 concurrent logins, validating rate limits and throttling thresholds before rollout.",
+          "contingencyCorrectiveAction": "Upon authentication failure rate exceeding 10%, activate pre-negotiated identity provider escalation path with 30-minute SLA and implement registration queue to throttle concurrent requests.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "18-Oct-2026",
+          "status": "Open",
+          "reasoning": "Scale testing was limited to a small pilot group, leaving the identity provider's behaviour under mass concurrent load unvalidated (ALT - Key Triggers). A similar-project pattern shows that identity provider throttling under high load is a recurring production risk. The dependency is explicitly listed in the work assignment, and no evidence of load testing at full scale was found in the context."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Data Hub API Performance at Scale",
+          "riskDescription": {
+            "context": "The integration with live Data Hub APIs was previously flagged as a risk because performance and non-functional requirement issues would only become visible after live integration (EMS - Risk). That risk has since been marked resolved, but the portal is now in production and the mass onboarding event will generate real-world load across all lines of business for the first time (ALT - Key Triggers).",
+            "condition": "The Data Hub APIs may exhibit latency, throughput, or stability issues under the load generated by several thousand producers accessing book-of-business data simultaneously.",
+            "consequence": "Producers could experience slow or failed data retrieval across the portal's core features, undermining the value of the rollout and requiring urgent performance investigation and remediation with the client's data platform team."
+          },
+          "category": "Technical/Architecture",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Execute Data Hub API performance testing with 2,500 concurrent user load, validating response times under 3 seconds and throughput capacity before production rollout.",
+          "contingencyCorrectiveAction": "When Data Hub API response time exceeds 5 seconds for more than 10% of requests, activate caching layer and escalate to client data platform team for immediate capacity scaling.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "18-Oct-2026",
+          "status": "Open",
+          "reasoning": "The prior risk explicitly noted that NFR issues would only surface post-integration (EMS - Risk), and the portal has now moved to production with a large simultaneous user load imminent. The resolution of the prior risk addressed the integration itself, not the performance behaviour at scale. This is a second-order event supported by both EMS and ALT evidence."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Client Approval and Sign-off Delays",
+          "riskDescription": {
+            "context": "The work assignment requires the client to review and approve deliverables within fifteen business days of submission, and assumes that stakeholders, a designated product owner, and UAT participants will be reasonably available throughout the engagement (ART - SOW Terms). No governance feedback or client review records were returned in the delivery system (EMS - RAG).",
+            "condition": "The client's product owner or designated approvers may not be consistently available to review and sign off on phase deliverables, architecture artefacts, or UAT outcomes within the agreed window.",
+            "consequence": "Delayed approvals would stall progression between phases, compress testing timelines, and leave the team unable to proceed to subsequent activities, creating pressure on the remaining delivery period."
+          },
+          "category": "Customer/Stakeholder",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish weekly approval checkpoint meetings with product owner and stakeholders, tracking pending approvals and escalating items approaching 10-day review threshold.",
+          "contingencyCorrectiveAction": "If approval exceeds 15 business days, escalate to client executive sponsor and invoke deemed-approved clause per contract terms to unblock delivery progression.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "28-Oct-2026",
+          "status": "Open",
+          "reasoning": "The assumption of stakeholder availability is explicitly stated in the work assignment but has no corroborating evidence of active governance cadence in the delivery system. A similar-project pattern shows that client approval delays are a recurring cause of delivery stalls, particularly in healthcare engagements with multiple sign-off gates. Rated Possible because no current signal of unavailability exists."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Third-Party SSO Link Availability",
+          "riskDescription": {
+            "context": "The portal scope includes single sign-on links to several external third-party systems for specific lines of business, and these integrations are listed as third-party dependencies in the work assignment (ART - SOW Terms). Integration with systems not identified during discovery is explicitly out of scope (ART - SOW Terms).",
+            "condition": "One or more of the external third-party systems may be unavailable, change their integration interface, or impose access restrictions that prevent the portal's SSO links from functioning correctly in production.",
+            "consequence": "Producers relying on those links for specific business functions would encounter broken or inaccessible features within the portal, reducing the portal's utility and generating support incidents that may fall outside the agreed scope."
+          },
+          "category": "Third-Party",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate all third-party SSO integrations in production environment weekly, monitoring endpoint availability and authentication success rates with automated health checks.",
+          "contingencyCorrectiveAction": "Upon SSO link failure, display fallback message with direct login instructions and contact information, and notify affected producers within 2 hours via email communication.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "Multiple external system integrations are in scope and each represents an independent dependency on a party outside the team's control (ART - SOW Terms). A similar-project pattern shows that external vendor availability and interface changes are a recurring source of production issues. Rated Possible because no current signal of a specific failure exists, but the number of dependencies makes at least one issue plausible."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Test Data and Environment Provisioning",
+          "riskDescription": {
+            "context": "The work assignment assumes the client will provide test data and test environments for all testing phases, and that security clearances and access permissions will be granted to the development team (ART - SOW Terms). The delivery system returned no records for assumptions or dependencies, leaving their current status unverifiable (EMS - Assumption).",
+            "condition": "The client may delay provisioning test environments, granting security clearances, or supplying representative test data, particularly for sensitive producer and member data subject to regulatory controls.",
+            "consequence": "Testing activities could be blocked or forced to proceed with incomplete or non-representative data, leaving defects undetected until production and increasing the risk of issues surfacing during or after the mass onboarding event."
+          },
+          "category": "Data Readiness",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Submit formal test data and environment requirements to client by October 28, tracking provisioning status weekly and escalating delays exceeding 5 business days.",
+          "contingencyCorrectiveAction": "If test data is not provided within 10 business days of request, generate synthetic test data using anonymization tools and document testing limitations for client acceptance.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "28-Oct-2026",
+          "status": "Open",
+          "reasoning": "The dependency on client-provided test data and environments is explicitly stated in the work assignment, and the healthcare context introduces additional access controls around sensitive data. A similar-project pattern shows that test data and environment delays are a recurring cause of blocked testing. Rated Possible because no current signal of a specific delay exists, but the assumption has no confirmed status in the delivery system."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Key Resource Continuity",
+          "riskDescription": {
+            "context": "The project has a single named engineering manager and a single named delivery manager, with no offshore resources recorded and no backup or secondary technical leads identified in the delivery system (EMS - OBS). The project is in an active build and system integration testing stage with complex integrations across multiple systems (EMS - RAG).",
+            "condition": "One or more key engineers or the engineering manager may leave the project or become unavailable, and their domain knowledge of the portal's architecture, integration design, or RBAC configuration may not be adequately documented or transferred.",
+            "consequence": "The remaining team would face gaps in understanding critical design decisions, slowing development and increasing the risk of defects in areas such as authentication, data access controls, and multi-LOB business logic."
+          },
+          "category": "Knowledge Continuity",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct bi-weekly architecture and integration design knowledge sharing sessions, documenting key decisions and maintaining up-to-date technical architecture diagrams in shared repository.",
+          "contingencyCorrectiveAction": "Upon key resource departure, immediately assign backup technical lead from practice bench and conduct 2-week knowledge transfer with departing resource before transition.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The project has a small named leadership structure with no documented backup, and the complexity of the integration landscape means individual knowledge concentration is high. A similar-project pattern shows that key-person departure in mid-delivery phases is a recurring risk with high impact when knowledge transfer is not proactive. Rated Possible because no attrition signal is present in the context."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Hypercare Support Obligations",
+          "riskDescription": {
+            "context": "The work assignment defines a four-week post-go-live hypercare period requiring incident resolution in accordance with the client's service level agreements and active monitoring (ART - SOW Terms). The portal has been deployed to production and a large-scale onboarding event has been initiated, making the hypercare period imminent (ALT - Key Triggers).",
+            "condition": "The volume and complexity of incidents arising from the mass onboarding event may exceed what the team can resolve within the client's SLA thresholds, particularly if issues involve third-party systems or require client-side access changes.",
+            "consequence": "Unresolved incidents within the SLA window could damage the client relationship, trigger escalation, and extend the hypercare period beyond the four weeks covered under the current work assignment, creating obligations not covered by the existing contract."
+          },
+          "category": "Operational/Support",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish dedicated hypercare support rotation with defined escalation paths, documenting incident triage procedures and client SLA thresholds before go-live.",
+          "contingencyCorrectiveAction": "If incident backlog exceeds 20 open tickets or SLA breach rate exceeds 15%, activate additional support resources from practice bench and extend hypercare by 2 weeks.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "22-Oct-2026",
+          "status": "Open",
+          "reasoning": "The hypercare obligation is contractually defined and the mass onboarding event creates a high-probability source of concurrent incidents (ART - SOW Terms, ALT - Key Triggers). A similar-project pattern shows that post-go-live incident volumes frequently exceed estimates when large user populations onboard simultaneously. Rated Possible because the onboarding outcome is still awaited and no incidents have been confirmed."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "AAVA Framework Post-Term Dependency",
+          "riskDescription": {
+            "context": "The work assignment incorporates a proprietary agent framework under a term-based license that expires at the end of the work assignment, and the contractor warrants that the framework will not be required for the deliverables to function after the term (ART - SOW Terms). The framework is used for development acceleration and agent orchestration throughout the build phase (ART - SOW Terms).",
+            "condition": "If the delivered portal components have undisclosed or indirect dependencies on the proprietary framework that are not identified before the term ends, the client may find that certain portal functions degrade or fail after the license expires.",
+            "consequence": "The client would need to either procure a separate license for the framework or undertake remediation work to remove the dependency, creating unplanned effort and potential disputes about the contractor's warranty obligations."
+          },
+          "category": "Product/Platform Limitation",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct comprehensive dependency audit by November 15, validating all portal components function independently without AAVA framework runtime dependencies.",
+          "contingencyCorrectiveAction": "If framework dependency is discovered post-term, provide client with 90-day extended license at no cost and remediate dependency within that window per warranty obligation.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "The warranty clause in the work assignment explicitly addresses this risk, indicating it was identified as a concern during contracting (ART - SOW Terms). The complexity of agent orchestration integrations makes it plausible that indirect dependencies could be overlooked. Rated Possible because the warranty provides a contractual safeguard, but its effectiveness depends on thorough dependency validation before term end."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R - 012",
+          "subjectArea": "Security and Compliance Governance",
+          "riskDescription": {
+            "context": "The portal handles sensitive producer and member data across multiple lines of business and is governed by role-based access controls aligned with regulatory requirements (ART - SOW Terms). The work assignment assumes that security policies, compliance requirements, and data governance rules will be shared during the discovery phase (ART - SOW Terms). No security or compliance governance records were returned from the delivery system (EMS - RAG).",
+            "condition": "Security policies or regulatory requirements applicable to producer data may not have been fully shared or incorporated into the portal's access control and data handling design, or may change after the design is baselined.",
+            "consequence": "The portal could be found non-compliant with applicable data protection or healthcare regulatory requirements, requiring rework of access controls, data handling logic, or audit mechanisms, and exposing the client to regulatory risk."
+          },
+          "category": "Security/Compliance",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct security and compliance design review with client CISO and compliance officer by November 1, validating RBAC model and data handling against regulatory requirements.",
+          "contingencyCorrectiveAction": "Upon identification of compliance gap, immediately implement compensating controls, engage client legal and compliance teams, and schedule remediation sprint within 2 weeks of discovery.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The healthcare and insurance context introduces regulatory obligations around producer and member data, and the assumption that compliance requirements would be shared during discovery has no confirmed status in the delivery system. A similar-project pattern shows that undocumented compliance requirements surface as late-stage rework risks. Rated Possible because no specific compliance gap has been identified in the context."
+        },
+        {
+          "sNo": 13,
+          "riskId": "R - 013",
+          "subjectArea": "Knowledge Transfer and Documentation Handover",
+          "riskDescription": {
+            "context": "The work assignment requires the delivery of user manuals, admin guides, and formal knowledge transfer sessions as part of the final phase, with sign-off required post-handover (ART - SOW Terms). The project is currently in the build and system integration testing stage, and no documentation or knowledge transfer artefacts have been referenced in the delivery system (EMS - RAG).",
+            "condition": "Knowledge transfer and documentation activities may be deferred to the final weeks of the engagement and may not be completed to the depth required for the client's operational team to independently manage and support the portal.",
+            "consequence": "The client's operational team could be left without sufficient knowledge to manage user access, troubleshoot integration issues, or administer the portal after the engagement ends, increasing dependency on the delivery team beyond the agreed term."
+          },
+          "category": "Knowledge Continuity",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Initiate documentation development by November 1, delivering user manual, admin guide, and runbook drafts for client review 4 weeks before final handover.",
+          "contingencyCorrectiveAction": "If documentation sign-off is delayed, provide 30-day extended support window at no cost to allow client operational team to validate documentation completeness through hands-on use.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "Knowledge transfer is scoped as a final-phase activity with no evidence of early documentation being produced, which is a common pattern that leads to compressed and incomplete handover. A similar-project pattern confirms that late-stage knowledge transfer frequently results in gaps that extend post-delivery dependency. Rated Possible because the project is still in build phase and there is time to address this proactively."
+        },
+        {
+          "sNo": 14,
+          "riskId": "R - 014",
+          "subjectArea": "Cloud Infrastructure Provisioning",
+          "riskDescription": {
+            "context": "The work assignment assumes that cloud infrastructure and necessary environments will be provided by the client before the start of development, and that the client is accountable for provisioning infrastructure including environments and access (ART - SOW Terms). The delivery system returned no records for dependencies or assumptions, leaving their current fulfilment status unverifiable (EMS - Dependency).",
+            "condition": "Cloud environment provisioning for staging, acceptance, or production environments may be delayed due to the client's internal approval cycles, competing infrastructure priorities, or access permission processes.",
+            "consequence": "Development and testing activities dependent on those environments could be blocked, compressing the available time for integration testing and increasing the risk of defects reaching production."
+          },
+          "category": "Environment/Infrastructure",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Submit environment provisioning requests to client infrastructure team 4 weeks before required availability, tracking status weekly and escalating delays exceeding 5 business days.",
+          "contingencyCorrectiveAction": "If environment is not provisioned within 2 weeks of required date, provision temporary Azure sandbox environment for testing and notify client of timeline impact.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "08-Nov-2026",
+          "status": "Open",
+          "reasoning": "The client is accountable for environment provisioning and the assumption has no confirmed fulfilment status in the delivery system. A similar-project pattern shows that client-side infrastructure provisioning delays are a recurring cause of blocked development and testing activities. Rated Possible because the project is already in build phase, suggesting some environments are available, but later-phase environments may not yet be provisioned."
+        },
+        {
+          "sNo": 15,
+          "riskId": "R - 015",
+          "subjectArea": "Governance Cadence and Escalation",
+          "riskDescription": {
+            "context": "The work assignment defines quarterly business reviews, monthly progress reviews, and sprint review ceremonies as the governance structure for the engagement (ART - SOW Terms). No governance feedback or client review records were returned from the delivery system, and the project is on the active watchlist (ALT - Key Triggers, EMS - RAG).",
+            "condition": "Governance meetings may not be consistently held or may lack the participation of key client decision-makers, leaving risks, blockers, and scope decisions unresolved between formal review cycles.",
+            "consequence": "Issues that require client decisions or escalation could remain open for extended periods, reducing the team's ability to respond to emerging risks and creating misalignment between the client's expectations and the team's delivery priorities."
+          },
+          "category": "Governance/Process",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish monthly governance review with client executive sponsor and product owner, tracking open decisions and risks with documented action items and owners.",
+          "contingencyCorrectiveAction": "If governance meeting is cancelled or decision remains open for more than 15 days, escalate to client executive sponsor via email and request expedited resolution within 5 business days.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The absence of governance feedback records in the delivery system and the watchlist classification together suggest that the governance cadence may not be fully established or effective. A similar-project pattern shows that irregular governance participation by client stakeholders is a recurring cause of unresolved blockers. Rated Possible because the watchlist status alone does not confirm a governance breakdown."
+        }
+      ]
+    }
+  ]
+}
