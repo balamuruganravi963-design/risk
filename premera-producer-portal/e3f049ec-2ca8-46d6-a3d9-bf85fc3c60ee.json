@@ -1,0 +1,261 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Producer Portal Development - Phase 1",
+      "projectStatus": "Watchlist",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "ALT",
+        "ART"
+      ],
+      "sourcesNotAvailable": [
+        "EMS",
+        "PEER"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The UAT signoff milestone (August 14, 2026) is 69 days overdue as of October 22, 2026, with no completion stated, yet production deployment is complete and mass producer onboarding to 2,500+ producers via big-bang rollout is planned for October 22, 2026 (ART - WSR - Timelines Check; ALT - Watchlist Dashboard).",
+            "condition": "If issues are encountered during the mass producer onboarding to 2,500+ producers.",
+            "consequence": "The rollout may need to be rolled back and remediated, delaying producer access and impacting business operations."
+          },
+          "category": "Milestone slippage",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct daily production monitoring with dedicated support team to detect and triage onboarding issues within 4 hours of occurrence.",
+          "contingencyCorrectiveAction": "Upon detection of critical onboarding failures affecting more than 5% of producers, activate rollback procedure within 24 hours and escalate to project steering committee immediately.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "22-Oct-2026",
+          "status": "Open",
+          "reasoning": "The UAT signoff milestone is 69 days overdue with no stated completion, and production deployment proceeded to mass onboarding without this gate. The big-bang rollout to 2,500+ producers is already in progress as of October 22, and the ALT source explicitly states the risk of rollback if issues are encountered. Likelihood is Very Likely because the event (mass onboarding without UAT signoff) is already occurring. Impact is High because rollback of a mass onboarding to 2,500+ producers would cause major business disruption and delay producer access."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Backend code coverage is 57%, which is 23 percentage points below the 80% target for microservices, as of July 15, 2026 (99 days before as-of date), with no update on whether this was addressed before production deployment on October 22, 2026 (ART - WSR - PI04 Sprint 3 Metrics; ART - Work Assignment - Deliverables and Acceptance Criteria).",
+            "condition": "If defects surface during the mass producer onboarding to 2,500+ producers.",
+            "consequence": "Production incidents may occur, requiring rollback and remediation, and delaying producer access."
+          },
+          "category": "Defect leakage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement enhanced regression testing for all critical backend services and establish production smoke test suite executed every 2 hours during onboarding period.",
+          "contingencyCorrectiveAction": "Once production defects exceed 3 high-severity incidents within 24 hours, deploy hotfix team and initiate phased rollback starting with most recent onboarded cohort.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "22-Oct-2026",
+          "status": "Open",
+          "reasoning": "Backend code coverage is 23 percentage points below the stated 80% target, and the last measurement is 99 days old with no update before production deployment. The mass onboarding to 2,500+ producers is in progress, creating exposure to defect leakage. Likelihood is Likely because the coverage gap is significant and no remediation is stated, but defects have not yet materialized. Impact is High because production incidents during mass onboarding to 2,500+ producers would require rollback and cause major business disruption."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "86 CVEs (4 critical, 82 high) were present on the alpine base image as of July 15, 2026 (99 days before as-of date), with no update on remediation before production deployment on October 22, 2026 (ART - WSR - PI04 Sprint 3 Metrics).",
+            "condition": "If the critical or high CVEs are exploited during mass producer onboarding or hypercare.",
+            "consequence": "A security incident or data breach may occur, impacting producer data confidentiality and regulatory compliance."
+          },
+          "category": "Security vulnerability",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Deploy Web Application Firewall with updated rulesets and conduct daily vulnerability scans with automated alerting for new CVE exploitation attempts.",
+          "contingencyCorrectiveAction": "If security breach indicators are detected, isolate affected containers within 1 hour, engage incident response team, and notify CISO and client security lead within 2 hours.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "4 critical and 82 high CVEs were present 99 days ago with no stated remediation before production deployment. The application is now in production with mass onboarding to 2,500+ producers in progress. Likelihood is Possible because CVEs are present but exploitation is not certain and depends on external threat actors. Impact is High because a security incident or breach involving producer data would have regulatory, reputational, and contractual consequences."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Integration testing was 0% complete as of July 15, 2026 (99 days before as-of date), with no update on completion before production deployment on October 22, 2026 (ART - WSR - Progress metrics).",
+            "condition": "If integration defects surface during the mass producer onboarding to 2,500+ producers.",
+            "consequence": "Production incidents may occur, requiring rollback and remediation, and delaying producer access."
+          },
+          "category": "Integration testing gap",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Execute end-to-end integration test suite covering all Data Hub, Auth0, and Edge integration points daily during onboarding phase with results reviewed each morning.",
+          "contingencyCorrectiveAction": "Upon integration failure affecting user registration or BoB data retrieval, switch to manual workaround process and deploy integration fix within 8 hours with emergency change approval.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "22-Oct-2026",
+          "status": "Open",
+          "reasoning": "Integration testing was 0% complete 99 days ago, and no completion is stated before production deployment. The mass onboarding to 2,500+ producers is in progress, creating exposure to integration defects. Likelihood is Likely because integration testing was not completed and integration issues are common in multi-system environments. Impact is High because production incidents during mass onboarding to 2,500+ producers would require rollback and cause major business disruption."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "Production deployment occurred on October 22, 2026, which is 52 days after the SOW end date of August 31, 2026, with no extension or change request stated (ART - Work Assignment - Term; ALT - Watchlist Dashboard).",
+            "condition": "If the client does not accept milestones 4-7 or delays payment due to work beyond the SOW term.",
+            "consequence": "Revenue recognition may be delayed and margin may erode due to uncovered effort."
+          },
+          "category": "Commercial coverage gap",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Initiate formal change request process immediately to document scope extension and secure written approval for milestones 4-7 within 10 business days.",
+          "contingencyCorrectiveAction": "If client disputes milestone acceptance beyond 15 business days, escalate to account executive and legal team to negotiate payment terms and protect revenue recognition for Q4.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "08-Nov-2026",
+          "status": "Open",
+          "reasoning": "Production deployment occurred 52 days after the SOW end date with no stated extension or change request, and milestones 4-7 ($487,500, 75% of contract value) are not stated as complete. Likelihood is Possible because the client may accept the work despite the SOW term lapse, but the lack of formal coverage creates uncertainty. Impact is High because $487,500 (75% of contract value) is at risk of delayed payment or non-acceptance, materially affecting revenue and margin."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "Production deployment is complete as of October 22, 2026, yet milestones 4 (Development & Testing, $97,500), 5 (UAT, $130,000), and 6 (Go-Live, $130,000) are not stated as complete, representing $357,500 (55% of the $650,000 contract value) (ART - Work Assignment - Compensation and Payment; ALT - Watchlist Dashboard).",
+            "condition": "If the client does not accept milestones 4-6 within the 15 business day acceptance period.",
+            "consequence": "Payment for $357,500 may be delayed, impacting revenue recognition and cash flow."
+          },
+          "category": "Milestone payment delay",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Submit milestone completion documentation with acceptance criteria evidence for milestones 4-6 to client program manager within 3 business days and track acceptance status daily.",
+          "contingencyCorrectiveAction": "If acceptance is not received within 10 business days, escalate to client sponsor and propose interim payment arrangement to maintain cash flow while acceptance is finalized.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "Production deployment is complete, but milestones 4-6 are not stated as complete or accepted, and the 15 business day acceptance period may have started. Likelihood is Possible because the client may accept the milestones, but the lack of stated completion creates uncertainty. Impact is High because $357,500 (55% of contract value) is at risk of delayed payment, materially affecting revenue recognition and cash flow."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "3 open risks (DH Integration data mapping, Total Premium 4 fields, Auth0 change propagation) have ETAs that passed 84-104 days ago (July 10, July 15, July 30) as of October 22, 2026, with no update on closure after July 22, 2026 (ART - WSR - Risk & Issue Register).",
+            "condition": "If the underlying issues from these 3 risks surface during the mass producer onboarding to 2,500+ producers.",
+            "consequence": "Production incidents may occur, requiring rollback and remediation, and delaying producer access."
+          },
+          "category": "Overdue mitigation",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate resolution status of all 3 overdue risks by conducting production smoke tests for DH data mapping, total premium calculation, and Auth0 configuration by October 25.",
+          "contingencyCorrectiveAction": "If any of the 3 risks materialize during onboarding, activate workaround procedures and communicate known issue status to affected producers within 4 hours.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "3 risks are 84-104 days past their ETAs with no update on closure, and the mass onboarding to 2,500+ producers is in progress. Likelihood is Possible because the risks may have been resolved without documentation, but the lack of update creates uncertainty. Impact is Medium because production incidents from these specific risks (data mapping, total premium fields, Auth0 propagation) would be noticeable but may not require full rollback if isolated."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Dependency 20 (Access to Premera Specific Tools for AAVA integration) is critical, was needed by June 15, 2026, had an ETA of June 15, 2026, and was still open as of July 22, 2026, making it 129 days overdue as of October 22, 2026, with no update on closure (ART - WSR - Dependencies & Blockers).",
+            "condition": "If AAVA-dependent features are used during the mass producer onboarding to 2,500+ producers.",
+            "consequence": "Functionality failures may occur, causing production incidents and requiring rollback or workaround."
+          },
+          "category": "Dependency overdue",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Confirm AAVA integration status and disable AAVA-dependent features in production if tools access remains unavailable, reverting to manual processes for affected workflows.",
+          "contingencyCorrectiveAction": "If AAVA functionality fails during onboarding, redirect users to manual support channel and deploy non-AAVA backup service within 2 hours to maintain continuity.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "The critical dependency for AAVA integration is 129 days overdue with no update on closure, and the mass onboarding to 2,500+ producers is in progress. Likelihood is Possible because the dependency may have been resolved without documentation, or AAVA-dependent features may not be in the critical path for onboarding. Impact is Medium because AAVA-dependent functionality failures would be noticeable but may not require full rollback if workarounds are available."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Dependency 26 (Confirmation from DH on total premium fields) is high priority, was needed by July 6, 2026, had no ETA, and was still open as of July 22, 2026, making it 108 days past need date as of October 22, 2026, with no update on closure (ART - WSR - Dependencies & Blockers).",
+            "condition": "If incorrect total premium values are displayed during the mass producer onboarding to 2,500+ producers.",
+            "consequence": "Data accuracy issues may occur, causing customer escalation and loss of confidence in the portal."
+          },
+          "category": "Data accuracy risk",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate total premium calculation logic against business requirements and conduct spot-check audits of premium values for first 100 onboarded producers by October 24.",
+          "contingencyCorrectiveAction": "If premium calculation errors are reported by producers, display disclaimer message on BoB page and provide manual verification process while fix is deployed within 24 hours.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "24-Oct-2026",
+          "status": "Open",
+          "reasoning": "The high-priority dependency for DH total premium confirmation is 108 days past need date with no update on closure, and the mass onboarding to 2,500+ producers is in progress. Likelihood is Possible because the dependency may have been resolved without documentation, or total premium fields may not be in the critical path for onboarding. Impact is Medium because data accuracy issues with total premium would be noticeable and cause customer escalation, but may not require full rollback."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "19 scope changes were tracked, with 16 agreed (including scope increases), but no formal change request or amendment to the Work Assignment is stated (ART - WSR - Scope Change Tracker; ART - Work Assignment - Change Management).",
+            "condition": "If the effort for the 16 agreed scope increases is not covered by a change request.",
+            "consequence": "Margin may erode due to uncovered effort, reducing project profitability."
+          },
+          "category": "Scope creep",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Document all 16 agreed scope changes with effort estimates and submit consolidated change request to client for approval by November 5 to protect margin.",
+          "contingencyCorrectiveAction": "If change request approval is delayed beyond November 15, escalate to account manager to negotiate cost recovery or defer non-critical scope items to Phase 2.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "05-Nov-2026",
+          "status": "Open",
+          "reasoning": "16 scope increases were agreed with no stated change request or amendment, and production deployment occurred 52 days after the SOW end date. Likelihood is Likely because the scope increases are documented as agreed and likely consumed effort, but no change request is stated. Impact is Medium because margin erosion from uncovered effort would be noticeable but may not breach contractual thresholds if the fixed price absorbs some overrun."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Test failure rate was 15% (11 of 71 functional test cases failed) and 1 bug was open and spilled from PI4 Sprint 2 as of July 15, 2026 (99 days before as-of date), with no update on resolution before production deployment on October 22, 2026 (ART - WSR - PI04 Sprint 3 Metrics).",
+            "condition": "If the defects from the 15% test failure rate and the open bug surface during the mass producer onboarding to 2,500+ producers.",
+            "consequence": "Production incidents may occur, requiring rollback and remediation, and delaying producer access."
+          },
+          "category": "Defect leakage",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Re-execute all 71 functional test cases in production environment by October 25 and document pass/fail status with root cause analysis for any failures.",
+          "contingencyCorrectiveAction": "If defects from failed test cases materialize in production, deploy hotfix within 12 hours and communicate workaround instructions to support team and affected producers.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "15% test failure rate and 1 open bug were present 99 days ago with no update on resolution before production deployment, and the mass onboarding to 2,500+ producers is in progress. Likelihood is Possible because the defects may have been resolved without documentation, but the lack of update creates uncertainty. Impact is Medium because production incidents from these specific defects would be noticeable but may not require full rollback if isolated."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R - 012",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "190 code smells (2 critical, 80 major, 104 minor, 4 info) were present as of July 15, 2026 (99 days before as-of date), with majority due to comments and mocking, and no update on remediation before production deployment on October 22, 2026 (ART - WSR - PI04 Sprint 3 Metrics).",
+            "condition": "If code changes are required during the hypercare period (4 weeks post go-live).",
+            "consequence": "Rework effort may increase and defect risk may rise due to poor code maintainability."
+          },
+          "category": "Technical debt",
+          "probability": "Likely",
+          "impact": "Low",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Allocate 15% of hypercare capacity to refactor critical and major code smells in high-change modules and update code review checklist to prevent new smells.",
+          "contingencyCorrectiveAction": "If code changes during hypercare introduce defects due to code smells, extend hypercare period by 1 week and assign senior developer to review all changes before deployment.",
+          "owner": "TBD - confirm with PM (EM)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "2 critical and 80 major code smells were present 99 days ago with no stated remediation, and hypercare is in progress or upcoming. Likelihood is Likely because code changes are common during hypercare and the code smells create maintainability risk. Impact is Low because increased rework effort and defect risk during hypercare would be absorbed within the hypercare period and would not cause major business disruption."
+        }
+      ]
+    }
+  ]
+}
