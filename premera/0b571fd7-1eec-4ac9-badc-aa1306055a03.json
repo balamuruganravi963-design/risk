@@ -1,0 +1,161 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ART",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [
+        "Peer Project Risks"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Customer and Relationship",
+          "riskDescription": {
+            "context": "The Producer Portal application was deployed to Production and the end-to-end registration process was completed with 11 users on October 22, 2026; Premera planned to send registration emails to 2,500+ producers on October 22 using a big-bang rollout approach, with status awaited as of the October 23 report. Backend test coverage is 57%, 23 percentage points below the 80% acceptance criteria target, and the WSR states that end-to-end workflow validation needs strengthening to reduce regression leakage. (ALT - Watchlist Report; ART - WSR - PI04 Sprint 3 Metrics; ART - Work Assignment - Deliverables and Acceptance Criteria)",
+            "condition": "If production defects are encountered during the mass producer onboarding that began on October 22.",
+            "consequence": "The rollout may need to be rolled back and remediated, which could delay producer access to the portal and trigger customer escalation."
+          },
+          "category": "Rollback Risk",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct daily production monitoring and end-to-end workflow validation with backend regression test suite to prevent defect leakage.",
+          "contingencyCorrectiveAction": "If critical defects affect producers after onboarding starts, roll back to pre-deployment state, escalate to project board, and activate emergency remediation within 24 hours.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "23-10-2026",
+          "status": "Open",
+          "reasoning": "The big-bang onboarding began on October 22 with status awaited as of October 23; backend test coverage is 23 percentage points below acceptance criteria and regression leakage concern is stated; rollback would be a major schedule and reputation event affecting 2,500+ users."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "19 scope changes were documented as of July 22, 2026 (18 agreed, 1 under discussion), and 14 scope changes were absorbed as of June 29, 2026 with 0.75-1 sprint of additional effort. The scope changes risk opened June 29, 2026 with status Identified and mitigation status Assessed, but the mitigation plan is stated as needing to be arrived and no ETA is provided. (ART - WSR - Scope Change Tracker; EMS - Risks)",
+            "condition": "If additional scope changes materialize during Hypercare or post-release support without corresponding timeline or budget adjustment.",
+            "consequence": "Effort overrun may erode margin or create unbilled work, as the Work Assignment term ended August 31 and the Release date is September 2."
+          },
+          "category": "Scope Creep",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish formal change control review with client Program Manager for all Hypercare requests to prevent uncontrolled scope additions.",
+          "contingencyCorrectiveAction": "Once unbilled effort exceeds agreed Work Assignment term, initiate change request negotiation and communicate impact to Delivery Manager.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "31-10-2026",
+          "status": "Open",
+          "reasoning": "Scope growth trend established from 14 changes to 19 changes; Release date September 2 is 1 day after Work Assignment term end August 31, meaning work is already beyond commercial coverage; no mitigation plan or ETA for scope changes risk."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "A risk was opened July 3, 2026 stating that 4 additional fields needed for total premium calculation would be provided by Data Hub on July 30, 2026, with an ETA of July 30. The dependency tracker shows 1 high-priority open dependency for confirmation from Data Hub on total premium fields, needed by July 6, 2026, with no ETA. No closure update is present as of the October 23 report. (ART - WSR - Risk & Issue Register; ART - WSR - Dependencies & Blockers)",
+            "condition": "If the total premium calculation fields are not provided and the portal displays incorrect premium data during producer use.",
+            "consequence": "Producers may report data discrepancies, which could trigger customer escalation and require emergency remediation."
+          },
+          "category": "Data Accuracy",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate total premium field mappings with Data Hub team and business stakeholders before producer access to prevent data discrepancies.",
+          "contingencyCorrectiveAction": "If producers report incorrect premium data, activate workaround using alternate data source and communicate issue to business team within 48 hours.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "30-10-2026",
+          "status": "Open",
+          "reasoning": "ETA July 30 passed 85 days as of October 23 with no closure update; total premium is a critical book-of-business field; Production deployment completed and big-bang onboarding began October 22, meaning producers may already be viewing premium data."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "A risk was opened July 6, 2026 stating that the Auth0 DB connection configuration needs to be updated by the Premera team and that delay would impact the move to ACPT, with an ETA of July 10, 2026. No closure update is present as of the October 23 report. (ART - WSR - Risk & Issue Register)",
+            "condition": "If the Auth0 configuration was not propagated to Production and authentication failures occur during producer login.",
+            "consequence": "Producer login failures could block access to the portal and trigger customer escalation."
+          },
+          "category": "Authentication Failure",
+          "probability": "Unlikely",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate Auth0 configuration propagation to Production environment with Premera Cyber team before producer login to prevent authentication failures.",
+          "contingencyCorrectiveAction": "If authentication failures occur during producer login, escalate to Premera Cyber team immediately and activate backup authentication path within 4 hours.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "25-10-2026",
+          "status": "Open",
+          "reasoning": "ETA July 10 passed 105 days as of October 23 with no closure update; Production deployment completed and big-bang onboarding began October 22, suggesting authentication is in use, but no closure update creates uncertainty."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Backend test coverage is 57% as of PI4 Sprint 3, 23 percentage points below the 80% acceptance criteria target. The WSR states that end-to-end workflow and impacted-path validation needs strengthening to reduce regression leakage. (ART - WSR - PI04 Sprint 3 Metrics; ART - WSR - DevOps & Quality Engineering; ART - Work Assignment - Deliverables and Acceptance Criteria)",
+            "condition": "If backend defects surface during producer use due to insufficient test coverage.",
+            "consequence": "Production defects could trigger customer-reported incidents and escalation."
+          },
+          "category": "Test Coverage Gap",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement additional backend regression tests targeting critical workflows to reduce defect leakage and meet acceptance criteria.",
+          "contingencyCorrectiveAction": "If backend defects are reported by producers, activate hotfix process and communicate remediation plan to client within 24 hours.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "30-10-2026",
+          "status": "Open",
+          "reasoning": "Backend test coverage is 23 percentage points below acceptance criteria with stated regression leakage concern; Production deployment completed and big-bang onboarding began October 22, meaning backend is in use."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "7 agent-related risks were opened between March 9 and March 17, 2026 (Single LLM, Tools Integration, Agent Hardening, Agent Learning, Client Template Alignment, Tool/API Invocation Failures, Agent Orchestration), all with no ETA and no closure update as of the October 23 report. (ART - WSR - Risk & Issue Register)",
+            "condition": "If agent-related issues such as inconsistent behavior, tool invocation failures, or orchestration delays surface during post-release support or future enhancements.",
+            "consequence": "Agent productivity gains may not materialize, which could increase manual effort and delay future deliverables."
+          },
+          "category": "Agent Adoption Risk",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Define agent hardening checklist and conduct scenario testing with fallback logic to prevent inconsistent behavior during production use.",
+          "contingencyCorrectiveAction": "If agent failures occur during post-release support, switch to manual workflow and escalate to AAVA platform team for resolution.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "16-11-2026",
+          "status": "Open",
+          "reasoning": "7 risks opened in March remained open with no ETA and no closure update as of October 23; agent adoption metrics show moderate usage (42-75% efficiency), suggesting agents are in use but risks are long-running."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "The Work Assignment term ends August 31, 2026, and the WSR updated timeline shows the Release scheduled for September 2, 2026, with Hypercare scheduled after the release. (ART - Work Assignment - Term; ART - WSR - Timelines Check)",
+            "condition": "If Hypercare effort is incurred beyond the Work Assignment term without a change request or extension.",
+            "consequence": "Unbilled effort may erode margin or require a change request negotiation."
+          },
+          "category": "Unbilled Effort",
+          "probability": "Very Likely",
+          "impact": "Medium",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Initiate change request for Hypercare extension with client Program Manager to secure commercial coverage before effort begins.",
+          "contingencyCorrectiveAction": "Once unbilled Hypercare effort is confirmed, escalate to Delivery Manager immediately and activate reserve budget allocation within 48 hours.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "31-10-2026",
+          "status": "Open",
+          "reasoning": "Release date September 2 is 1 day after Work Assignment term end August 31, and Hypercare extends beyond term end; work beyond term end has already occurred as the Release date is 51 days before the as-of date of October 23."
+        }
+      ]
+    }
+  ]
+}
