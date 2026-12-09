@@ -1,0 +1,339 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT",
+        "ART"
+      ],
+      "sourcesNotAvailable": [],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Mass Producer Onboarding Rollout",
+          "riskDescription": {
+            "context": "The portal has been deployed to production and a big-bang rollout approach is planned to send registration emails to 2,500+ producers simultaneously. End-to-end registration was validated with only 11 users prior to the mass rollout, and the status of the registration email dispatch was still awaited at the time of reporting.",
+            "condition": "",
+            "consequence": "If issues are encountered during the mass onboarding event — such as authentication failures, registration email delivery problems, or identity-provider errors at scale — the rollout may need to be halted and rolled back, requiring emergency remediation across a large user base."
+          },
+          "category": "Operational/Support",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement phased rollout with pilot cohorts of 100-250 producers per wave, monitoring registration success rates and authentication performance before each subsequent wave.",
+          "contingencyCorrectiveAction": "Upon registration failure rate exceeding 5% or authentication errors affecting 50+ users, halt rollout immediately, activate incident response team, and revert to pilot-validated configuration within 4 hours.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "22-Oct-2026",
+          "status": "Open",
+          "reasoning": "The ALT deck explicitly flags this as the primary watchlist risk: a big-bang approach to a very large user population with only a small pilot validation completed. No phased rollback plan or go/no-go criteria are documented in the available context, and a similar-project pattern shows that integrated release complexity at scale significantly raises the probability of deployment incidents requiring rollback."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Scope Change Governance",
+          "riskDescription": {
+            "context": "The project has already absorbed approximately 14 scope changes equivalent to 0.75–1 sprint of additional effort, and the open risk has no mitigation plan in place yet. The work assignment defines a formal change management process requiring written authorization before new scope begins, but the volume of changes absorbed to date suggests this process has not been consistently enforced.",
+            "condition": "",
+            "consequence": "The client may continue to introduce additional scope changes mid-cycle without invoking the formal change control process, and the team may absorb these informally given the established pattern."
+          },
+          "category": "Scope/Change Control",
+          "probability": "Very likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish formal change request approval gate requiring signed change control form and impact assessment before any new scope begins, with weekly scope baseline review in governance meetings.",
+          "contingencyCorrectiveAction": "When unapproved scope requests exceed 2 days of effort, escalate to Program Manager and Company stakeholder immediately, document as out-of-scope, and rebaseline timeline with formal amendment.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "15-Oct-2026",
+          "status": "Identified",
+          "reasoning": "The open EMS risk confirms the pattern is already established and the mitigation is still pending. The SOW explicitly requires change authorization before work begins, yet the current evidence shows this has not been consistently applied. A similar-project pattern of uncontrolled scope absorption without approved change orders is one of the most frequently recurring risks in the knowledge base across multiple projects."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Post-Integration Performance and NFR Validation",
+          "riskDescription": {
+            "context": "Integration with the live data hub APIs was recently resolved, but the prior open risk noted that performance and non-functional requirement issues would only become visible after live integration was in place. The project is now in the Build and SIT stage with performance testing, security testing, and NFR validation all listed as in-scope deliverables requiring client sign-off.",
+            "condition": "",
+            "consequence": "Performance bottlenecks, latency issues, or NFR failures may surface during SIT or post-deployment when the portal operates against live data at production volumes, particularly given the large number of producers and book-of-business data sets involved."
+          },
+          "category": "Technical/Architecture",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct performance testing with production-representative data volumes and 2,500+ concurrent user load simulation before UAT, validating API response times and database query performance against NFR thresholds.",
+          "contingencyCorrectiveAction": "If performance testing reveals response times exceeding 3 seconds or API failures above 1%, activate optimization sprint with database and architecture team to implement caching, indexing, and query tuning.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The resolved EMS risk explicitly stated that NFR and performance issues would only become visible after live integration — that condition is now met, making this a second-order future risk. The project is in Build and SIT, and the SOW requires formal performance test sign-off, so any late-discovered issues directly affect delivery capability. A similar-project pattern confirms that post-integration NFR surprises are a recurring risk in API-dependent portal builds."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Contract Coverage Gap",
+          "riskDescription": {
+            "context": "The work assignment term ends on August 31, 2026, while the project end date extends to December 31, 2026. The hypercare stabilization period is defined as four weeks post go-live, and the go-live event is planned close to the contract end. If go-live occurs near the contract end, the hypercare period would extend beyond the SOW term.",
+            "condition": "",
+            "consequence": "Hypercare and post-deployment support activities may continue beyond the SOW end date without a formally signed extension or amendment, leaving the team performing obligations without agreed contractual coverage."
+          },
+          "category": "Contractual",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Initiate Work Assignment amendment process by October 15 to extend SOW term through December 31, 2026, aligning contractual coverage with hypercare obligations and project end date.",
+          "contingencyCorrectiveAction": "If amendment is not executed by November 1, escalate to Company Program Manager and Contractor leadership to secure interim approval for continued support, and halt non-critical activities pending formal extension.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "15-Oct-2026",
+          "status": "Open",
+          "reasoning": "The one-month gap between the SOW end and the project end date is a structural contractual exposure confirmed directly in the project header. A similar-project pattern shows that support activities continuing beyond SOW expiry without a signed amendment is a well-documented recurring risk, and the milestone-based payment structure means any dispute over the hypercare period directly affects the final payment tranche."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Client UAT Sign-Off and Deliverable Acceptance",
+          "riskDescription": {
+            "context": "The SOW requires the client to nominate UAT stakeholders and ensure their reasonable availability, and defines a fifteen-business-day window for deliverable acceptance or rejection. The SOW also states that changes to requirements after UAT sign-off are out of scope, and that go-live sign-off is a formal client deliverable. No confirmation of UAT stakeholder nomination or availability is present in the current context.",
+            "condition": "",
+            "consequence": "The client may not have dedicated UAT resources available at the required time, or may raise new requirements or objections during the acceptance window, delaying formal sign-off on UAT and go-live deliverables."
+          },
+          "category": "Customer/Stakeholder",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Secure written confirmation of UAT stakeholder nominations and availability commitments by October 20, and schedule UAT planning session with Company Product Owner to finalize test scenarios and acceptance criteria.",
+          "contingencyCorrectiveAction": "If UAT stakeholder availability is not confirmed by October 25 or sign-off is delayed beyond 15 business days, escalate to Company Program Manager and rebaseline go-live date with formal timeline amendment.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "20-Oct-2026",
+          "status": "Open",
+          "reasoning": "The SOW explicitly places UAT execution accountability on the client, yet no evidence of stakeholder nomination or readiness planning is present in the context. A similar-project pattern shows UAT sign-off delays rated as Major and Very Likely in healthcare application projects, particularly where business stakeholder availability is not confirmed in advance. The milestone-based payment structure amplifies the impact of any delay."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Identity Provider and Authentication Integration",
+          "riskDescription": {
+            "context": "The portal relies on OKTA for user creation, deactivation, and authentication across all producer roles, and this integration is a named third-party dependency in the SOW. The end-to-end registration process was validated with a small pilot group of 11 users, but the mass rollout to 2,500+ producers has not yet been executed. The SOW lists identity provider availability as an explicit third-party dependency.",
+            "condition": "",
+            "consequence": "OKTA service may experience availability issues, rate limits, or configuration failures when processing a large volume of simultaneous registration and authentication requests during or after the mass onboarding event."
+          },
+          "category": "Third-Party",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate OKTA rate limits and SLA commitments with vendor before mass rollout, and configure authentication retry logic with exponential backoff to handle transient failures gracefully.",
+          "contingencyCorrectiveAction": "If OKTA service availability drops below 99% or authentication failures exceed 100 users, engage OKTA support immediately, activate backup authentication workaround, and communicate delay to affected producers within 2 hours.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "20-Oct-2026",
+          "status": "Open",
+          "reasoning": "The SOW explicitly names identity provider availability as a third-party dependency, and the big-bang rollout approach creates a concentrated load event that was not tested at scale. A similar-project pattern shows that identity and SSO integration failures at volume are a recurring risk in portal deployments. The pilot validation with a small group provides some confidence, keeping likelihood at Possible rather than higher."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Proprietary AI Agent Framework Dependency",
+          "riskDescription": {
+            "context": "The SOW specifies that AAVA proprietary agent framework is used to accelerate development and is integrated into the deliverables. The SOW also states that the framework will be provided under a term-based license for the duration of the work assignment only, and that the framework must not be required for the deliverables to function after the contract term. The framework is also listed as a dependency for agent development and orchestration.",
+            "condition": "",
+            "consequence": "If AAVA framework experiences availability issues, rate limits, or version incompatibilities during the development or testing phases, or if the deliverables are found to have a residual dependency on the framework after the contract term, the client may face a support or operational gap."
+          },
+          "category": "Product/Platform Limitation",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct AAVA dependency audit by November 1 to verify no runtime dependencies remain in deliverables, and document all AAVA-generated code components with standalone operation validation in test environment.",
+          "contingencyCorrectiveAction": "If AAVA framework becomes unavailable or residual dependencies are discovered post-term, activate manual development path for affected components and engage Contractor leadership to negotiate extended license or remediation support.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The SOW explicitly warrants that the framework must not be required post-term, creating a validation obligation that must be confirmed before go-live. A similar-project pattern shows that AI framework uncertainty and proprietary platform dependencies are active risks in similar engagements. The impact is high because a residual dependency would affect the client's ability to operate the portal independently after handover."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "External Vendor API Integrations",
+          "riskDescription": {
+            "context": "The portal requires integration with several external third-party systems for book-of-business functionality, including Benefitfocus for small-group quoting and billing and Insight Reporter for large-group reporting via single sign-on. These integrations are listed as in-scope deliverables, and the SOW notes that integration with systems not identified during discovery is out of scope. Third-party integration APIs and their documentation are listed as explicit dependencies.",
+            "condition": "",
+            "consequence": "One or more external vendor APIs may be unavailable, undocumented, or subject to breaking changes during the development or testing phases, or the vendor may not provide timely support for integration queries."
+          },
+          "category": "Dependency",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Confirm API specifications and SLA commitments from Benefitfocus and Insight Reporter vendors by October 25, and implement integration circuit breakers with graceful degradation for non-critical third-party features.",
+          "contingencyCorrectiveAction": "If vendor API becomes unavailable or breaking changes occur, prioritize critical-path functionality, rebaseline affected features as deferred delivery, and escalate to Company Program Manager for vendor engagement within 48 hours.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "Multiple external vendor integrations are in scope and each represents an independent dependency on parties outside the delivery team's control. A similar-project pattern shows that third-party integration inefficiencies and API unavailability are recurring risks in portal builds. The SOW's explicit out-of-scope clause for undiscovered integrations means any gap discovered late would require formal change control."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Client Environment and Access Provisioning",
+          "riskDescription": {
+            "context": "The SOW places accountability for provisioning development, staging, and production environments on the client, and assumes that cloud infrastructure and necessary environments will be provided before development begins. Security clearances and access permissions for the development team are also listed as a client dependency. The project is currently in the Build and SIT stage, meaning environment readiness is actively required.",
+            "condition": "",
+            "consequence": "The client may delay provisioning of required environments or granting security clearances, particularly for staging and production environments needed for SIT and performance testing, due to internal approval cycles or competing priorities."
+          },
+          "category": "Environment/Infrastructure",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Confirm staging and production environment readiness and team access permissions with Company infrastructure team by October 20, and escalate any provisioning delays to Company Program Manager in weekly governance meetings.",
+          "contingencyCorrectiveAction": "If environment provisioning is delayed beyond October 27, execute limited testing in available environments, prioritize critical flows, and rebaseline testing timeline with formal notification to Company stakeholders.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "20-Oct-2026",
+          "status": "Open",
+          "reasoning": "Environment provisioning is a client-side dependency with no current confirmation of readiness in the context. A similar-project pattern shows that multi-layered internal approval cycles for cloud environment access are a well-documented recurring risk, particularly in healthcare organizations with strict security governance. The project's current Build and SIT stage makes this an active and time-sensitive dependency."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Security and Compliance Validation",
+          "riskDescription": {
+            "context": "The portal handles sensitive producer and member data across multiple lines of business and requires role-based access control, authentication, and authorization aligned with organizational and regulatory requirements. Security testing and accessibility testing are listed as formal in-scope deliverables requiring client sign-off, and security policies and compliance requirements are assumed to be shared during discovery. The SOW also requires design approval from security stakeholders before proceeding to development.",
+            "condition": "",
+            "consequence": "Security testing may reveal vulnerabilities in the role-based access control implementation, authentication flows, or data exposure patterns that require significant rework, or the client's security team may raise compliance objections during the design or testing sign-off process."
+          },
+          "category": "Security/Compliance",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct security design review with Company security stakeholders by October 25, validating RBAC matrix, authentication flows, and data governance controls against compliance requirements before SIT begins.",
+          "contingencyCorrectiveAction": "If security testing reveals critical vulnerabilities or compliance objections are raised, activate remediation sprint with security team, prioritize high-severity findings, and escalate go-live impact to Company Program Manager within 24 hours.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "The portal handles sensitive data in a regulated healthcare context and requires formal security sign-off as a deliverable. The SOW assumes security policies will be shared during discovery, but no confirmation of this is present in the context. A similar-project pattern shows that security compliance risks in healthcare portal builds are rated as high-severity and are frequently identified late in the delivery cycle."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Knowledge Transfer and Handover Readiness",
+          "riskDescription": {
+            "context": "The SOW includes knowledge transfer and documentation as a formal deliverable at the end of the engagement, with a requirement for formal sign-off post-handover. The project has a small named engineering leadership team, and the delivery model involves both onshore and offshore resources. No observations or assumptions about knowledge documentation progress are present in the current context.",
+            "condition": "",
+            "consequence": "If key engineers who hold domain knowledge of the portal architecture, integration patterns, and agent framework configuration leave or roll off before knowledge transfer sessions are completed, the client's team may not be equipped to operate and maintain the portal independently after the stabilization period."
+          },
+          "category": "Knowledge Continuity",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Initiate knowledge transfer documentation by November 1, capturing architecture diagrams, integration specifications, and operational runbooks, with onshore-offshore handshake sessions scheduled bi-weekly through hypercare completion.",
+          "contingencyCorrectiveAction": "If key engineer attrition occurs or knowledge transfer sessions are incomplete by December 15, engage backup resources from practice team, extend handover sessions by 2 weeks, and obtain formal extension approval.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "Knowledge transfer is a formal end-of-engagement deliverable with sign-off requirements, and the project involves a complex multi-integration architecture with a proprietary agent framework. A similar-project pattern shows that knowledge transfer gaps are a recurring risk when key engineers hold concentrated domain knowledge and documentation is deferred to the final phase. No current evidence of early knowledge capture activity is present in the context."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R - 012",
+          "subjectArea": "Client Design and Architecture Sign-Off",
+          "riskDescription": {
+            "context": "The SOW defines formal sign-off gates at the end of the discovery, architecture, and design phases, with the client accountable for approving architecture and design artifacts before development proceeds. The SOW also states that any material changes to deliverables and acceptance criteria will invoke change control, and that the client must review and approve deliverables within fifteen business days. The project is currently in the Build and SIT stage, meaning earlier phase approvals should have been obtained.",
+            "condition": "",
+            "consequence": "The client's architecture or security stakeholders may raise late objections to design decisions already implemented in the build phase, or may request changes to approved artifacts that require rework of completed development work."
+          },
+          "category": "Governance/Process",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct architecture and design review checkpoint with Company stakeholders by October 25, reconfirming approval of implemented design decisions and documenting any late objections as formal change requests.",
+          "contingencyCorrectiveAction": "If late design objections are raised requiring rework, assess impact on timeline and cost, invoke change control process, and rebaseline affected deliverables with formal Company approval before proceeding.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "The SOW's formal phase-gate approval structure places significant dependency on timely client sign-off, and the project has already absorbed a large number of scope changes suggesting that scope boundaries have been fluid. A similar-project pattern shows that late client objections to approved design artifacts are a recurring risk in hybrid waterfall-agile engagements where phase gates are not strictly enforced."
+        },
+        {
+          "sNo": 13,
+          "riskId": "R - 013",
+          "subjectArea": "Resource Continuity and Team Stability",
+          "riskDescription": {
+            "context": "The project is led by a small named engineering leadership team and is in an active build phase with multiple parallel workstreams including frontend, backend, agent framework, and integration development. The delivery model involves both onshore and offshore resources, and the project is approaching the final quarter of its contract term.",
+            "condition": "",
+            "consequence": "One or more key engineers may leave or become unavailable during the remaining build and testing phases, creating gaps in specialized knowledge of the portal architecture, integration configurations, or agent framework implementation."
+          },
+          "category": "Resource/Talent",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Identify backup resources for critical roles by October 25, and implement cross-training sessions for frontend, backend, and integration workstreams to reduce single points of failure.",
+          "contingencyCorrectiveAction": "If key engineer attrition occurs, activate backup resource onboarding within 5 business days, engage practice team for interim support, and rebaseline affected sprint deliverables with Company Program Manager approval.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "The project is in a critical delivery phase with a fixed contract end, and resource attrition in the final quarter of an engagement is a well-documented recurring risk pattern across multiple similar projects in the knowledge base. No current attrition signal is present in the context, keeping likelihood at Possible, but the complexity of the technology stack and the proximity to contract end make the impact significant if it occurs."
+        },
+        {
+          "sNo": 14,
+          "riskId": "R - 014",
+          "subjectArea": "AI Model API Availability and Rate Limits",
+          "riskDescription": {
+            "context": "The SOW lists AI model API availability and rate limits as an explicit third-party dependency for the agent framework development. The agent framework is used to accelerate development and is integrated into the portal's orchestration layer, making it an active dependency throughout the build phase.",
+            "condition": "",
+            "consequence": "AI model APIs used by the agent framework may encounter rate limiting, service disruptions, or access restrictions during the development or testing phases, reducing the team's ability to develop, test, and refine agent behaviors."
+          },
+          "category": "Third-Party",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Document manual development path for agent-dependent features by October 30, and validate AI model API rate limits with vendor to ensure sufficient capacity for development and testing activities.",
+          "contingencyCorrectiveAction": "If AI model API becomes unavailable or rate limits are exceeded, switch to manual development path for affected features, leverage open-source alternatives where feasible, and extend affected sprint by 3-5 days.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "30-Oct-2026",
+          "status": "Open",
+          "reasoning": "AI model API rate limits and availability are explicitly named as a third-party dependency in the SOW, and a similar-project pattern confirms that AI tool unavailability and rate limits are active risks in engagements using AI agent frameworks. The impact is medium because the agent framework accelerates rather than solely enables delivery, and manual alternatives exist, but the effort impact is non-trivial."
+        },
+        {
+          "sNo": 15,
+          "riskId": "R - 015",
+          "subjectArea": "Client SME and Stakeholder Availability",
+          "riskDescription": {
+            "context": "The SOW assumes that the client's stakeholders will be reasonably available for clarifications and governance meetings, and that subject matter experts will be accessible for requirements gathering. The SOW also requires the client to designate a product owner or business lead with decision-making authority. No confirmation of these nominations or availability commitments is present in the current context.",
+            "condition": "",
+            "consequence": "The client's subject matter experts or product owner may become unavailable or unresponsive during critical decision points in the build and testing phases, delaying clarifications needed to complete features or resolve acceptance criteria ambiguities."
+          },
+          "category": "Customer/Stakeholder",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Confirm Company Product Owner nomination and SME availability commitments by October 20, and establish escalation path for clarifications requiring response within 2 business days to maintain sprint velocity.",
+          "contingencyCorrectiveAction": "If SME or Product Owner is unavailable for more than 3 business days, escalate to Company Program Manager, document assumptions made in their absence, and revalidate decisions once stakeholder is available.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "20-Oct-2026",
+          "status": "Open",
+          "reasoning": "Client SME availability is an assumption in the SOW with no current confirmation of fulfillment. A similar-project pattern shows that client stakeholder unavailability during build phases is a recurring risk that tends to compound with scope change pressure. The project's current stage and the number of open integration and design decisions make this dependency active and time-sensitive."
+        },
+        {
+          "sNo": 16,
+          "riskId": "R - 016",
+          "subjectArea": "Test Data and Environment Readiness for Testing Phases",
+          "riskDescription": {
+            "context": "The SOW assumes that test data and test environments will be made available by the client for all testing phases, and that existing automation frameworks are assumed reusable with minimal customization. The project is currently in the Build and SIT stage, meaning testing phases are imminent or already under way.",
+            "condition": "",
+            "consequence": "The client may not provide adequate test data or fully configured test environments in time for the planned testing phases, particularly for performance testing and security testing which require production-representative data volumes and configurations."
+          },
+          "category": "Data Readiness",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Confirm test data availability and environment configuration with Company infrastructure team by October 27, and prepare revised testing schedule prioritizing critical flows if production-representative data is unavailable.",
+          "contingencyCorrectiveAction": "If test data or environments are not ready by November 3, execute limited testing in available environments, prioritize high-risk areas, and escalate timeline impact to Company Program Manager for rebaselining.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "27-Oct-2026",
+          "status": "Open",
+          "reasoning": "Test data and environment availability are client-side assumptions in the SOW with no current confirmation of readiness. The project is entering the testing phase, making this dependency immediately active. A similar-project pattern shows that test data unavailability is a recurring risk in healthcare portal builds where data sensitivity restricts the use of production data in lower environments."
+        }
+      ]
+    }
+  ]
+}
