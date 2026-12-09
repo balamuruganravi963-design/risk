@@ -1,0 +1,261 @@
+{
+  "clientName": "Premera",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Watchlist",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "ART",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [
+        "EMS",
+        "PEER"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The Producer Portal was deployed to production and 2,500+ producers were onboarded using a big-bang approach on October 22, 2026, with status awaited as of October 23, 2026. (ALT - Watchlist Report)",
+            "condition": "If a critical issue is encountered during the mass producer onboarding validation.",
+            "consequence": "The rollout may need to be rolled back and remediated, delaying producer access and requiring rework."
+          },
+          "category": "Rollback Risk",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct daily validation checkpoints with business stakeholders during the first week post-deployment to identify issues early.",
+          "contingencyCorrectiveAction": "Upon detection of critical onboarding failure affecting 10% or more users, activate rollback procedure and notify producers within 2 hours.",
+          "owner": "",
+          "targetDate": "30-Oct-2026",
+          "status": "Open",
+          "reasoning": "The big-bang approach onboarding 2,500+ users in one event creates high exposure; status is awaited 1 day after rollout, indicating validation is in progress. The risk is stated explicitly in the source, and the high volume amplifies the impact. Impact is High as a rollback would delay producer access and require remediation effort."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "As of July 22, 2026, backend code coverage was 57% (23 percentage points below the 80% target), 86 CVEs (4 Critical, 82 High) were in progress, 190 code smells (82 Critical/Major) were in progress, and the test failure rate was 15% with 11 bugs spilled. No resolution evidence exists as of October 23, 2026, 94 days later. (ART - WSR - PI04 Sprint 3 Metrics; ART - Work Assignment - Deliverables and Acceptance Criteria)",
+            "condition": "If the quality backlog was not resolved before production deployment.",
+            "consequence": "Production defects could be reported by the 2,500+ onboarded producers, triggering customer escalation and requiring emergency fixes."
+          },
+          "category": "Defect Leakage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish daily defect triage with business and engineering leads to prioritize critical fixes during hypercare.",
+          "contingencyCorrectiveAction": "Once production defects exceed 5 critical or 15 high-severity incidents, escalate to program leadership and deploy emergency hotfix within 24 hours.",
+          "owner": "",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "Quality metrics from July 22 were weak (backend coverage 23 points below target, 86 CVEs, 190 code smells, 15% test failure rate), and no improvement evidence exists by October 23 (94 days later). Production deployment occurred by October 23, and mass producer onboarding (2,500+ users) was initiated October 22. The combination of weak quality indicators, no resolution evidence, and high-volume rollout makes defect leakage likely."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "The Work Assignment term ended August 31, 2026, but the project continued to production deployment by October 23, 2026 (53 days beyond term), with no documented extension or change request. Hypercare is defined as the later of 4 weeks after Go-Live or no open defects/incidents. (ART - Work Assignment - Term; ART - Work Assignment - Deliverables and Acceptance Criteria; ALT - Watchlist Report)",
+            "condition": "If hypercare extends beyond October 2026 due to open defects or incidents.",
+            "consequence": "Additional effort may be incurred without commercial coverage, eroding margin or requiring a change request."
+          },
+          "category": "Work Beyond Contract",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Submit formal contract extension request to client by October 28 covering hypercare period through November 30, 2026.",
+          "contingencyCorrectiveAction": "If extension approval is delayed beyond November 1, reallocate team to other projects and maintain on-call support only.",
+          "owner": "",
+          "targetDate": "28-Oct-2026",
+          "status": "Open",
+          "reasoning": "Work already continued 53 days beyond the August 31 term without documented extension. Hypercare is in progress as of October 23, and its duration depends on defect closure. Given the quality backlog (86 CVEs, 190 code smells, 15% test failure rate as of July 22 with no resolution evidence), defects are likely, which would extend hypercare."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "The Work Assignment term ended August 31, 2026, but the project continued to production deployment by October 23, 2026 (53 days beyond term), with no documented extension or change request in the sources. (ART - Work Assignment - Term; ALT - Watchlist Report)",
+            "condition": "If the client disputes the commercial terms for work performed beyond the August 31, 2026 term end.",
+            "consequence": "Payment for milestones completed after August 31 (Go-Live $130,000, Hypercare $130,000) may be delayed or disputed, impacting revenue recognition."
+          },
+          "category": "Contractual Dispute",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Document all work performed post-August 31 with timesheets and deliverables, and submit formal invoice with supporting evidence by October 31.",
+          "contingencyCorrectiveAction": "Should client dispute payment within 15 days of invoice, escalate to legal and commercial leadership for contract amendment negotiation.",
+          "owner": "",
+          "targetDate": "31-Oct-2026",
+          "status": "Open",
+          "reasoning": "Work continued 53 days beyond the contract term without documented extension or change request. Two major payment milestones (Go-Live $130,000, Hypercare $130,000) were planned after the term end. The absence of documented commercial coverage creates exposure to payment dispute. Impact is High as $260,000 in milestone payments could be at risk."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "As of July 22, 2026, 86 CVEs (4 Critical, 82 High) were in progress, with no closure evidence as of October 23, 2026 (94 days later). Production deployment was completed by October 23, 2026. (ART - WSR - PI04 Sprint 3 Metrics; ALT - Watchlist Report)",
+            "condition": "If the 86 CVEs (4 Critical, 82 High) were not resolved before production deployment.",
+            "consequence": "The production environment could be exposed to security vulnerabilities, requiring emergency patching or triggering a security audit finding."
+          },
+          "category": "Security Vulnerability",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct immediate vulnerability scan of production environment and prioritize patching of all Critical and High CVEs by November 5.",
+          "contingencyCorrectiveAction": "Upon security audit finding or exploit detection, isolate affected components and deploy emergency patch within 48 hours with client notification.",
+          "owner": "",
+          "targetDate": "05-Nov-2026",
+          "status": "Open",
+          "reasoning": "86 CVEs (4 Critical, 82 High) were in progress as of July 22, and no resolution evidence exists by October 23 (94 days later). Production deployment occurred by October 23, creating a high likelihood that vulnerabilities remain unresolved. Impact is High as unresolved Critical and High CVEs in production could trigger security audit findings or require emergency patching."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "As of July 22, 2026, penetration testing was at 0%, 23 days before the planned Development and Testing milestone (August 14, 2026). No penetration test completion evidence exists as of October 23, 2026. (ART - WSR - Project Health Summary; ART - Work Assignment - Compensation and Payment)",
+            "condition": "If penetration testing was not completed before production deployment.",
+            "consequence": "The production environment may not have been validated for security vulnerabilities, creating compliance risk and requiring post-deployment testing."
+          },
+          "category": "Compliance Gap",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Schedule post-deployment penetration test with InfoSec team for completion by November 15 to validate production security posture.",
+          "contingencyCorrectiveAction": "If pen test identifies critical vulnerabilities, implement temporary compensating controls and schedule remediation within 10 business days.",
+          "owner": "",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "Pen test was at 0% on July 22, 23 days before the planned Development and Testing milestone. No completion evidence exists by October 23. Production deployment occurred by October 23, but the source does not explicitly state pen test was skipped. The absence of evidence creates uncertainty. Impact is Medium as missing pen test creates compliance risk and may require post-deployment testing."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "As of July 22, 2026, UAT was at 0%, 34 days before the planned UAT milestone (August 25, 2026). The ALT Deck states 'PO/business validation completed successfully' as of October 23, 2026, but does not explicitly state 'UAT sign-off' or 'UAT completion.' (ART - WSR - Project Health Summary; ART - Work Assignment - Compensation and Payment; ALT - Watchlist Report)",
+            "condition": "If formal UAT sign-off was not obtained before production deployment.",
+            "consequence": "The UAT milestone payment ($130,000) may be delayed or disputed, and acceptance criteria may not have been formally validated."
+          },
+          "category": "Milestone Acceptance",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Obtain formal UAT sign-off document from Product Owner by October 31 referencing business validation completed on October 23.",
+          "contingencyCorrectiveAction": "If sign-off is withheld, document all validation evidence and escalate to program sponsor for acceptance decision within 5 business days.",
+          "owner": "",
+          "targetDate": "31-Oct-2026",
+          "status": "Open",
+          "reasoning": "UAT was at 0% on July 22, 34 days before the planned August 25 milestone. ALT mentions 'business validation completed' but does not explicitly state 'UAT sign-off.' The absence of explicit UAT completion evidence creates uncertainty. Impact is Medium as the UAT milestone payment ($130,000) could be delayed or disputed."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "A risk was opened on June 25, 2026, stating that Data Hub integration data mapping issues might have time impact, with an ETA of July 15, 2026. As of July 22, 2026, the risk was open and the ETA was 7 days overdue. No closure evidence exists as of October 23, 2026 (101 days after the ETA). (ART - WSR - Risk & Issue Register)",
+            "condition": "If Data Hub integration issues were not resolved before production deployment.",
+            "consequence": "Data mapping errors could surface during producer onboarding, causing incorrect data display and requiring emergency fixes."
+          },
+          "category": "Integration Defect",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate Data Hub API responses against expected schema with sample producer data by October 28 to confirm mapping accuracy.",
+          "contingencyCorrectiveAction": "Should data mapping errors be reported by producers, activate Data Hub support team and deploy corrected mapping within 72 hours.",
+          "owner": "",
+          "targetDate": "28-Oct-2026",
+          "status": "Open",
+          "reasoning": "The DH integration risk was opened June 25 with ETA July 15, overdue by 7 days as of July 22, and no closure evidence exists by October 23 (101 days later). Production deployment occurred by October 23, and mass producer onboarding (2,500+ users) was initiated October 22. The absence of closure evidence creates uncertainty about whether integration issues were resolved."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "A risk was opened on July 3, 2026, stating that four additional fields needed for total premium calculation would be provided by Data Hub on July 30, 2026, and changes could only be made by August 5, 2026, with an ETA of July 30, 2026. No closure evidence exists as of October 23, 2026 (85 days after the ETA). (ART - WSR - Risk & Issue Register)",
+            "condition": "If the total premium fields were not provided by Data Hub or integrated before production deployment.",
+            "consequence": "Total premium calculations may be incorrect or incomplete, requiring post-deployment fixes and potentially affecting billing accuracy."
+          },
+          "category": "Integration Defect",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Verify total premium calculation logic with billing team using production data sample by October 30 to confirm accuracy.",
+          "contingencyCorrectiveAction": "If premium calculation errors are detected, notify billing stakeholders immediately and deploy corrected calculation within 5 business days.",
+          "owner": "",
+          "targetDate": "30-Oct-2026",
+          "status": "Open",
+          "reasoning": "The Total Premium risk was opened July 3 with ETA July 30, and no closure evidence exists by October 23 (85 days later). Production deployment occurred by October 23. The absence of closure evidence creates uncertainty about whether the fields were provided and integrated. Impact is Medium as incorrect premium calculations could affect billing accuracy and require post-deployment fixes."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "A risk was opened on July 6, 2026, stating that Auth0 database connection configuration needed to be updated by the Premera team to move to ACPT, with an ETA of July 10, 2026. As of July 22, 2026, the risk was open and the ETA was 12 days overdue. No closure evidence exists as of October 23, 2026 (105 days after the ETA). (ART - WSR - Risk & Issue Register)",
+            "condition": "If Auth0 configuration was not propagated to production before deployment.",
+            "consequence": "Authentication and authorization may fail during producer onboarding, requiring emergency configuration changes."
+          },
+          "category": "Configuration Defect",
+          "probability": "Unlikely",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Monitor Auth0 authentication logs daily during first week of hypercare to detect any configuration anomalies early.",
+          "contingencyCorrectiveAction": "If authentication failure rate exceeds 2%, engage Auth0 support and Premera IT team for emergency configuration review within 4 hours.",
+          "owner": "",
+          "targetDate": "30-Oct-2026",
+          "status": "Open",
+          "reasoning": "The Auth0 risk was opened July 6 with ETA July 10, overdue by 12 days as of July 22, and no closure evidence exists by October 23 (105 days later). However, the ALT Deck states that 11 users completed E2E registration successfully as of October 22, which provides evidence that Auth0 is functioning. Likelihood is Unlikely as the successful registration suggests the issue was resolved, but the lack of closure documentation creates residual risk."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Seven agent-related risks were opened between March 9 and March 17, 2026, including Single LLM limitations, Tools Integration delay, Agent Hardening inadequacy, Agent Learning limited datasets, Client Template Alignment unavailability, Tool/API Invocation Failures, and Agent Orchestration poor coordination. None have stated ETAs, and all remain open as of July 22, 2026. No closure evidence exists as of October 23, 2026 (7+ months after opening). (ART - WSR - Risk & Issue Register)",
+            "condition": "If agent framework limitations were not resolved before production deployment.",
+            "consequence": "Agent-generated outputs (test cases, ADO backlog, development tasks, code) may require additional manual effort or rework, reducing productivity gains."
+          },
+          "category": "Agent Performance",
+          "probability": "Possible",
+          "impact": "Low",
+          "rag": "Green",
+          "mitigationPreventiveAction": "Review agent-generated outputs weekly with engineering leads to identify patterns requiring manual intervention and document workarounds.",
+          "contingencyCorrectiveAction": "Should agent productivity fall below 30%, allocate additional manual resources and continue agent optimization in parallel.",
+          "owner": "",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "Seven agent-related risks were opened 7+ months ago with no ETAs and no closure evidence. However, the WSR shows agent-generated metrics (~70% test cases, ~75% ADO backlog, ~42% development tasks, ~35% code) as of July 22, indicating agents were in use. The absence of closure evidence creates uncertainty about whether limitations were resolved, but the fact that agents were operational suggests the risks were managed."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R - 012",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "A critical dependency for access to Premera-specific tools (SharePoint, Azure Blob, ADO) for AAVA integration was opened with an ETA of June 15, 2026. As of July 22, 2026, the dependency was open and the ETA was 37 days overdue. No closure evidence exists as of October 23, 2026 (130 days after the ETA). (ART - WSR - Dependencies & Blockers)",
+            "condition": "If AAVA tools integration was not completed before production deployment.",
+            "consequence": "Agent-generated outputs may lack integration with Premera-specific tools, requiring manual workarounds and reducing automation benefits."
+          },
+          "category": "Integration Gap",
+          "probability": "Possible",
+          "impact": "Low",
+          "rag": "Green",
+          "mitigationPreventiveAction": "Document manual workarounds for AAVA tool integration gaps and train team on alternative procedures by November 1.",
+          "contingencyCorrectiveAction": "If tool integration remains blocked, maintain manual process and reassess AAVA integration feasibility in Phase 2.",
+          "owner": "",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The AAVA Tools dependency was opened with ETA June 15, overdue by 37 days as of July 22, and no closure evidence exists by October 23 (130 days later). However, the WSR shows agent-generated metrics as of July 22, indicating agents were operational. The absence of closure evidence creates uncertainty, but the operational use of agents suggests the dependency was either resolved or worked around."
+        }
+      ]
+    }
+  ]
+}
