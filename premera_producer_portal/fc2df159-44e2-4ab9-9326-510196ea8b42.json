@@ -1,0 +1,259 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Watchlist",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ART",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Production deployment was completed October 23, 2026, one day after mass producer onboarding rollout initiated October 22, 2026 targeting 2,500+ producers. As of PI04 Sprint 3 (approximately June 18, 2026), 11 bugs (7 High severity), 86 CVEs (4 Critical, 82 High severity), and 190 code smells (2 Critical, 80 Major severity) were in-progress status, and backend code coverage was 57%, below the 80% minimum target. (EMS - Risk; ART - WSR - PI04 Sprint 3 Metrics; ART - SOW - Deliverables; ALT - Watchlist Dashboard)",
+            "condition": "If latent defects (functional bugs, security vulnerabilities, or performance issues) surface during the mass producer onboarding rollout with 2,500+ concurrent users.",
+            "consequence": "The rollout may require rollback and remediation, delaying producer access to the portal, disrupting business operations, and eroding client confidence. Remediation effort may extend beyond the SOW end date of November 30, 2026, impacting the fixed-price contract margin."
+          },
+          "category": "Defect Leakage",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct load testing with production data volumes and concurrent user scenarios to identify performance and functional defects before mass rollout.",
+          "contingencyCorrectiveAction": "If critical defects affect producers after onboarding starts, activate rollback to pre-deployment state, halt new registrations, and escalate to project board within 24 hours.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "22-Oct-2026",
+          "status": "Open",
+          "reasoning": "The compressed testing timeline (15 days for Development and Testing, 15 days for UAT) combined with late Data Hub API integration (resolved June 29, 2026) left insufficient time for comprehensive NFR testing. The high severity of unresolved quality issues and below-target backend code coverage indicate elevated defect leakage risk. The timing of production deployment (one day after onboarding initiation) suggests limited production stabilization period, increasing the likelihood of issues surfacing under load."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "14 scope changes were absorbed by June 29, 2026, equivalent to 0.75–1 sprint of additional effort (16.7–22.2% capacity overrun). By July 22, 2026, 19 scope changes were documented, with 3 still pending or under discussion. The open scope risk has mitigation status \"Assessed\" with no ETA. (EMS - Risk; EMS - Resource; ART - WSR - Scope Change Tracker)",
+            "condition": "If additional scope changes continue to be absorbed at the observed rate (5 changes in 23 days = 0.22 changes/day) without formal change control or resource augmentation.",
+            "consequence": "The remaining 3-month buffer between Hypercare end (August 31, 2026) and SOW end (November 30, 2026) will be consumed by unplanned effort, increasing the risk of SOW overrun or quality compromise. The fixed-price contract margin may erode if additional effort is absorbed without corresponding scope reduction or timeline extension."
+          },
+          "category": "Scope Creep",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement change control board with weekly review of pending scope changes and impact assessment before acceptance.",
+          "contingencyCorrectiveAction": "Once unplanned effort exceeds one sprint, escalate to client for scope descoping or timeline extension and freeze new change requests.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "29-Jul-2026",
+          "status": "Open",
+          "reasoning": "The scope change rate accelerated from 14 changes by June 29 to 19 changes by July 22 (5 changes in 23 days). The absence of a mitigation plan with ETA indicates reactive rather than proactive scope management. The Green Scope RAG conflicts with the open Moderate-Likely-Medium scope risk, suggesting RAG status may not reflect actual scope pressure."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Backend code coverage was 57% as of PI04 Sprint 3 (approximately June 18, 2026), below the 80% minimum target for microservices. Frontend coverage was 98%, indicating the gap is specific to backend services. (ART - WSR - PI04 Sprint 3 Metrics; ART - SOW - Deliverables)",
+            "condition": "If backend code coverage remains below the 80% threshold through production deployment.",
+            "consequence": "Untested backend code paths may contain latent defects that surface during production use, particularly under load during the mass producer onboarding rollout (2,500+ users). Defect remediation in production will require hotfixes, increasing Hypercare workload and post-production support costs."
+          },
+          "category": "Test Coverage Gap",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Allocate dedicated sprint capacity to write unit tests for untested backend services to close the coverage gap to 80%.",
+          "contingencyCorrectiveAction": "If coverage remains below target at UAT sign-off, implement risk-based testing prioritizing critical business logic paths and document coverage gaps for Hypercare monitoring.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "15-Aug-2026",
+          "status": "Open",
+          "reasoning": "The 23-percentage-point gap between actual (57%) and target (80%) backend coverage is significant. The compressed testing timeline and late Data Hub API integration left limited time to close the coverage gap. The high bug count (11 bugs, 7 High) and high CVE count (86 CVEs, 82 High) suggest systemic quality pressure."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "86 CVEs were detected as of PI04 Sprint 3 (approximately June 18, 2026), with 4 Critical and 82 High severity, all on the alpine base image. Status was \"In-Progress\" with note \"All on the alpine base image\". (ART - WSR - PI04 Sprint 3 Metrics)",
+            "condition": "If Critical and High-severity CVEs remain unresolved at production deployment (completed October 23, 2026).",
+            "consequence": "The Producer Portal may be vulnerable to security exploits, exposing sensitive producer and client data (producer demographics, licenses, book of business, member/group details). A security breach could result in regulatory penalties, client escalation, and reputational damage. Premera may require the portal to be taken offline for remediation, disrupting the mass producer onboarding rollout."
+          },
+          "category": "Security Vulnerability",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Upgrade alpine base image to patched version and rerun security scans to validate Critical and High CVE resolution before UAT.",
+          "contingencyCorrectiveAction": "If Critical CVEs cannot be patched before Go-Live, deploy compensating controls including WAF rules and runtime monitoring, and escalate to security governance board within 48 hours.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "The concentration of CVEs on the alpine base image suggests a systemic infrastructure vulnerability. The 4 Critical CVEs represent immediate exploitability risk. The compressed timeline between PI04 Sprint 3 (June 18) and production deployment (October 23) is 127 days, but no evidence of CVE resolution plan or updated CVE count is provided. The HCLS industry vertical has strict data security and compliance requirements, amplifying the impact of security vulnerabilities."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "190 code smells were detected as of PI04 Sprint 3 (approximately June 18, 2026), with 2 Critical and 80 Major severity. Status was \"In-Progress\" with note \"Majority due to comments & mocking\". (ART - WSR - PI04 Sprint 3 Metrics)",
+            "condition": "If Major and Critical code smells are not remediated before production deployment.",
+            "consequence": "Code maintainability will degrade, increasing the effort and risk of post-production enhancements, bug fixes, and Hypercare support. Technical debt will accumulate, making future changes more costly and error-prone. The 4-week Hypercare period may be extended due to increased defect remediation effort."
+          },
+          "category": "Technical Debt",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct code review sessions to address Critical and Major code smells with refactoring and documentation improvements before UAT.",
+          "contingencyCorrectiveAction": "If code smells remain unresolved at Go-Live, document technical debt register with remediation plan and allocate post-Hypercare sprint for refactoring.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "10-Aug-2026",
+          "status": "Open",
+          "reasoning": "The 80 Major code smells represent significant maintainability issues. The note \"Majority due to comments & mocking\" suggests the issues are related to code quality practices rather than functional defects, but these practices increase the risk of misunderstanding code behavior during maintenance. The compressed timeline and scope creep increase the likelihood that code smells were deprioritized in favor of feature delivery."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Four additional fields needed for total premium calculation on the Book of Business dashboard were delayed to July 30, 2026. As of July 22, 2026, the risk noted \"If this is made available on 30th July then we can only make the changes by 5th August\". Dashboard implementation was 95% complete as of July 22, 2026. (ART - WSR - Risk & Issue Register; ART - WSR - Progress metrics)",
+            "condition": "If the Data Hub total premium fields are not delivered by July 30, 2026, or if integration and testing extend beyond August 5, 2026.",
+            "consequence": "The Book of Business dashboard total premium calculation will be incomplete or incorrect at production deployment, reducing the portal's business value for producers. Producers may escalate the issue, requiring post-production remediation and eroding client confidence."
+          },
+          "category": "Dependency Delay",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish daily coordination with Data Hub team to track field delivery and prepare integration test cases in advance.",
+          "contingencyCorrectiveAction": "If fields are not delivered by July 30, deploy dashboard with placeholder total premium calculation and schedule post-Go-Live hotfix once fields are available.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "30-Jul-2026",
+          "status": "Open",
+          "reasoning": "The 6-day window between field availability (July 30) and implementation completion (August 5) is tight, leaving limited time for integration, testing, and defect remediation. The dependency on Data Hub (external team) introduces coordination risk. The dashboard is 95% complete as of July 22, suggesting the total premium calculation is the remaining 5%."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The Auth0 database connection configuration needed to be updated in the ACPT environment to propagate changes from Dev. As of July 6, 2026, the risk noted \"If this gets delayed this will impact our move to ACPT\". ETA was July 10, 2026, which had passed 12 days ago as of July 22, 2026 with no resolution update. (ART - WSR - Risk & Issue Register)",
+            "condition": "If the Auth0 database connection configuration update is delayed beyond July 10, 2026.",
+            "consequence": "The ACPT environment will not be ready for integration testing and UAT, delaying UAT sign-off (already 22 days overdue as of July 22, 2026) and Go-Live (already 7 days overdue as of July 22, 2026). The delay will further erode the 3-month buffer between Hypercare end and SOW end."
+          },
+          "category": "Environment Readiness",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Escalate Auth0 configuration update request to Premera access holder with daily follow-up until completion.",
+          "contingencyCorrectiveAction": "If access holder is unavailable on the due date, hand the configuration update to named backup with access and notify project board.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "10-Jul-2026",
+          "status": "Open",
+          "reasoning": "The dependency on Premera team (Drew) to update the configuration introduces coordination risk. The ETA of July 10 had already passed 12 days ago as of July 22 with no update on resolution status. The ACPT environment is critical for integration testing and UAT, so any delay directly impacts the critical path."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "Access to Premera-specific tools (SharePoint, Azure Blob, ADO) for AAVA integration was needed by June 15, 2026. As of July 22, 2026, the dependency was still Open with no ETA, 37 days past the needed-by date. The project uses AAVA agents to accelerate development, with reported efficiencies of ~70% agent-generated test cases, ~75% ADO backlog creation efficiency, ~42% development tasks achieved with agents, and ~35% AI-generated code reuse. (ART - WSR - Dependencies & Blockers; ART - WSR - Agent efficiency metrics)",
+            "condition": "If AAVA tool access remains unavailable or limited through production deployment.",
+            "consequence": "Agent development efficiency will be lower than planned, increasing manual effort for test case creation, backlog management, code generation, and code review. The increased manual effort may consume the remaining project buffer or require additional resources, eroding the fixed-price contract margin."
+          },
+          "category": "Tool Access Dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Escalate tool access request to Premera IT governance and document workaround procedures for manual test case and backlog creation.",
+          "contingencyCorrectiveAction": "If tool access is not granted by UAT start, allocate additional manual testing capacity and adjust sprint velocity baseline to account for reduced agent efficiency.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "15-Jul-2026",
+          "status": "Open",
+          "reasoning": "The 37-day delay past the needed-by date indicates the dependency is significantly overdue. The reported agent efficiency metrics suggest AAVA is a material productivity driver, so access limitations directly impact delivery capacity. The absence of an ETA suggests the dependency is not actively managed."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Eight agent-related risks were opened in March 2026 with no ETA for mitigation as of July 22, 2026 (4 months open): Single LLM, Tools Integration, Agent Hardening, Agent Learning, Client Template Alignment, Tool/API Invocation Failures, Agent Orchestration. The project uses AAVA agents with reported efficiencies of ~70% test cases, ~75% backlog, ~42% development, ~35% code. (ART - WSR - Risk & Issue Register; ART - WSR - Agent efficiency metrics)",
+            "condition": "If agent-related risks remain unmitigated through production deployment.",
+            "consequence": "Agent-generated outputs (test cases, code, backlog items) may contain errors, require rework, or fail to meet client expectations, reducing the planned efficiency gains and increasing manual effort. Agent failures in production may disrupt portal functionality or require manual intervention, increasing Hypercare workload."
+          },
+          "category": "Unmitigated Risk",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct agent output validation checkpoints at each sprint review and implement fallback logic for agent tool invocation failures.",
+          "contingencyCorrectiveAction": "If agent outputs fail validation during UAT, revert to manual test case and code generation and document agent limitations for future sprints.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "The 4-month duration of open agent risks with no mitigation ETA suggests they are not actively managed or prioritized. The reported agent efficiency metrics indicate AAVA is a material productivity driver, so agent risks directly impact delivery capacity and quality. The compressed timeline and scope creep amplify the impact of agent-related inefficiencies or failures."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "As of June 25, 2026, a risk was opened noting \"Team going forward with the data mappings provided. If any issues with the values from these mappings come and they lead back to design (Entity stitching) it might have some time impact\". Mitigation plan was \"Continuous handshake with business and DH teams\" with ETA July 15, 2026. Data Hub integration was 95% complete as of July 22, 2026. (ART - WSR - Risk & Issue Register; ART - WSR - Progress metrics)",
+            "condition": "If data mapping discrepancies are discovered during integration testing or UAT that require design changes to entity stitching logic.",
+            "consequence": "Design changes will require rework of backend services, APIs, and frontend components, delaying UAT sign-off (already 22 days overdue as of July 22, 2026) and Go-Live (already 7 days overdue as of July 22, 2026). The rework effort may consume the remaining project buffer or require additional resources, eroding the fixed-price contract margin."
+          },
+          "category": "Integration Complexity",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate data mappings with business and Data Hub teams through sample data verification before integration testing.",
+          "contingencyCorrectiveAction": "If mapping discrepancies require design changes during UAT, implement workaround with data transformation layer and schedule design refactoring for post-Go-Live sprint.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "15-Jul-2026",
+          "status": "Open",
+          "reasoning": "The risk explicitly notes \"might have some time impact\" if data mapping issues lead back to design. The mitigation plan is reactive rather than proactive. The ETA of July 15 had passed 7 days ago as of July 22 with no update on resolution status. The 95% Data Hub integration completion suggests integration is nearly complete, but the remaining 5% may uncover data mapping issues."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Hypercare is scheduled for 4 weeks post-Go-Live (July 16–August 31, 2026 per SOW). However, Go-Live was 7 days overdue as of July 22, 2026, and production deployment was completed October 23, 2026, indicating a 100-day slip from the scheduled Go-Live date of July 15, 2026. The mass producer onboarding rollout was initiated October 22, 2026, one day before production deployment. (ART - SOW - Section 7; ART - WSR - Progress metrics; ALT - Watchlist Dashboard)",
+            "condition": "If the Hypercare period is compressed or overlaps with mass producer onboarding due to the 100-day Go-Live slip.",
+            "consequence": "Production issues (bugs, performance degradation, security vulnerabilities) may not be fully resolved before the SOW end date of November 30, 2026, requiring extended support beyond the contracted Hypercare period. The fixed-price contract does not cover maintenance and support beyond the stabilization period, so extended support may require a change request or be absorbed as margin erosion."
+          },
+          "category": "Hypercare Compression",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Define Hypercare exit criteria with client and allocate dedicated support capacity for production monitoring and incident resolution.",
+          "contingencyCorrectiveAction": "If production issues remain unresolved at SOW end, negotiate change request for extended support period and document outstanding defects for handover.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The 100-day slip from scheduled Go-Live to actual production deployment leaves only 38 days between production deployment and SOW end. If Hypercare is 4 weeks (28 days), it would end November 20, leaving only 10 days of buffer before SOW end. The mass producer onboarding rollout initiated one day before production deployment suggests limited production stabilization period, increasing the likelihood of issues surfacing during Hypercare."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R - 012",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "All 7 SOW milestones show \"Yet to Start\" status with no actual start or end dates recorded in EMS as of data extraction. However, the WSR dated July 22, 2026 shows progress metrics indicating Discovery & Design 100% complete, Implementation 98% complete, and Data Hub Integration 95% complete. The ALT Deck dated October 23, 2026 shows production deployment completed. (EMS - Milestone; ART - WSR - Progress metrics; ALT - Watchlist Dashboard)",
+            "condition": "If milestone actuals continue to not be recorded in EMS through project closeout.",
+            "consequence": "Schedule performance cannot be objectively measured (no SPI, variance, or slip velocity calculation possible), creating a visibility gap for project governance and risk prediction. The Green Timeline RAG cannot be validated against objective milestone performance, increasing the risk of late detection of schedule drift. Lessons learned for future projects will be incomplete without accurate milestone actuals."
+          },
+          "category": "Data Integrity",
+          "probability": "Very Likely",
+          "impact": "Low",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement weekly EMS milestone status update process with Engineering Manager accountability and audit trail.",
+          "contingencyCorrectiveAction": "If EMS updates are not maintained, maintain milestone actuals in project tracker and reconcile with EMS at project closeout for lessons learned.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "29-Jul-2026",
+          "status": "Open",
+          "reasoning": "The 4-month gap between project start (March 1, 2026) and WSR date (July 22, 2026) with no milestone actuals recorded indicates a systemic data integrity issue. The conflict between EMS milestone status and WSR progress metrics and ALT production deployment confirms the data gap. The absence of milestone actuals is a process failure rather than a delivery failure, but it creates a governance and risk prediction blind spot."
+        }
+      ]
+    }
+  ]
+}
