@@ -1,0 +1,219 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Active",
+      "riskPredictionDate": "22-Oct-2026",
+      "sourcesUsed": [
+        "EMS",
+        "ART",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "All 7 SOW milestone dates (Design Phase March 31, Sprint 1&2 April 30, Sprint 3&4 May 31, Dev&Test June 15, UAT June 30, Go-Live July 15, Hypercare August 31) passed with no actuals recorded, and revised milestone dates (UAT Signoff August 14, Pen Test August 25, Rollout September 2) also passed as of October 22 with no further updates (EMS - Milestones; ART - WSR Timelines).",
+            "condition": "If milestone acceptance and sign-off are not obtained by November 30, 2026 (SOW end date).",
+            "consequence": "Milestone-based payments totaling $650,000 (Design $32.5K, Sprint 1&2 $65K, Sprint 3&4 $65K, Dev&Test $97.5K, UAT $130K, Go-Live $130K, Hypercare $130K) will not be triggered, delaying revenue recognition and impacting cash flow (ART - SOW Compensation and Payment)."
+          },
+          "category": "Milestone acceptance delay",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish formal milestone acceptance criteria with client, conduct weekly review meetings, and document all completed deliverables for immediate sign-off.",
+          "contingencyCorrectiveAction": "Upon milestone acceptance delay exceeding 15 days, escalate to executive leadership, negotiate interim payments for completed work, and invoke SOW amendment process within 48 hours.",
+          "owner": "Saitej Ballav (Primary EM)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "All milestone dates have passed with no actuals recorded, indicating acceptance process has not started or is significantly delayed. Fixed-price contract provides no recovery mechanism for delayed payments."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Total premium fields from Data Hub (ETA July 30, now 84 days overdue) and NPN search support from Data Hub (ETA July 30, now 84 days overdue) remain unavailable, and Integration Testing remains at 0% as of July 15 (ART - WSR Dependencies & Blockers; ART - WSR WHERE WE ARE).",
+            "condition": "If Data Hub dependencies are not resolved by November 15, 2026 (15 days before SOW end).",
+            "consequence": "Integration Testing cannot be completed, UAT cannot start, and the project may miss the SOW end date of November 30, 2026, requiring a SOW amendment and delaying Go-Live (ART - SOW Project Timelines)."
+          },
+          "category": "Dependency-driven milestone slippage",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Escalate Data Hub dependency to executive level daily, reprioritize non-dependent workstreams, and document all delay impacts for timeline rebaselining.",
+          "contingencyCorrectiveAction": "If Data Hub access delay exceeds 100 days, activate phased delivery approach prioritizing critical-path functionality and rebaseline scope with client within 72 hours.",
+          "owner": "Saitej Ballav (Primary EM)",
+          "targetDate": "10-Nov-2026",
+          "status": "Open",
+          "reasoning": "Dependencies are already 84 days overdue with no resolution date stated, and Integration Testing has not started despite being a critical path item. No mitigation with owner or ETA is in place."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Auth0 ACPT configuration update (Critical priority, ETA July 10, now 104 days overdue, status Open) blocks ACPT deployment validation, and UAT remains at 0% as of July 15 (ART - WSR Dependencies & Blockers; ART - WSR WHERE WE ARE).",
+            "condition": "If Auth0 ACPT configuration is not completed by November 10, 2026 (20 days before SOW end).",
+            "consequence": "UAT cannot start in the ACPT environment, UAT sign-off will be delayed beyond the SOW end date of November 30, 2026, and Go-Live will be delayed (ART - SOW Project Timelines)."
+          },
+          "category": "Dependency-driven milestone slippage",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct urgent stakeholder alignment meeting to confirm Auth0 requirements, establish daily standup with vendor, and secure dedicated business user time for configuration.",
+          "contingencyCorrectiveAction": "Should Auth0 configuration delay exceed 110 days, deploy alternative test environment with mock configurations, proceed with partial UAT scope, and escalate to project board immediately.",
+          "owner": "Saitej Ballav (Primary EM)",
+          "targetDate": "05-Nov-2026",
+          "status": "Open",
+          "reasoning": "Dependency is already 104 days overdue with Critical priority and no resolution date stated, and UAT has not started despite being a critical path item. Mitigation has no owner or escalation path."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Big-bang rollout to 2,500+ producers planned for October 22 with backend code coverage 57% vs target 80% (23 points below), 15% functional test failure rate (11 of 71 failed), 11 bugs (7 high), and 86 CVEs (4 critical, 82 high) (ALT - Executive Watchlist; ART - WSR PI04 Sprint 3 Metrics).",
+            "condition": "If a critical issue is encountered during mass producer onboarding on October 22.",
+            "consequence": "The rollout may need to be rolled back and remediated, delaying Go-Live and impacting the 2,500+ producers who received registration emails (ALT - Executive Watchlist)."
+          },
+          "category": "Rollout rollback",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Increase manual code review frequency, expand functional test scenarios to cover negative cases and state validation, and defer rollout until test failure rate drops below 5%.",
+          "contingencyCorrectiveAction": "Upon detection of critical production issue during rollout, activate comprehensive backup and recovery plan, roll back to previous stable version within 2 hours, and communicate to all 2,500+ producers immediately.",
+          "owner": "Saitej Ballav (Primary EM)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "Backend code coverage is 23 points below target, functional test failure rate is 15%, and 7 high-severity bugs remain open. Big-bang approach amplifies impact if issues surface."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Backend code coverage is 57% vs SOW target of 80% (23 percentage points below), with no improvement plan stated as of PI04 Sprint 3 (ART - WSR PI04 Sprint 3 Metrics; ART - SOW Deliverables and Acceptance Criteria).",
+            "condition": "If backend code coverage is not increased to 80% by UAT sign-off.",
+            "consequence": "The deliverable may fail SOW acceptance criteria (microservices must have automated test cases with a minimum of 80% test coverage), delaying milestone acceptance and payment (ART - SOW Deliverables and Acceptance Criteria)."
+          },
+          "category": "Acceptance criteria non-compliance",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement unit tests with code coverage tracking, prioritize critical code paths, and allocate 2 developers to write additional tests weekly until 80% threshold is reached.",
+          "contingencyCorrectiveAction": "If coverage remains below 80% at UAT, negotiate acceptance criteria waiver with documented risk acceptance, commit to post-go-live coverage improvement plan, and escalate to client leadership.",
+          "owner": "Saitej Ballav (Primary EM)",
+          "targetDate": "10-Nov-2026",
+          "status": "Open",
+          "reasoning": "Code coverage is 23 points below target with no improvement plan, and SOW acceptance criteria explicitly require 80% coverage. No plan is in place and UAT is approaching."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "19 documented scope changes with approximately 14 absorbed (0.75-1 sprint effort), and an open scope-change risk signals more are likely, with no mitigation plan or ETA (115 days open as of October 22) (ART - WSR Scope Change Tracker; EMS - Risks).",
+            "condition": "If further scope additions are accepted without impact assessment and timeline adjustment.",
+            "consequence": "Another 0.5-1 sprint of unplanned effort could be absorbed, compressing the Hypercare period (originally July 16-August 31, now post-September 2 rollout) and increasing post-go-live instability risk (ART - SOW Project Timelines)."
+          },
+          "category": "Scope creep",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish formal change evaluation procedure with impact assessment gates, document all 14 absorbed changes, and obtain client approval before accepting any new scope.",
+          "contingencyCorrectiveAction": "When additional scope change is requested, invoke stop-work protocol, escalate to project steering committee, and require formal CR approval with timeline and budget adjustment before proceeding.",
+          "owner": "Saitej Ballav (Primary EM)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "Scope changes have already absorbed 0.75-1 sprint effort, and the open scope-change risk has no mitigation plan despite being open for 115 days. No change control process enforcement is shown."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "SOW end date is November 30, 2026, with Rollout planned for September 2 (89-day buffer), but Integration Testing, UAT, and PenTest remain at 0% as of July 15, and 4 critical dependencies are overdue (Auth0 104 days, DH data mapping 99 days, premium fields and NPN search 84 days) (EMS - Project; ART - WSR WHERE WE ARE; ART - WSR Dependencies & Blockers).",
+            "condition": "If Integration Testing, UAT, PenTest, and Hypercare extend beyond November 30, 2026 due to overdue dependencies.",
+            "consequence": "The SOW term will be exceeded, requiring a SOW amendment and delaying final milestone payment of $130K for Hypercare (ART - SOW Compensation and Payment)."
+          },
+          "category": "SOW term overrun",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Rebaseline cutover plan immediately with earliest available release window, reprioritize non-dependent tasks, and secure formal SOW extension approval by November 1.",
+          "contingencyCorrectiveAction": "Once SOW end date is 15 days away with testing incomplete, activate phased delivery approach, defer non-critical features, and negotiate SOW amendment with revised Hypercare completion date.",
+          "owner": "Saitej Ballav (Primary EM)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "Integration Testing, UAT, and PenTest have not started despite being on critical path, and 4 dependencies are 84-104 days overdue with no resolution dates. No mitigation with owner or ETA is in place."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "Actual effort is 8.0 vs baseline 45.0 (82% below baseline) with no explanation for the variance stated in any source (EMS - Resources).",
+            "condition": "If the effort variance is due to under-resourcing rather than efficiency gains.",
+            "consequence": "Remaining work (Integration Testing, UAT, PenTest, Hypercare) may be under-resourced, extending the timeline beyond the SOW end date of November 30, 2026 (ART - SOW Project Timelines)."
+          },
+          "category": "Unexplained effort variance",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct urgent root cause analysis of effort variance, validate baseline assumptions, and verify work quality and completeness through deliverable review by November 1.",
+          "contingencyCorrectiveAction": "If analysis reveals under-resourcing, augment team with 2-3 contractors immediately, revise project estimates, and develop catch-up plan with realistic effort projections for remaining phases.",
+          "owner": "Saitej Ballav (Primary EM)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "82% effort variance is significant and unexplained. Sprint velocity is increasing suggesting efficiency gains, but Integration Testing, UAT, and PenTest at 0% suggests under-resourcing."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "7 agent-related risks (Single LLM, Tools Integration, Agent Hardening, Agent Learning, Client Template Alignment, Tool or API Invocation Failures, Agent Orchestration) are open with no ETAs, 219-227 days open as of October 22, with generic mitigations and no owners or progress tracking (ART - WSR Open Items).",
+            "condition": "If agent productivity gains do not materialize due to unmitigated risks.",
+            "consequence": "Manual effort may increase for remaining work (Integration Testing, UAT, PenTest, Hypercare), extending the timeline beyond the SOW end date of November 30, 2026 (ART - SOW Project Timelines)."
+          },
+          "category": "Agent productivity shortfall",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Escalate 7 agent risks to executive leadership, allocate dedicated resources to prioritize agent risks over new features, and conduct risk review workshop with owners and deadlines.",
+          "contingencyCorrectiveAction": "If agent productivity does not improve within 2 weeks, formally document accepted risks with business sign-off, identify alternative solutions or workarounds, and reallocate manual effort to compensate.",
+          "owner": "Saitej Ballav (Primary EM)",
+          "targetDate": "05-Nov-2026",
+          "status": "Open",
+          "reasoning": "Agent risks have been open for 219-227 days with no progress shown, and AAVA agents are a key productivity assumption. Sprint velocity is increasing suggesting some agent benefit, but risks remain unmitigated."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "9 pending decisions including Design and Architecture items (Super Users Azure AD SSO, Admin user data aggregation design, DR strategy, Dashboard local caching, Dual role entitlement logic) and scope change for Dual Role requirement (status Discussions underway, Medium effort) remain unresolved (ART - WSR Key Decision Items; ART - WSR Scope Change Tracker).",
+            "condition": "If design decisions are not finalized by November 15, 2026 (15 days before SOW end).",
+            "consequence": "Design finalization and UAT sign-off may be delayed, extending the timeline beyond the SOW end date of November 30, 2026 and delaying final milestone payment (ART - SOW Project Timelines; ART - SOW Compensation and Payment)."
+          },
+          "category": "Pending design decisions",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct design decision prioritization workshop with client, assess which decisions are on critical path, and resolve critical-path decisions by November 5 with documented approvals.",
+          "contingencyCorrectiveAction": "Should critical design decisions remain unresolved by November 10, rebaseline delivery plan prioritizing core functionality, defer non-critical items, and agree phased delivery approach with client to protect production rollout.",
+          "owner": "Saitej Ballav (Primary EM)",
+          "targetDate": "05-Nov-2026",
+          "status": "Open",
+          "reasoning": "9 design decisions and 1 scope change remain pending with no resolution dates, and UAT sign-off requires design finalization. Some decisions may not be critical path, but Dual Role requirement and DR strategy are significant."
+        }
+      ]
+    }
+  ]
+}
