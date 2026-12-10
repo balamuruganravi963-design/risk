@@ -1,0 +1,259 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "WATCHLIST",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ART",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The project has absorbed 19 scope changes as of 22 July 2026, equivalent to approximately 0.75–1 sprint of additional effort by 29 June, with 5 further changes added over the subsequent 23 days at a rate of 0.22 changes per day, and no formal mitigation plan or due date is defined for the open scope-change risk despite its Likely likelihood and Medium impact rating. (EMS - Risk; ART - WSR - Scope Change Tracker)",
+            "condition": "If further scope additions are accepted without impact assessment and capacity reallocation.",
+            "consequence": "Another 0.5–1 sprint of unplanned effort could be absorbed, compressing the Hypercare stabilization window (already reduced from 46 days baseline to approximately 28 days actual due to the 49-day Go-Live delay) and increasing the risk of incomplete post-Go-Live stabilization before the big-bang rollout to 2,500+ producers planned for 22 October 2026, which may trigger production defects requiring rollback and remediation."
+          },
+          "category": "Scope creep",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish formal change control board with weekly scope review sessions to assess impact before acceptance and freeze scope by 15 August.",
+          "contingencyCorrectiveAction": "Upon breach of 25 scope changes cumulative, escalate to program leadership within 48 hours and defer non-critical changes to Phase 2.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "15-08-2026",
+          "status": "Open",
+          "reasoning": "The scope change rate (0.22 changes/day) and absence of a mitigation ETA indicate ongoing volatility. The Hypercare window has already been compressed by 39% due to Go-Live delay, leaving limited buffer to absorb further capacity diversion."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Data Hub API integration progress is at 2% as of 22 July 2026, despite the baseline milestone end dates for Sprint 3 & 4 (31 May) and Development and Testing (15 June) having passed by 52 and 37 days respectively, and the resolved risk description states Performance and NFR issues will only become visible after integration while Integration Testing and UAT remain at 0% as of 22 July. (ART - WSR - PI04 Sprint 3 Metrics; EMS - Risk)",
+            "condition": "If Data Hub API integration is not completed and performance/NFR testing is not executed before the big-bang rollout to 2,500+ producers on 22 October 2026.",
+            "consequence": "Performance and NFR issues will surface for the first time during the production rollout, increasing the likelihood of system degradation, user experience failures, or functional defects under load, which may require rollback and remediation as flagged in the ALT watchlist report."
+          },
+          "category": "Integration complexity",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Accelerate Data Hub API integration completion by 10 August with daily collaboration sessions and deploy performance test suite by 20 August.",
+          "contingencyCorrectiveAction": "If integration completion slips beyond 15 August, activate phased rollout approach with 100-producer pilot wave on 22 October and escalate to client.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "10-08-2026",
+          "status": "Open",
+          "reasoning": "The 52-day lag in integration progress and the 0% status of Integration Testing and UAT indicate that performance and NFR validation has been deferred. The big-bang rollout to 2,500+ producers will expose any latent performance or NFR issues."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Backend code coverage is at 57% as of PI04 Sprint 3 (22 July 2026), 23 percentage points below the SOW acceptance criterion of 80% minimum test coverage for microservices, with no mitigation plan or ETA stated. (ART - WSR - PI04 Sprint 3 Metrics; ART - SOW - Deliverables and Acceptance Criteria)",
+            "condition": "If backend code coverage remains below 80% through the big-bang rollout to 2,500+ producers on 22 October 2026.",
+            "consequence": "Untested code paths in backend microservices may contain defects that surface during production rollout under load, increasing the likelihood of functional failures, data integrity issues, or integration errors that require rollback and remediation."
+          },
+          "category": "Test coverage gap",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement daily unit test sprint with target 5% coverage increase per week to achieve 80% backend coverage by 31 August.",
+          "contingencyCorrectiveAction": "If coverage remains below 75% by 25 August, prioritize critical path microservices for 90% coverage and document risk acceptance for non-critical paths.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "31-08-2026",
+          "status": "Open",
+          "reasoning": "The 23-percentage-point gap below the SOW acceptance criterion indicates a material testing shortfall. The big-bang rollout to 2,500+ producers will exercise backend microservices at scale, increasing the probability of defect discovery in untested code paths."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "As of PI04 Sprint 3 (22 July 2026), the codebase contains 190 code smells (including 2 Critical and 80 Major) and 86 CVEs (including 4 Critical and 82 High), both with status In-Progress and no completion ETA stated. (ART - WSR - PI04 Sprint 3 Metrics)",
+            "condition": "If Critical and Major code smells and Critical/High CVEs are not remediated before the big-bang rollout to 2,500+ producers on 22 October 2026.",
+            "consequence": "Critical code smells may introduce maintainability issues, logic errors, or performance degradation in production, while Critical and High CVEs may expose the application to security exploits during the rollout, increasing the risk of functional defects, security incidents, or compliance violations that require rollback and remediation."
+          },
+          "category": "Code quality and security vulnerability",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Remediate all 2 Critical code smells and 4 Critical CVEs by 5 August and reduce Major code smells and High CVEs by 50% by 25 August.",
+          "contingencyCorrectiveAction": "If Critical CVEs remain unresolved by 10 August, engage security team to deploy compensating controls and defer rollout by one week for remediation.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "05-08-2026",
+          "status": "Open",
+          "reasoning": "The presence of 2 Critical and 80 Major code smells, combined with 4 Critical and 82 High CVEs, indicates material code quality and security gaps. The big-bang rollout to 2,500+ producers increases the attack surface and the probability of defect or vulnerability exploitation."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "As of PI04 Sprint 3 (22 July 2026), the test failure rate is 15% (11 of 71 functional test cases failed), with 11 bugs open and spilled, and no mitigation plan or ETA stated. (ART - WSR - PI04 Sprint 3 Metrics)",
+            "condition": "If the 11 open bugs are not resolved and the 11 failed test cases are not re-executed and passed before the big-bang rollout to 2,500+ producers on 22 October 2026.",
+            "consequence": "Unresolved bugs and failed test cases may represent functional defects that surface during production rollout, increasing the likelihood of user-facing failures, workflow disruptions, or data errors that require rollback and remediation."
+          },
+          "category": "Defect leakage",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Resolve all 11 open bugs by 15 August and re-execute failed test cases with 100% pass rate validation by 20 August.",
+          "contingencyCorrectiveAction": "If more than 3 bugs remain unresolved by 18 August, escalate to business for priority triage and defer non-critical bug fixes to post-rollout.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "15-08-2026",
+          "status": "Open",
+          "reasoning": "A 15% test failure rate with 11 open bugs indicates incomplete functional validation. The big-bang rollout to 2,500+ producers will exercise the application at scale, increasing the probability of defect discovery."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "Two Ascenders (22% of the 9-person team) hold the Scrum Master, Architect, Development, Functional Testing, and Regression Testing roles, creating a concentration of critical-path functions in a small subset of the team, with no attrition or backfill data stated. (EMS - Resource)",
+            "condition": "If either Ascender becomes unavailable (due to vacation, attrition, illness, or overload) during the remaining project phases (Hypercare and big-bang rollout preparation).",
+            "consequence": "Sprint execution, architecture decisions, and test coverage may be disrupted, delaying Hypercare stabilization activities and increasing the risk of incomplete preparation for the big-bang rollout to 2,500+ producers on 22 October 2026, which may trigger production defects requiring rollback and remediation."
+          },
+          "category": "Key-person dependency",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct knowledge transfer sessions by 10 August and cross-train two team members on Scrum Master and Testing roles to reduce single-point dependency.",
+          "contingencyCorrectiveAction": "If either Ascender becomes unavailable, activate backup Scrum Master from Enterprise Solutions practice within 24 hours and reallocate testing tasks to cross-trained members.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "10-08-2026",
+          "status": "Open",
+          "reasoning": "The concentration of critical roles in 2 of 9 team members (22%) creates a single point of failure. The absence of attrition or backfill data suggests no contingency plan is in place."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "The project team has no dedicated Business Analyst role, and the project has absorbed 19 scope changes as of 22 July 2026 at a rate of 0.22 changes per day, with no formal mitigation plan or due date defined for the open scope-change risk. (EMS - Resource; ART - WSR - Scope Change Tracker; EMS - Risk)",
+            "condition": "If further scope additions or requirements clarifications arise during Hypercare and big-bang rollout preparation without a dedicated BA to manage stakeholder communication and impact assessment.",
+            "consequence": "Requirements-clarification overhead may increase, loading the 2 Ascenders who hold Scrum Master, Architect, Development, and Testing roles, further compressing sprint capacity and increasing the risk of scope-change-driven delays or quality gaps that surface during the big-bang rollout to 2,500+ producers on 22 October 2026."
+          },
+          "category": "Resource gap",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Assign one team member as interim BA to manage requirements clarification and stakeholder communication by 5 August with weekly impact assessments.",
+          "contingencyCorrectiveAction": "If requirements-clarification overhead exceeds 10 hours per week, engage Enterprise Solutions BA pool for part-time support and defer non-critical clarifications to Phase 2.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "05-08-2026",
+          "status": "Open",
+          "reasoning": "The absence of a BA role increases requirements-clarification overhead, which compounds the impact of ongoing scope changes (0.22 changes/day). The concentration of critical roles in 2 Ascenders amplifies the capacity constraint."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Dependency on confirmation from Data Hub on total premium fields was needed by 6 July 2026 with no ETA stated, and as of 22 July 2026 it is 16 days overdue, while an open risk dated 3 July states the 4 additional fields needed for total premium calculation would be provided by DH on 30th of July and changes can only be completed by 5th August. (ART - WSR - Dependencies & Blockers; ART - WSR - Risk & Issue Register)",
+            "condition": "If the total premium field confirmation is not received by 30 July 2026 (revised ETA) or if the implementation changes cannot be completed by 5 August 2026.",
+            "consequence": "Total premium calculation functionality may be incomplete or incorrect during the big-bang rollout to 2,500+ producers on 22 October 2026, causing financial data errors, user confusion, or workflow disruptions that require post-rollout remediation."
+          },
+          "category": "Dependency delay",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Escalate total premium field confirmation to Data Hub leadership by 25 July with daily follow-up to secure delivery by 30 July.",
+          "contingencyCorrectiveAction": "If fields are not received by 1 August, implement fallback calculation logic using existing fields and flag variance to business for post-rollout reconciliation.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "30-07-2026",
+          "status": "Open",
+          "reasoning": "The 16-day overdue status (as of 22 July) and the revised ETA (30 July) indicate dependency slippage. The open risk states that changes can only be completed by 5 August if fields are provided by 30 July, leaving a narrow 6-day window for implementation."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "As of 22 July 2026, 10 of 19 scope changes are pending decision, including changes to Quality Engineering tech stack, Super User Login, DR Strategy, BoB DH API, Penetration Testing phasing, BoB UX field changes, Dashboard caching, Advance Pen-Test, Deployment to Prod as dark deploy, and Dual role entitlement. (ART - WSR - Scope Change Tracker; ART - WSR - Key Decision Items)",
+            "condition": "If the 10 pending scope change decisions are not finalized before Hypercare completion or big-bang rollout preparation.",
+            "consequence": "Late-stage decisions may introduce rework, scope deferral, or implementation delays that compress Hypercare stabilization activities or delay the big-bang rollout to 2,500+ producers planned for 22 October 2026, increasing the risk of incomplete preparation and production defects."
+          },
+          "category": "Scope change decision latency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct decision review session with program leadership by 1 August to finalize all 10 pending scope changes with impact assessment.",
+          "contingencyCorrectiveAction": "If decisions are not finalized by 5 August, defer non-critical changes to Phase 2 and document scope freeze for rollout readiness.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "01-08-2026",
+          "status": "Open",
+          "reasoning": "The presence of 10 pending decisions as of 22 July (92 days before rollout) indicates decision-making latency. Late-stage decisions increase the risk of rework or scope deferral."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Infrastructure Setup & DevOps progress is at 70% as of 22 July 2026, despite the SOW assumption that Cloud infrastructure and necessary environments will be provided before the start of development and the project start date of 1 March 2026. (ART - WSR - PI04 Sprint 3 Metrics; ART - SOW - Assumptions)",
+            "condition": "If Infrastructure Setup & DevOps is not completed before the big-bang rollout to 2,500+ producers on 22 October 2026.",
+            "consequence": "Incomplete infrastructure provisioning or DevOps pipeline configuration may delay deployment activities, reduce monitoring and observability readiness, or introduce deployment errors during the rollout, increasing the risk of production defects or operational disruptions that require rollback and remediation."
+          },
+          "category": "Infrastructure readiness",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Accelerate infrastructure provisioning completion to 100% by 15 August with daily DevOps team sync and validate monitoring setup by 20 August.",
+          "contingencyCorrectiveAction": "If infrastructure completion slips beyond 20 August, deploy minimal viable monitoring configuration and schedule post-rollout infrastructure hardening within two weeks.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "15-08-2026",
+          "status": "Open",
+          "reasoning": "The 70% completion status as of 22 July (92 days before rollout) and the contradiction of the SOW assumption (infrastructure provided before development start) indicate infrastructure lag."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Customer and Relationship",
+          "riskDescription": {
+            "context": "Premera is planning to send registration emails to 2,500+ producers on 22 October 2026 using a big-bang rollout approach, with status awaited, and the ALT watchlist report states Risk: If an issue is encountered during the mass producer onboarding, the rollout may need to be rolled back and remediated, while E2E registration with 11 users was completed successfully as of 22 October 2026. (ALT - Watchlist Report)",
+            "condition": "If production defects (performance, NFR, functional, security, or data integrity issues) are encountered during the mass producer onboarding on 22 October 2026.",
+            "consequence": "The rollout may need to be rolled back and remediated, causing user disruption, reputational damage, and schedule delay for the Producer Portal go-live, and requiring additional effort to diagnose, fix, and re-deploy the application."
+          },
+          "category": "Rollout risk",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct phased rollout validation with 100-producer pilot wave by 15 October and establish 24x7 war room support from 22 October.",
+          "contingencyCorrectiveAction": "If critical defect affects producers after onboarding starts, roll back to pre-deployment state within 4 hours and activate remediation team with client escalation.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "15-10-2026",
+          "status": "Open",
+          "reasoning": "The big-bang rollout to 2,500+ producers represents a high-risk deployment strategy with no phased rollout or canary testing. The convergence of quality gaps (Code Coverage BE 57%, Code Smells 190, CVEs 86, Test Failure Rate 15%), integration delay (Data Hub Integration 2%), and testing compression increases the likelihood of production defects."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R - 012",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The Hypercare milestone baseline window is 16 July to 31 August 2026 (46 days), but Go-Live was revised from 15 July to 2 September 2026 (49-day delay), reducing the Hypercare window to approximately 28 days (2 September to 30 September), a 39% reduction, while the big-bang rollout to 2,500+ producers is planned for 22 October 2026, 50 days after the revised Go-Live date. (EMS - Milestone; ART - WSR - Timeline Check; ALT - Watchlist Report)",
+            "condition": "If the compressed Hypercare window (approximately 28 days) is insufficient to stabilize the application before the big-bang rollout to 2,500+ producers on 22 October 2026.",
+            "consequence": "Post-Go-Live defects, performance issues, or operational gaps may not be fully resolved before the rollout, increasing the likelihood of production defects during mass onboarding that require rollback and remediation."
+          },
+          "category": "Hypercare window compression",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Extend Hypercare window to 45 days (2 September to 16 October) with dedicated stabilization team and prioritize critical defect resolution by 10 October.",
+          "contingencyCorrectiveAction": "If critical defects remain unresolved by 15 October, defer big-bang rollout by one week to 29 October and communicate revised timeline to stakeholders.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "10-10-2026",
+          "status": "Open",
+          "reasoning": "The 39% reduction in Hypercare window (from 46 days to approximately 28 days) reduces the time available for post-Go-Live stabilization. The convergence of quality gaps and integration delay increases the likelihood of post-Go-Live defects requiring stabilization."
+        }
+      ]
+    }
+  ]
+}
