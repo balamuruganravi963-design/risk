@@ -1,0 +1,241 @@
+{
+  "clientName": "Premera",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT",
+        "ART"
+      ],
+      "sourcesNotAvailable": [
+        "Peer Project Risks"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "The project has absorbed 19 scope changes as of July 22, 2026, equivalent to 0.75-1 sprint of additional effort, with the change rate accelerating from 3.5 per month (March-June) to 4.2 per month (March-July). An open scope-change risk logged June 29, 2026 has mitigation status Assessed but no concrete mitigation plan or ETA, and no formal change control process with impact assessment and approval workflow has been documented in the WSR decision log or risk register. (EMS - Risks; ART - WSR Scope Change Tracker, Risk Register)",
+            "condition": "If further scope additions are accepted without impact assessment, approval workflow, and sprint buffer allocation.",
+            "consequence": "Another 0.5-1 sprint of unplanned effort could be absorbed, compressing the remaining development and testing window and delaying UAT start beyond the scheduled June 30, 2026 completion date, which may cascade to Go-Live and Hypercare delays given the 0-day buffers between phases."
+          },
+          "category": "Scope Creep",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish formal change control process with client including impact assessment form, approval gates, and timeline adjustment protocol within two weeks.",
+          "contingencyCorrectiveAction": "If additional scope changes are requested before change control is implemented, escalate to project sponsors and invoke scope freeze until formal process is agreed.",
+          "owner": "{'name': 'Saitej Ballav', 'role': 'EM'}",
+          "targetDate": "05-08-2026",
+          "status": "Open",
+          "reasoning": "The change rate has nearly doubled (3.5→4.2/month) and the open scope-change risk has no mitigation plan or ETA despite being opened 23 days before the WSR date. The fixed-price contract and absence of documented cost recovery for the 19 changes signal that further scope additions will consume margin and sprint capacity without additional revenue. Likelihood: Likely (accelerating trend, weak mitigation). Impact: Medium (0.5-1 sprint delay, cascades to UAT/Go-Live but recoverable within Hypercare buffer if mitigated promptly)."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Data Hub integration progress is 15% versus a 95% target as of June 30, 2026 (80% gap). A risk logged June 25, 2026 regarding DH integration data mapping issues has an ETA of July 15, 2026, which is 7 days overdue as of the WSR date (July 22, 2026). A critical dependency for DH total premium field confirmation was needed by July 6, 2026 and remains open as of July 22, 2026 (16 days overdue). Additionally, two EMS risks regarding Data Hub API availability and integration were marked Resolved on June 29, 2026 but have no closure dates or evidence, and the WSR notes that performance and NFR issues will only become visible after integration. (ART - WSR Timeline Check, Risk Register, Dependencies & Blockers; EMS - Risks)",
+            "condition": "If the data mapping issues and premium field confirmation are not resolved by the end of July 2026, and if integration testing reveals latent performance or NFR issues.",
+            "consequence": "E2E testing and UAT start will be delayed beyond the scheduled June 30, 2026 UAT completion date, and any performance or NFR issues discovered during integration testing may require rework, further delaying UAT and Go-Live and compressing the Hypercare window."
+          },
+          "category": "Integration Dependency Delay",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct daily standup with Data Hub team to resolve data mapping and premium field issues by end of July, and execute performance testing on integrated environment immediately.",
+          "contingencyCorrectiveAction": "Upon detection of performance degradation exceeding acceptable thresholds during integration testing, activate fallback to synthetic data with limited producer rollout and escalate to program leadership within 24 hours.",
+          "owner": "{'name': 'Saitej Ballav', 'role': 'EM'}",
+          "targetDate": "31-07-2026",
+          "status": "Open",
+          "reasoning": "The 80% integration gap, two overdue items (data mapping 7 days, premium fields 16 days), and lack of closure evidence for resolved API risks indicate that integration completion and quality validation are at high risk. The WSR explicitly states that performance/NFR issues will only surface after integration, creating latent quality risk."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "A risk logged July 6, 2026 states that the Auth0 database connection configuration is maintained outside Auth0 and requires update by the Premera team to enable promotion to the ACPT environment. The risk has an ETA of July 10, 2026, which is 12 days overdue as of the WSR date (July 22, 2026). The WSR notes that ACPT deployment is in progress as of July 22, 2026, and a decision logged July 8, 2026 states that PPOR needs to be deployed to Production as a dark deploy, pending ACPT deployment completion and approvals. (ART - WSR Risk Register, Current Sprint Goals & Readiness, Decision Log)",
+            "condition": "If the Premera team does not complete the Auth0 configuration update by the end of July 2026.",
+            "consequence": "ACPT deployment will be delayed, which will cascade to Production deployment delay and delay the big-bang producer onboarding rollout planned for October 22, 2026, compressing the time available for Production validation and increasing the risk of issues during mass onboarding."
+          },
+          "category": "Environment Configuration Delay",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Escalate Auth0 configuration update to Premera program leadership with request for dedicated resource assignment and completion by end of July.",
+          "contingencyCorrectiveAction": "If Auth0 configuration is not completed by first week of August, switch to manual configuration workaround for ACPT deployment and communicate revised Production deployment timeline to stakeholders.",
+          "owner": "{'name': 'Saitej Ballav', 'role': 'EM'}",
+          "targetDate": "31-07-2026",
+          "status": "Open",
+          "reasoning": "The Auth0 configuration update is 12 days overdue and depends on the Premera team, which is outside Ascendion's control. The ACPT deployment is a gating item for Production deployment and the October 22 rollout, creating a critical path dependency."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Backend code coverage is 57% as of PI04 Sprint 3 (July 22, 2026), versus an 80% target specified in the Work Assignment acceptance criteria (23% gap). No action plan to close the coverage gap is stated in the WSR. (ART - WSR PI04 Sprint 3 Metrics; ART - Work Assignment Section 12)",
+            "condition": "If backend code coverage remains below 80% through the completion of Development and Testing phase (scheduled June 15, 2026).",
+            "consequence": "Defect leakage to UAT and Production may increase, requiring rework during UAT and potentially delaying UAT sign-off and Go-Live, and increasing the risk of post-Go-Live defects during the big-bang producer onboarding."
+          },
+          "category": "Test Coverage Gap",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement unit test sprint to increase backend code coverage to 80% target by mid-August, prioritizing critical business logic modules.",
+          "contingencyCorrectiveAction": "If coverage remains below 80% by mid-August, extend UAT phase by one week to include additional regression testing and allocate dedicated defect triage resource.",
+          "owner": "{'name': 'Saitej Ballav', 'role': 'EM'}",
+          "targetDate": "15-08-2026",
+          "status": "Open",
+          "reasoning": "The 23% coverage gap and absence of a remediation plan indicate that backend code quality is at risk. The Work Assignment specifies 80% coverage as an acceptance criterion, and failure to meet this may trigger rejection of the Development and Testing deliverable, delaying UAT start."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The test failure rate is 15% (11 of 71 functional test cases failed) as of PI04 Sprint 3 (July 22, 2026). The WSR notes that 1 bug is open and spilled to the next sprint. No action plan to reduce the failure rate or address the spilled bug is stated in the WSR. (ART - WSR PI04 Sprint 3 Metrics)",
+            "condition": "If the test failure rate remains at or above 15% in subsequent sprints.",
+            "consequence": "Rework to address failed test cases and spilled bugs will consume sprint capacity, reducing the velocity available for planned features and potentially delaying the completion of remaining features (Manage Accounts at 55%, User Profile/Dashboard at 20% as of June 30, 2026), which may delay UAT readiness."
+          },
+          "category": "Test Rework Impact",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct root cause analysis of failed test cases and allocate dedicated sprint capacity for defect resolution to reduce failure rate below 10% by end of next sprint.",
+          "contingencyCorrectiveAction": "If test failure rate exceeds 10% in next sprint, reallocate development resources to testing support and defer low-priority features to maintain UAT readiness date.",
+          "owner": "{'name': 'Saitej Ballav', 'role': 'EM'}",
+          "targetDate": "08-08-2026",
+          "status": "Open",
+          "reasoning": "The 15% failure rate and spilled bug indicate ongoing quality issues that require rework. The WSR shows that sprint velocity has been increasing (56→75→88 SP), but if rework consumes capacity, velocity may decline, delaying feature completion."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "As of PI04 Sprint 3 (July 22, 2026), the project has 190 code smells (2 critical, 80 major) and 86 CVEs (4 critical, 82 high). No action plan to remediate the critical and major code smells or the critical and high CVEs is stated in the WSR. The Work Assignment specifies that security testing must be completed with all security test cases executed and signed off, and a decision logged June 3, 2026 proposes splitting penetration testing into two phases (pre-DH and post-DH integration). (ART - WSR PI04 Sprint 3 Metrics, DevOps & Quality Engineering; ART - Work Assignment Section 12, Decision Log)",
+            "condition": "If the 2 critical and 80 major code smells and the 4 critical and 82 high CVEs are not remediated before penetration testing.",
+            "consequence": "Penetration testing may fail, requiring remediation and re-testing, which could delay the Go-Live milestone (scheduled July 1-15, 2026) and compress the Hypercare window, and increase the risk of security vulnerabilities being exploited during the big-bang producer onboarding."
+          },
+          "category": "Security and Code Quality Deficiency",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Remediate all critical code smells and CVEs within one week and prioritize major code smells and high CVEs for resolution before pre-DH penetration testing phase.",
+          "contingencyCorrectiveAction": "Upon penetration test failure due to unresolved critical vulnerabilities, halt ACPT deployment, activate emergency remediation sprint, and escalate to client program leadership with revised Go-Live timeline within 48 hours.",
+          "owner": "{'name': 'Saitej Ballav', 'role': 'EM'}",
+          "targetDate": "29-07-2026",
+          "status": "Open",
+          "reasoning": "The presence of 2 critical code smells and 4 critical CVEs represents a high security and quality risk. The Work Assignment requires security test sign-off as a Go-Live gate, and failure to remediate these issues before pen testing will likely result in test failures and Go-Live delay."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Infrastructure setup and DevOps progress is 70% versus a 95% target as of June 30, 2026 (25% gap). The project categorization summary dated May 7, 2026 identifies Infrastructure as the bottleneck. No action plan to close the 25% infrastructure gap is stated in the WSR. (ART - WSR Timeline Check; EMS - Project Categorization Summary)",
+            "condition": "If infrastructure provisioning and DevOps pipeline configuration are not completed by the end of July 2026.",
+            "consequence": "ACPT and Production deployments will be delayed, which will cascade to the big-bang producer onboarding rollout planned for October 22, 2026, compressing the time available for Production validation and increasing the risk of infrastructure-related issues during mass onboarding."
+          },
+          "category": "Infrastructure Readiness Gap",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Allocate dedicated infrastructure engineer to complete remaining provisioning and pipeline configuration tasks by end of July, with daily progress tracking.",
+          "contingencyCorrectiveAction": "If infrastructure readiness falls below 90% by end of July, engage Azure support for expedited provisioning and communicate deployment timeline extension to stakeholders.",
+          "owner": "{'name': 'Saitej Ballav', 'role': 'EM'}",
+          "targetDate": "31-07-2026",
+          "status": "Open",
+          "reasoning": "The 25% infrastructure gap and Infrastructure bottleneck identified in May 2026 indicate that infrastructure readiness is a persistent risk. The WSR shows ACPT deployment in progress as of July 22, 2026, but the 25% gap suggests that infrastructure work is incomplete."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Premera is planning to send registration emails to 2,500+ producers on October 22, 2026 using a big-bang rollout approach. As of October 22, 2026, the Producer Portal application and supporting infrastructure are fully deployed to Production, IT validation and high-level PO/business validation have been completed successfully, and the end-to-end Edge–DataHub–Producer Portal (OKTA) registration process has been validated with 11 users. However, the ALT Watchlist Report states that if an issue is encountered during the mass producer onboarding, the rollout may need to be rolled back and remediated. No phased rollout or pilot with a subset of producers is documented. (ALT - Watchlist Report)",
+            "condition": "If a production issue (e.g., performance degradation, data integrity issue, authentication failure) is encountered during the mass onboarding of 2,500+ producers on October 22, 2026.",
+            "consequence": "The rollout may need to be rolled back, requiring remediation and re-deployment, which will delay producer onboarding and business value realization, and may damage client confidence and satisfaction."
+          },
+          "category": "Go-Live Rollback Risk",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct load testing with simulated concurrent users matching expected producer volume and establish monitoring dashboard with real-time alerts before rollout.",
+          "contingencyCorrectiveAction": "Upon detection of critical production issue affecting more than 10% of producers during onboarding, initiate immediate rollback to pre-deployment state and activate remediation team within one hour.",
+          "owner": "{'name': 'Saitej Ballav', 'role': 'EM'}",
+          "targetDate": "15-10-2026",
+          "status": "Open",
+          "reasoning": "The big-bang approach (2,500+ producers at once) amplifies the impact of any production issue, as the issue will affect all producers simultaneously. The validation with only 11 users provides limited confidence that the system will perform under the load of 2,500+ concurrent users. The absence of a phased rollout or pilot increases the risk of a large-scale failure."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Seven agent-related risks were logged between March 9 and March 17, 2026, covering single LLM limitations, tools integration delays, agent hardening inadequacy, limited training datasets, client template alignment issues, tool/API invocation failures, and agent orchestration coordination problems. All seven risks remain open as of the WSR date (July 22, 2026), representing a 4+ month duration with no ETAs or mitigation plans stated. The risks cite quality, schedule, and cost impacts, including inconsistent agent behavior, agent outputs not meeting expected formats, execution failures, and workflow delays. (ART - WSR Risk Register)",
+            "condition": "If the seven agent-related risks are not mitigated before the completion of Development and Testing phase (scheduled June 15, 2026) and UAT (scheduled June 16-30, 2026).",
+            "consequence": "Agent outputs may not meet client-specific formats, agent execution failures may disrupt workflows, and inadequate agent hardening may cause inconsistent behavior in Production, leading to UAT defects, UAT extension, Go-Live delay, and post-Go-Live remediation effort during Hypercare."
+          },
+          "category": "Agent Quality and Reliability",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Define agent hardening checklist and conduct scenario testing with fallback logic implementation for all seven agent risks by mid-August.",
+          "contingencyCorrectiveAction": "If agent execution failures exceed acceptable threshold during UAT, switch to manual workflow for affected processes and allocate additional resources for agent remediation.",
+          "owner": "{'name': 'Saitej Ballav', 'role': 'EM'}",
+          "targetDate": "15-08-2026",
+          "status": "Open",
+          "reasoning": "The seven agent risks have been open for 4+ months with no ETAs or mitigation plans, indicating that agent-related issues are not being actively managed. The risks cite quality and schedule impacts, and the absence of mitigation increases the likelihood that these issues will materialize during UAT or Production."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "No Business Analyst (BA) is assigned to the project as of the EMS extract date. The QE resource (Kishore) rolled off on May 1, 2026 due to a tech stack change from Selenium to Playwright decided on April 8, 2026. The onshore and nearshore resource counts are null in the EMS extract, and no backfill or hiring plan for the BA or QE roles is documented in the WSR. (EMS - Resources; ART - WSR Decision Log, Scope Change Tracker)",
+            "condition": "If no BA is assigned and no QE backfill is hired through the completion of UAT (scheduled June 16-30, 2026).",
+            "consequence": "Requirements management may remain weak, increasing the risk of further scope changes and rework, and QE capacity may be insufficient to execute the 71 functional test cases and 30 automation scripts, leading to test execution delays, increased test failure rate, and UAT readiness delays."
+          },
+          "category": "Resource Gap",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Assign BA from available pool to formalize requirements management and hire QE resource with Playwright expertise by end of July.",
+          "contingencyCorrectiveAction": "If BA and QE backfill are not secured by end of July, reallocate existing team members to cover requirements and testing activities and extend UAT phase by one week.",
+          "owner": "{'name': 'Saitej Ballav', 'role': 'EM'}",
+          "targetDate": "31-07-2026",
+          "status": "Open",
+          "reasoning": "The absence of a BA has likely contributed to the 19 scope changes absorbed (weak requirements management), and the QE attrition on May 1, 2026 has reduced testing capacity during a critical phase (Development and Testing, UAT). The 15% test failure rate and 1 spilled bug suggest that QE capacity is under stress."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "The project operates under a fixed-price contract with a total value of $650,000. As of July 22, 2026, 19 scope changes have been absorbed, equivalent to 0.75-1 sprint of additional effort (approximately 2-3 weeks of work). No cost impact or change order value is stated for any of the 19 scope changes in the WSR Scope Change Tracker. The Work Assignment states that no other expenses are authorized under this Work Assignment, and the contract is milestone-based with payment triggered upon milestone completion and acceptance. (ART - Work Assignment Section 13; ART - WSR Scope Change Tracker; EMS - Risks)",
+            "condition": "If further scope changes are absorbed without cost recovery or change orders.",
+            "consequence": "Project margin will erode as additional effort is consumed without corresponding revenue, potentially leading to cost overrun and reduced profitability, and increasing the risk that the project will not meet its financial targets."
+          },
+          "category": "Margin Erosion",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement cost tracking for all scope changes and initiate change order discussions with client for absorbed effort by end of July.",
+          "contingencyCorrectiveAction": "If change orders are not approved by mid-August, escalate margin erosion risk to program leadership and invoke scope freeze to protect remaining margin.",
+          "owner": "{'name': 'Saitej Ballav', 'role': 'EM'}",
+          "targetDate": "31-07-2026",
+          "status": "Open",
+          "reasoning": "The fixed-price contract and absence of documented cost recovery for 19 scope changes (0.75-1 sprint effort) indicate that margin is being consumed by uncompensated work. The accelerating scope change rate (3.5→4.2/month) increases the likelihood of further margin erosion."
+        }
+      ]
+    }
+  ]
+}
