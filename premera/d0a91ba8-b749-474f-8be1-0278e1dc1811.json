@@ -1,0 +1,181 @@
+{
+  "clientName": "Premera",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS"
+      ],
+      "sourcesNotAvailable": [
+        "ART",
+        "ALT",
+        "Peer Project Risks"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The project has absorbed 14 scope changes equivalent to 0.75-1 sprint of additional effort, with an open scope-change risk indicating further additions are likely. No change control process with impact assessment exists, and the mitigation plan remains undefined despite 'Assessed' status. (EMS - Risk)",
+            "condition": "If further scope additions are accepted without impact assessment and schedule adjustment.",
+            "consequence": "Another 0.5-1 sprint of unplanned effort could be absorbed, compressing the 15-day Development and Testing window (June 1-15) or delaying UAT start beyond June 16, pushing Go-Live and Hypercare milestones."
+          },
+          "category": "Scope Creep",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement formal change request workflow with impact assessment and client approval before accepting any scope additions.",
+          "contingencyCorrectiveAction": "Upon acceptance of scope changes exceeding 0.5 sprint effort, escalate to project board for schedule adjustment and activate reserve capacity within 48 hours.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "15-Feb-2026",
+          "status": "Open",
+          "reasoning": "The project has already absorbed significant scope growth (14 changes) without schedule adjustment, indicating weak scope gatekeeping. The absence of a Business Analyst role and defined change control process increases the likelihood of continued scope creep. The compressed testing window (15 days for functional, performance, accessibility, and security testing) has no buffer to absorb additional scope. The open risk has materialized impact but no mitigation plan with ETA, indicating reactive rather than proactive management."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "The project shows an 82% effort gap between baseline (45.0) and actual (8.0) effort, with a 9-person co-engineering team where 7 of 9 resources are client-side. No Business Analyst role is assigned, and no QA Manager oversees testing activities. (EMS - Resource)",
+            "condition": "If the effort gap is not closed to within 30% of baseline by the Design Phase completion (March 31, 2026).",
+            "consequence": "Sprint velocity will remain insufficient to complete Development and Testing by June 15, causing milestone slippage and compressing the UAT window or delaying Go-Live."
+          },
+          "category": "Capacity Shortfall",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct weekly resource utilization reviews with client manager to ensure 90% availability and backfill BA role by Design Phase start.",
+          "contingencyCorrectiveAction": "If actual effort remains below 70% of baseline by Sprint 1 end, reallocate available Ascender capacity and engage backup resources within one week.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "24-Mar-2026",
+          "status": "Open",
+          "reasoning": "The 82% effort gap suggests the team is either not yet mobilized (consistent with 'Yet to Start' milestone status) or experiencing significant under-utilization. In a co-engineering model with 78% client resources, any client resource availability issues will directly impact velocity. The absence of a BA role increases rework risk from unclear requirements, further reducing effective capacity. The compressed milestone schedule (15-day testing window) requires full team productivity with no room for capacity shortfalls."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Two API-related risks were opened and marked resolved on June 29, 2026, with API delivery targeted for June 30. No resolution date, validation criteria, or integration test results are documented. The risks noted that 'performance and NFR issues will only become visible after integration.' (EMS - Risk)",
+            "condition": "If Data Hub API integration is completed without performance and NFR validation before UAT starts (June 16, 2026).",
+            "consequence": "Performance defects or NFR failures may surface during UAT or production, requiring rework that delays Go-Live or causes post-production incidents during Hypercare."
+          },
+          "category": "Integration Validation Gap",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Execute performance and NFR validation tests against Data Hub APIs with documented acceptance criteria before UAT start date.",
+          "contingencyCorrectiveAction": "If performance issues are detected during UAT, activate workaround using cached data and escalate to API vendor for resolution within 72 hours.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "13-Jun-2026",
+          "status": "Open",
+          "reasoning": "The API risks were closed on the same day they were opened (June 29), with the API delivery target one day later (June 30), leaving no time for integration testing before UAT completion (also June 30). The risk description explicitly states that performance and NFR issues will only become visible after integration, yet the risks are marked resolved without validation evidence. The compressed testing window (15 days) may not allow adequate performance and NFR testing if integration issues emerge."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The Development and Testing milestone has a 15-day window (June 1-15, 2026) to complete functional, performance, accessibility, and security testing, with UAT scheduled to start immediately on June 16 with no buffer. The project has absorbed 14 scope changes, and Data Hub API integration is scheduled for completion on June 30 (UAT end date). (EMS - Milestone, Risk)",
+            "condition": "If the Development and Testing phase experiences any slippage or quality issues requiring extended testing.",
+            "consequence": "UAT start will be delayed and the 15-day UAT window will be insufficient, causing UAT completion to extend beyond June 30, 2026, and delaying Go-Live (July 1-15) and Hypercare (July 16-August 31)."
+          },
+          "category": "Milestone Compression",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish parallel testing tracks for functional, performance, and security testing with daily status reviews to prevent bottlenecks.",
+          "contingencyCorrectiveAction": "Once testing extends beyond June 15, escalate to project board for Go-Live date adjustment and activate extended Hypercare support immediately.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "29-May-2026",
+          "status": "Open",
+          "reasoning": "The 15-day testing window is aggressive for completing all testing types (functional, performance, accessibility, security) across features from four sprints, particularly with 14 scope changes absorbed. Any defects discovered will require fix-retest cycles that consume the limited window. The zero buffer between testing completion (June 15) and UAT start (June 16) means any testing delay directly impacts UAT. The API integration completion on June 30 (UAT end date) suggests integration testing may overlap with UAT, further compressing the window."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "The project operates in a co-engineering model with 7 of 9 team members (78%) from the client side. No client manager is assigned to coordinate client resources, and no client resource availability or commitment data is tracked. (EMS - Resource, Project Details)",
+            "condition": "If client resource availability drops below 80% or client decision-making turnaround exceeds 3 days during sprint execution.",
+            "consequence": "Sprint velocity will decline, causing delays in Design Phase completion (March 31) and Sprint 1 & 2 delivery (April 30), with cascading impact to all downstream milestones."
+          },
+          "category": "Client Resource Dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Assign client manager to coordinate resources and track availability weekly with escalation protocol for decision delays exceeding two days.",
+          "contingencyCorrectiveAction": "If client resource availability drops below 80%, redirect work to available Ascender resources and communicate revised sprint scope to stakeholders within 24 hours.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "17-Mar-2026",
+          "status": "Open",
+          "reasoning": "In a co-engineering model, the majority client resource composition (78%) creates dependency on client resource availability, decision-making speed, and commitment. The absence of a client manager to coordinate and escalate issues increases the risk of resource gaps or decision delays going unaddressed. The aggressive milestone schedule with no buffer means any velocity reduction will immediately impact milestone delivery. The scope change risk (14 changes absorbed) may indicate client-driven requirements churn, which requires client engagement to resolve."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "The project has absorbed 14 scope changes without a defined change control process, and the open scope-change risk has no mitigation plan despite 'Assessed' status. No Business Analyst role exists to gate requirements, and no change request log or approval workflow is documented. (EMS - Risk, Resource)",
+            "condition": "If a formal scope change control process with impact assessment and approval workflow is not implemented by Design Phase start (March 1, 2026).",
+            "consequence": "Uncontrolled scope additions will continue, consuming sprint capacity and delaying milestone delivery, with cumulative impact potentially requiring SOW amendment or project timeline extension beyond November 30, 2026."
+          },
+          "category": "Change Control Absence",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Define change control process with impact assessment template and client approval workflow before Design Phase commences on March 1.",
+          "contingencyCorrectiveAction": "Upon cumulative scope impact exceeding one sprint, invoke SOW amendment process and escalate to governance board for timeline extension approval within one week.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "24-Feb-2026",
+          "status": "Open",
+          "reasoning": "The absence of a change control process has already resulted in 14 scope changes being absorbed without schedule adjustment, indicating reactive acceptance rather than proactive management. The lack of a BA role removes a key gatekeeping function for requirements validation and change impact assessment. The open risk has been identified but has no mitigation plan or ETA, suggesting organizational inertia in addressing the root cause. Without process intervention, the pattern of scope creep will continue, with cumulative impact exceeding the 0.75-1 sprint already absorbed."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "As of June 29, 2026, all seven milestones show 'Yet to Start' status with no actual start or end dates, despite the as-of date falling within the UAT window (June 16-30, 2026). All three risks were opened on the as-of date (June 29), suggesting batch identification rather than continuous monitoring. (EMS - Milestone, Risk)",
+            "condition": "If milestone status updates and risk identification continue to lag actual project progress by more than one reporting period.",
+            "consequence": "Management will lack timely visibility into project health, delaying risk identification and mitigation response, and increasing the likelihood of late-breaking issues that cannot be addressed before milestone deadlines."
+          },
+          "category": "Data Lag",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement weekly milestone status updates and continuous risk monitoring with automated alerts for overdue status changes in project system.",
+          "contingencyCorrectiveAction": "If status lag exceeds one week, initiate manual status review with team leads and communicate updated project health to stakeholders immediately.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "10-Mar-2026",
+          "status": "Open",
+          "reasoning": "The milestone status data shows all milestones as 'Yet to Start' despite the as-of date falling within the UAT window, indicating either data lag or incorrect dates. The batch risk identification (all 3 risks opened same date) suggests periodic review rather than continuous monitoring. This lag pattern reduces early warning capability and mitigation lead time. The RAG status (all Green) may not reflect current project conditions if status updates are delayed."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "The Development and Testing milestone allocates 15 days (June 1-15, 2026) for functional, performance, accessibility, and security testing across features from four sprints. All testing roles (functional and regression) are Ascender-owned, but no QA Manager is assigned to oversee testing activities. (EMS - Milestone, Resource)",
+            "condition": "If testing resource capacity is not scaled to match the compressed 15-day window and expanded scope (14 changes absorbed).",
+            "consequence": "Testing coverage will be incomplete, increasing the risk of defect escape to UAT or production, requiring rework during UAT or post-Go-Live that delays milestones or causes production incidents."
+          },
+          "category": "Testing Capacity Shortfall",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Assign QA Manager and scale testing resources to enable parallel test execution across all testing types by Sprint 3 start.",
+          "contingencyCorrectiveAction": "If high-severity defects exceed 10 by June 10, activate backup testing team and extend testing window with UAT notification and rescheduling.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "28-Apr-2026",
+          "status": "Open",
+          "reasoning": "The 15-day testing window must cover all testing types (functional, performance, accessibility, security) for features from four sprints plus 14 scope changes (0.75-1 sprint equivalent). This represents approximately 5 sprints of development output being tested in 15 days, requiring parallel testing execution and adequate resource capacity. The absence of a QA Manager reduces testing governance and coordination. If testing resources are not scaled to match the compressed window, coverage will be sacrificed, increasing defect escape risk."
+        }
+      ]
+    }
+  ]
+}
