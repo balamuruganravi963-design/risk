@@ -1,0 +1,121 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ART",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [
+        "Peer Project Risks"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R-001",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The Producer Portal application is deployed to Production with IT and PO/business validation complete, and end-to-end registration tested with 11 users as of 22 October 2026. A big-bang rollout to 2,500+ producers is planned for 22 October 2026. However, integration testing, E2E testing, UAT support, and penetration testing were all 0% complete as of 15 July 2026, and quality issues including 86 CVEs (4 Critical, 82 High), 190 code smells (2 Critical, 80 Major), 15% functional test failure rate, and 1 bug spilled were unresolved as of 18 June 2026. (ALT - Watchlist Report; ART - WSR)",
+            "condition": "If production defects, performance bottlenecks, or security vulnerabilities are encountered during the mass producer onboarding on 22 October 2026.",
+            "consequence": "The rollout may need to be rolled back and remediated, delaying producer onboarding, impacting customer satisfaction, and requiring additional effort to resolve defects and re-deploy."
+          },
+          "category": "Go-Live Defect Risk",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct phased producer onboarding with cohorts of 100-200 users per wave and validate each wave before proceeding.",
+          "contingencyCorrectiveAction": "Upon encountering a critical defect or performance issue during producer onboarding, roll back to pre-deployment state and escalate to project board within 4 hours.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "24-10-2026",
+          "status": "Open",
+          "reasoning": "The big-bang rollout to 2,500+ producers is imminent (22 October, 1 day before the as-of date of 23 October 2026), but integration testing, E2E testing, UAT, and penetration testing were all 0% complete as of 15 July 2026, creating a 99-day data gap. Quality issues (86 CVEs including 4 Critical and 82 High, 190 code smells including 2 Critical and 80 Major, 15% functional test failure rate, 1 bug spilled) were unresolved as of 18 June 2026, creating a 127-day data gap. The ALT Watchlist report explicitly states the rollback risk. The combination of incomplete testing, unresolved quality issues, high user volume (2,500+ producers), and data gaps creates a high probability of encountering production defects or performance issues. Impact is High because a rollback would delay producer onboarding, impact customer satisfaction, and require additional effort to resolve defects and re-deploy."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R-002",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "The project has already absorbed 19 scope changes as of 22 July 2026, equivalent to 0.75–1 sprint of additional effort. An open risk states further scope additions may impact delivery timelines, with no mitigation plan defined and no due date for mitigation closure. The BA role is not assigned, creating a requirements management gap. (EMS - Risk; ART - WSR)",
+            "condition": "If additional scope changes are introduced after the 19 already absorbed.",
+            "consequence": "Sprint capacity may be further compressed, defect rates may increase due to reduced testing time, and remaining deliverables including Hypercare, Documentation, and Knowledge Transfer may be delayed."
+          },
+          "category": "Scope Creep",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement formal change control board to review and approve all scope change requests before acceptance.",
+          "contingencyCorrectiveAction": "When additional scope change requests are received, defer non-critical changes to post-Hypercare phase and communicate impact to client for sign-off.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "06-11-2026",
+          "status": "Open",
+          "reasoning": "The project has already absorbed 19 scope changes, indicating a pattern of scope growth. The EMS risk (opened 29 June 2026) has no mitigation plan and no due date, indicating the risk is unmanaged. The 16 SP carry-over and 19 SP mid-sprint changes in PI04 Sprint 3 indicate sprint capacity is already under pressure. The absence of a BA creates a requirements management gap that may exacerbate scope risk. Likelihood is Likely because the pattern of scope growth suggests additional changes are probable. Impact is Medium because further scope additions would compress sprint capacity, increase defect rates, and delay remaining deliverables, but the project is past the major milestones (UAT, Go-Live, Rollout) and is in Hypercare/KT phase."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R-003",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "As of 22 July 2026, the project is awaiting 4 new fields for total premium calculation on Book of Business and Data Hub support for search by NPN on producer entity, both with ETAs of 30 July 2026. An open risk states if the 4 fields are made available on 30 July, changes can only be made by 5 August. An open dependency states confirmation from Data Hub on the total premium fields is needed. The ETAs have passed 85 days before the as-of date of 23 October 2026, with no closure evidence in sources. (ART - WSR)",
+            "condition": "If the 4 total premium fields or search by NPN support were not delivered by Data Hub or were delivered with data quality issues.",
+            "consequence": "Functional gaps including missing total premium calculation or missing search by NPN, or data accuracy issues, may exist in production, impacting producer user experience and requiring post-rollout fixes."
+          },
+          "category": "Integration Dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate Data Hub field availability and data quality with end-to-end test scenarios before producer onboarding.",
+          "contingencyCorrectiveAction": "Should Data Hub fields be unavailable or data quality issues arise post-rollout, deploy manual workaround and communicate issue to producers with fix ETA.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "24-10-2026",
+          "status": "Open",
+          "reasoning": "The ETAs for the 4 total premium fields and search by NPN support (30 July 2026) have passed 85 days before the as-of date (23 October 2026), but no closure evidence is stated in sources. The WSR Challenges (22 July) state these items are awaited, indicating they were not delivered by the ETA. The conflict between All DH API integrations completed (WSR Key Accomplishments) and 4 fields awaited, search support awaited (WSR Challenges) suggests incomplete integration. Likelihood is Possible because the passed ETAs and open dependency status suggest the fields may not have been delivered, but the big-bang rollout proceeded, suggesting either the fields were delivered but not documented, or the functionality was deferred. Impact is Medium because functional gaps or data accuracy issues would impact producer user experience and require post-rollout fixes, but may not block the rollout."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R-004",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "As of 18 June 2026, PI04 Sprint 3 metrics show 86 CVEs detected (4 Critical, 82 High), all on alpine base image, and 190 code smells (2 Critical, 80 Major, 104 Minor, 4 Info), majority due to comments and mocking. Additionally, 11 of 71 functional test cases failed (15% failure rate), 1 bug is open and spilled, and backend code coverage is 57%. No remediation plan or timeline is stated. (ART - WSR)",
+            "condition": "If the CVEs or code quality issues were not remediated before the big-bang rollout on 22 October 2026.",
+            "consequence": "Production defects, security incidents, or performance degradation may occur post-rollout, requiring emergency fixes, rollback, or security patches."
+          },
+          "category": "Defect Leakage",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Resolve all Critical and High CVEs and code smells before producer onboarding and update alpine base image.",
+          "contingencyCorrectiveAction": "Once a security incident or production defect is discovered post-rollout, deploy emergency patch and escalate to security team.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "24-10-2026",
+          "status": "Open",
+          "reasoning": "The PI04 Sprint 3 metrics (18 June 2026) show 86 CVEs (4 Critical, 82 High) and 190 code smells (2 Critical, 80 Major), with no remediation plan or timeline stated. The 127-day data gap (18 June to 23 October as-of date) limits confidence in whether these issues were resolved before the big-bang rollout (22 October). The ALT Watchlist report states the rollback risk, suggesting quality issues are a concern. Likelihood is Possible because the 127-day data gap creates uncertainty about whether issues were resolved, but the big-bang rollout proceeded, suggesting either issues were resolved but not documented, or issues were accepted as technical debt. Impact is High because security vulnerabilities (4 Critical, 82 High CVEs) could create security incidents, and code quality issues could create production defects requiring emergency fixes or rollback."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R-005",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "As of 15 July 2026, integration testing was 0% complete (declined from 15% on 17 June), E2E Testing Support was 0% complete, UAT Support was 0% complete, and Pen Test Support was 0% complete. No completion evidence is stated in sources before the big-bang rollout on 22 October 2026. The WSR dated 22 July 2026 states Need support for getting UAT test cases early and Need support for upstream Data setup of integration and E2E scenarios. (ART - WSR)",
+            "condition": "If integration testing, E2E testing, UAT, or penetration testing were not completed before the big-bang rollout on 22 October 2026.",
+            "consequence": "End-to-end workflows, integration points, user acceptance, and security vulnerabilities may not have been validated, creating defect leakage risk in production and requiring post-rollout fixes or rollback."
+          },
+          "category": "Testing Gap",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Execute integration, E2E, UAT, and penetration testing with documented test cases and sign-off before producer onboarding.",
+          "contingencyCorrectiveAction": "Activate rapid defect triage and remediation process upon discovering defect leakage post-rollout and communicate resolution timeline to producers.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "24-10-2026",
+          "status": "Open",
+          "reasoning": "The WSR Timelines Check (15 July 2026) shows integration testing, E2E testing, UAT, and penetration testing all at 0% complete, with no completion evidence stated in sources before the big-bang rollout (22 October 2026). The 99-day gap creates uncertainty about whether testing was completed but not tracked, or testing was skipped. The WSR Support Required (22 July) states Need support for getting UAT test cases early and Need support for upstream Data setup of integration and E2E scenarios, suggesting UAT and E2E testing were planned but may not have been completed. Likelihood is Possible because the 99-day gap creates uncertainty, but the big-bang rollout proceeded, suggesting either testing was completed but not documented, or testing was deferred or skipped. Impact is High because insufficient validation of end-to-end workflows, integration points, user acceptance, and security vulnerabilities could create defect leakage in production, requiring post-rollout fixes or rollback."
+        }
+      ]
+    }
+  ]
+}
