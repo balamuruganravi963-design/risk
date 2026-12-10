@@ -1,0 +1,201 @@
+{
+  "clientName": "Premera",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT",
+        "ART"
+      ],
+      "sourcesNotAvailable": [
+        "Peer Project Risks"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Customer and Relationship",
+          "riskDescription": {
+            "context": "Producer Portal deployed to Production; big-bang rollout to 2,500+ producers planned October 22; status awaited. (ALT - Watchlist)",
+            "condition": "If an issue is encountered during the mass producer onboarding event.",
+            "consequence": "The rollout may need to be rolled back and remediated, delaying producer access."
+          },
+          "category": "Rollout Failure",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct phased rollout validation with 100 producers before big-bang deployment to identify critical issues early.",
+          "contingencyCorrectiveAction": "If a critical defect affects producers after onboarding starts, roll back to pre-deployment state, activate incident response team, and escalate to program leadership within 2 hours.",
+          "owner": "Saitej Ballav, EM",
+          "targetDate": "08-Oct-2026",
+          "status": "Open",
+          "reasoning": "The end-to-end registration process was validated with only 11 users on October 22, providing limited coverage for a 2,500+ producer rollout. Integration testing, UAT, and Pen Test were 0% complete as of July 22, and no post-integration performance validation data is available, increasing the likelihood of issues surfacing during the big-bang rollout."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "UAT scheduled to end August 14; Integration testing, UAT, and Pen Test 0% complete July 22. (ART - WSR)",
+            "condition": "If Integration testing or Pen Test completion extends beyond planned dates.",
+            "consequence": "UAT start may be delayed, compressing the 23-day UAT window and delaying sign-off."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish weekly Integration testing and Pen Test checkpoint reviews with DH and security teams to track progress against UAT start date.",
+          "contingencyCorrectiveAction": "Once Integration testing extends beyond August 5, escalate to Delivery Manager and negotiate UAT scope reduction or parallel UAT execution to protect Prod Deploy date.",
+          "owner": "Saitej Ballav, EM",
+          "targetDate": "05-Aug-2026",
+          "status": "Open",
+          "reasoning": "UAT is scheduled to start shortly after July 22 and end August 14 (23 days), but Integration testing and Pen Test have not yet commenced. The timeline has already slipped 45 days (UAT end date moved from June 30 to August 14), and any further delay in Integration testing or Pen Test will directly compress the UAT window, risking UAT sign-off delay."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "UAT sign-off scheduled August 25; Prod Deploy scheduled September 2; only 8-day buffer. (ART - WSR)",
+            "condition": "If UAT sign-off is delayed due to UAT slippage or defect remediation.",
+            "consequence": "Prod Deploy date (September 2) may slip, delaying Go-Live and impacting producer onboarding."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement daily UAT defect triage and prioritization meetings to accelerate remediation and protect sign-off date.",
+          "contingencyCorrectiveAction": "Should UAT sign-off breach August 25, activate reserve deployment window on September 9 and communicate revised Go-Live date to stakeholders within 24 hours.",
+          "owner": "Saitej Ballav, EM",
+          "targetDate": "18-Aug-2026",
+          "status": "Open",
+          "reasoning": "The timeline has already slipped 49 days (Go-Live moved from July 15 to September 2), and only 8 days separate UAT sign-off (August 25) from Prod Deploy (September 2). Any UAT delay or defect remediation extending beyond August 25 will directly impact the Prod Deploy date, as there is no buffer to absorb further slippage."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Data Hub API integration completed July 22; Integration testing 0% complete; NFR validation incomplete. (ART - WSR)",
+            "condition": "If performance or non-functional requirements issues surface during UAT or post-Go-Live.",
+            "consequence": "System performance may degrade under load, impacting producer experience and requiring remediation."
+          },
+          "category": "NFR validation gap",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Execute load testing with 2,500+ concurrent users and validate response time SLAs before UAT start.",
+          "contingencyCorrectiveAction": "Upon performance degradation exceeding 3-second response time threshold, activate caching layer and redirect traffic to backup Data Hub endpoint.",
+          "owner": "Saitej Ballav, EM",
+          "targetDate": "29-Jul-2026",
+          "status": "Open",
+          "reasoning": "Data Hub API integration was completed only on July 22, and Integration testing was 0% complete as of that date, meaning performance and NFR validation has not yet occurred. The project absorbed 14 scope changes (0.75–1 sprint effort) and 37 scope changes are listed, increasing the likelihood of NFR issues surfacing under production load during the big-bang rollout to 2,500+ producers."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "14 scope changes absorbed (0.75–1 sprint effort); 37 scope changes listed; no mitigation plan. (EMS - Risk)",
+            "condition": "If further scope additions are requested during UAT or post-Go-Live stabilization.",
+            "consequence": "Delivery timelines may slip, and fixed-price budget may be exceeded without formal change control."
+          },
+          "category": "Scope creep",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement formal change control board with Premera stakeholders to review and approve all scope changes before UAT.",
+          "contingencyCorrectiveAction": "When scope change requests exceed 1 sprint effort threshold, invoke SOW amendment process and escalate to program leadership for budget and timeline negotiation.",
+          "owner": "Saitej Ballav, EM",
+          "targetDate": "05-Aug-2026",
+          "status": "Open",
+          "reasoning": "The project has already absorbed 14 scope changes (equivalent to 0.75–1 sprint of additional effort) without formal change requests or SOW amendments, and Risk-857 (Scope changes) has been open since June 29 with no mitigation plan or due date. The WSR lists 37 scope changes, with 3 still pending or under discussion, indicating ongoing scope volatility that may continue to impact the timeline and budget."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "6 agent-related risks open since mid-March; no ETAs; generic mitigation plans; no progress evidence. (ART - WSR)",
+            "condition": "If agent hardening, learning, or orchestration issues surface during production rollout.",
+            "consequence": "Agent failures may disrupt producer workflows, requiring rollback or manual intervention during onboarding."
+          },
+          "category": "Agent reliability gap",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct agent stress testing with 100 concurrent users and validate fallback logic for LLM failures before big-bang rollout.",
+          "contingencyCorrectiveAction": "If agent failure rate exceeds 5% during rollout, switch to manual workflow and deploy backup non-agent solution within 4 hours.",
+          "owner": "Saitej Ballav, EM",
+          "targetDate": "01-Oct-2026",
+          "status": "Open",
+          "reasoning": "Six agent-related risks (Single LLM, Agent Hardening, Agent Learning, Client Template Alignment, Tool/API Invocation Failures, Agent Orchestration) have been open since mid-March (128+ days as of July 22) with no ETAs and generic mitigation plans, indicating no concrete progress on agent quality validation. The WSR notes that agent efficiency metrics are based on development tasks (~42% development tasks achieved with agents), but no production validation or hardening evidence is provided, increasing the likelihood of agent failures during the big-bang rollout to 2,500+ producers."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Backend code coverage 57%; 11 functional test cases failed (15% failure rate); 1 bug spilled. (ART - WSR)",
+            "condition": "If backend code coverage remains below 80% threshold during UAT preparation.",
+            "consequence": "Defects may leak into UAT or production, increasing remediation effort and delaying sign-off."
+          },
+          "category": "Defect leakage",
+          "probability": "Possible",
+          "impact": "Low",
+          "rag": "Green",
+          "mitigationPreventiveAction": "Increase backend unit test coverage to 80% and re-execute failed test cases before UAT start.",
+          "contingencyCorrectiveAction": "If defect leakage is detected during UAT, allocate dedicated remediation sprint and extend UAT by 5 days with stakeholder approval.",
+          "owner": "Saitej Ballav, EM",
+          "targetDate": "29-Jul-2026",
+          "status": "Open",
+          "reasoning": "Backend code coverage is 57%, below the typical 80% threshold, and the functional test failure rate is 15% (11 failed test cases out of 71), with 1 bug open and spilled to the next sprint. While the frontend code coverage is strong (98%), the backend coverage gap increases the risk of defects leaking into UAT or production, particularly given the late Data Hub API integration (completed July 22) and the compressed UAT schedule (23 days from July 22 to August 14)."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Access to Premera tools (SharePoint, Azure Blob, ADO) for AAVA integration; Critical; past due June 15; no ETA. (ART - WSR)",
+            "condition": "If Premera does not provide tools access before UAT or production rollout.",
+            "consequence": "AAVA agent integration may remain incomplete, reducing automation benefits and increasing manual effort."
+          },
+          "category": "Dependency delay",
+          "probability": "Possible",
+          "impact": "Low",
+          "rag": "Green",
+          "mitigationPreventiveAction": "Escalate tools access request to Premera program leadership and secure access approval before UAT start.",
+          "contingencyCorrectiveAction": "If tools access is not granted by August 5, proceed with atomic agents and defer full AAVA integration to post-Go-Live enhancement phase.",
+          "owner": "Saitej Ballav, EM",
+          "targetDate": "05-Aug-2026",
+          "status": "Open",
+          "reasoning": "The dependency for access to Premera-specific tools (SharePoint, Azure Blob, ADO) for AAVA integration is marked Critical, Open, and past due (needed by June 15) with no ETA as of July 22. While the project has proceeded with atomic agents (per WSR Decision #3: Use agents for isolated given enterprise tool integration is not available now), the lack of tools access may limit AAVA agent capabilities and reduce the expected automation benefits (~42% development tasks achieved with agents, per WSR), increasing manual effort during UAT and production support."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "10 design and architecture decisions pending; no resolution dates; includes DR strategy, Pen Test approach. (ART - WSR)",
+            "condition": "If pending design decisions are not resolved before UAT start.",
+            "consequence": "UAT scope may be incomplete, delaying UAT start or requiring rework during UAT."
+          },
+          "category": "Decision delay",
+          "probability": "Unlikely",
+          "impact": "Low",
+          "rag": "Green",
+          "mitigationPreventiveAction": "Conduct decision review meeting with Premera stakeholders and finalize all pending design decisions before UAT start.",
+          "contingencyCorrectiveAction": "If design decisions remain unresolved by August 5, document assumptions and proceed with UAT, deferring non-critical decisions to post-Go-Live phase.",
+          "owner": "Saitej Ballav, EM",
+          "targetDate": "05-Aug-2026",
+          "status": "Open",
+          "reasoning": "Ten design and architecture decisions are pending as of July 22, including DR strategy (Decision #13), Pen Test approach (Decision #20, #26), and dual role entitlement (Decision #37). While these decisions are pending, the WSR shows that Discovery and Design are 100% complete, and Implementation is 98% complete, suggesting that most critical design decisions have been resolved. However, unresolved decisions (e.g., DR strategy, Pen Test approach) may delay UAT preparation or require rework if not finalized before UAT start."
+        }
+      ]
+    }
+  ]
+}
