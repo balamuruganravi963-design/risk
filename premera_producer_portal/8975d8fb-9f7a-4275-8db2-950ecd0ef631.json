@@ -1,0 +1,181 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ART",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [
+        "Peer Project Risks"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "The project has absorbed 19 scope changes as of July 22, 2026, with 14 changes equivalent to 0.75–1 sprint of additional effort documented in an open risk that has no mitigation plan after 4 months (opened June 29, 2026). The scope change rate has accelerated from 3.5 per month (March–June) to 6.5 per month (June–July). (EMS - Risk; ART - WSR)",
+            "condition": "If the scope change rate continues at 6.5 per month without a formal change control process or scope freeze, an additional 13 changes may accumulate by the revised Release date (September 2, 2026), equivalent to another 0.5–0.75 sprint of effort.",
+            "consequence": "Further scope additions will compress development and testing capacity, forcing quality trade-offs (reduced test coverage, deferred code smell and CVE remediation) or delaying UAT Signoff beyond August 14 and Prod Deploy beyond August 25, extending the SOW overrun beyond September 2 and triggering a contract amendment requirement."
+          },
+          "category": "Scope creep",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement formal change control board with impact assessment gate and client sign-off requirement for all scope change requests effective immediately.",
+          "contingencyCorrectiveAction": "If scope changes exceed 2 additional requests post-freeze, escalate to Delivery Manager and client Product Owner to descope 0.5 sprint of lower-priority features to Phase 2 within 5 business days.",
+          "owner": "Saitej Ballav (Primary EM)",
+          "targetDate": "15-May-2026",
+          "status": "Open",
+          "reasoning": "The scope change risk has been open for 4 months with no mitigation plan or ETA, and the scope change rate is accelerating (3.5 → 6.5 per month). The project has already absorbed 0.75–1 sprint of effort without schedule extension, indicating quality trade-offs (backend code coverage 57%, code smells 190, CVEs 86, test failure rate 15%). The absence of a scope freeze makes further scope additions Likely. The impact is Medium because the next scope change will force an explicit schedule extension or quality trade-off, but the project has demonstrated capacity to absorb some changes without major milestone miss."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "UAT has slipped 45 days from the baseline June 30 to revised August 14, 2026, and Go-Live has slipped 41 days from baseline July 15 to revised August 25, with no recovery plan documented. The revised Release date (September 2) extends 2 days beyond the SOW end date (August 31). (EMS - Milestone; ART - Work Assignment; ART - WSR)",
+            "condition": "If UAT Signoff is delayed beyond August 14 due to dependency delays (DH total premium fields ETA July 30, 9-day window for changes + E2E testing), code quality issues (code smells 190, CVEs 86, test failure rate 15%), or scope changes, Prod Deploy will slip beyond August 25 and Release beyond September 2.",
+            "consequence": "The SOW overrun will extend beyond 2 days, triggering a formal contract amendment requirement and delaying payment milestones (UAT $130K, Go-Live $130K, Hypercare $130K totaling $390K, 60% of contract value). Hypercare extension beyond the SOW end may expose margin erosion if additional effort is required without corresponding payment milestone adjustment."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish daily progress reviews with client stakeholders tracking UAT readiness criteria and E2E test execution against August 14 UAT Signoff deadline.",
+          "contingencyCorrectiveAction": "Upon UAT Signoff delay exceeding 3 business days beyond August 14, activate contract amendment process with revised milestone dates and escalate to client executive sponsor within 24 hours.",
+          "owner": "Saitej Ballav (Primary EM)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "The milestone slippage has grown from 0 days to 45 days (UAT) and 41 days (Go-Live) with no recovery plan, indicating a deteriorating trend. The revised timeline leaves only 9 days for DH total premium field changes + E2E testing → UAT Signoff, creating high schedule fragility. The likelihood is Likely because multiple risks (dependency delays, code quality issues, scope changes) converge at UAT Signoff (August 14). The impact is High because the SOW overrun triggers a contract amendment and delays $390K in payment milestones (60% of contract value)."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Two critical dependencies remain open as of July 22, 2026: AAVA tool access (SharePoint, Azure Blob, ADO) needed June 15 is 57 days overdue with no ETA, and DH total premium fields needed July 6 are 16 days overdue with ETA July 30. The DH total premium fields ETA leaves only 9 days for changes (by August 5) + E2E testing → UAT Signoff (August 14). (ART - WSR)",
+            "condition": "If the DH total premium fields are not delivered by July 30, or if the changes and E2E testing cannot be completed within 9 days (August 5 → August 14), UAT Signoff will be delayed beyond August 14.",
+            "consequence": "UAT Signoff delay will cascade to Prod Deploy (baseline August 25) and Release (baseline September 2), extending the SOW overrun beyond 2 days and delaying the big-bang rollout to 2,500+ producers (planned October 22), which may trigger rollback and remediation if production defects surface due to insufficient E2E testing."
+          },
+          "category": "Dependency delay",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Escalate AAVA tool access and DH total premium fields dependencies to client IT leadership with daily status tracking and commit dates by July 25.",
+          "contingencyCorrectiveAction": "If DH total premium fields are not delivered by July 30, extend UAT Signoff to August 21 and notify client Product Owner of revised Prod Deploy date (September 1) within 48 hours.",
+          "owner": "Saitej Ballav (Primary EM)",
+          "targetDate": "25-Jul-2026",
+          "status": "Open",
+          "reasoning": "The dependency delays have a history of recurrence (Data Hub API resolved June 16, AAVA tool access needed June 15 still open 57 days later, DH total premium fields needed July 6 still open 16 days later). The 9-day window for changes + E2E testing is compressed (industry standard is 14-21 days), making the likelihood Likely that the window is insufficient. The impact is Medium because UAT Signoff delay cascades to Prod Deploy and Release (noticeable schedule deviation), but the project has demonstrated capacity to absorb some delays."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "As of PI04 Sprint 3 (June 18, 2026), backend code coverage is 57% (13-23 percentage points below industry standard 70-80%), code smells total 190 (2 Critical, 80 Major) with status In-Progress and no closure date, CVEs total 86 (4 Critical, 82 High) with status In-Progress and no closure date, and test failure rate is 15% (11 of 71 functional tests failed) with bugs spilled to the next sprint. (ART - WSR)",
+            "condition": "If code smells, CVEs, and test failures are not remediated before UAT Signoff (August 14) and Prod Deploy (August 25), defects will escape to production.",
+            "consequence": "Defect escape to production will trigger post-deployment incidents during Hypercare and the big-bang rollout to 2,500+ producers (October 22), requiring rollback and remediation, delaying producer onboarding, and impacting customer satisfaction. Critical CVEs (4) in production may expose security vulnerabilities, triggering security incidents."
+          },
+          "category": "Defect leakage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Allocate dedicated sprint capacity to remediate all 4 Critical CVEs and 2 Critical code smells by August 1 and increase backend code coverage to 70% by August 10.",
+          "contingencyCorrectiveAction": "If Critical CVEs or code smells remain unresolved by August 10, delay Prod Deploy to September 5 and activate security incident response team with rollback plan ready before big-bang rollout.",
+          "owner": "Saitej Ballav (Primary EM)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "The code quality issues have been In-Progress since June 18 (over 1 month) with no closure date, indicating weak mitigation. The test failure rate of 15% with bugs spilled suggests defect leakage is already occurring within sprints, increasing the likelihood of defect escape to production. The 4 Critical CVEs exceed the acceptable threshold (typically 0), making security incident risk Likely. The impact is High because defect escape during the big-bang rollout to 2,500+ producers may require rollback (major operational disruption), and Critical CVEs in production expose material security vulnerabilities."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Seven agent-related risks (Single LLM limitation, Tools Integration, Agent Hardening, Agent Learning, Client Template Alignment, Tool/API Invocation Failures, Agent Orchestration) have been open for 4–4.5 months (opened March 9–17, 2026) with no mitigation ETA. The AAVA tool access dependency (SharePoint, Azure Blob, ADO) needed June 15 is 57 days overdue with no ETA and Critical priority. Agent efficiency for development tasks is 42%. (ART - WSR)",
+            "condition": "If the AAVA tool access dependency is not resolved and the 7 agent-related risks remain unmitigated, agent development efficiency will remain at 42%, requiring additional manual effort to compensate.",
+            "consequence": "Development efficiency loss will increase schedule pressure, forcing quality trade-offs (reduced code coverage, deferred code smell and CVE remediation) that increase defect escape risk to production, or delaying milestone completion (UAT Signoff August 14, Prod Deploy August 25) and extending the SOW overrun."
+          },
+          "category": "Integration complexity",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Escalate AAVA tool access to client IT executive with commit date by July 28 and document manual workarounds for agent development tasks to maintain 70% efficiency.",
+          "contingencyCorrectiveAction": "If AAVA tool access is not resolved by August 5, allocate 1 additional developer resource to compensate for agent efficiency loss and notify client of schedule impact within 3 business days.",
+          "owner": "Saitej Ballav (Primary EM)",
+          "targetDate": "28-Jul-2026",
+          "status": "Open",
+          "reasoning": "The 7 agent-related risks have been open for 4–4.5 months with no mitigation ETA, indicating weak mitigation. The AAVA tool access dependency is 57 days overdue with Critical priority, indicating a blocking dependency. Agent efficiency for development tasks (42%) is significantly lower than for test case generation (70%), indicating that agent-related risks are constraining development efficiency. The likelihood is Likely because the AAVA tool access dependency has been overdue for 57 days with no resolution. The impact is Medium because development efficiency loss increases schedule pressure, but sprint velocity has been consistently above plan."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "The project has an 82.2% effort gap (current effort 8.0 vs. baseline effort 45.0) with no ramp plan or ETA documented. The team operates under a Co-Engineering model with only 2 Ascenders in a 9-person team (22% Ascension capacity), no Business Analyst capacity, and 1 attrition (Selenium resource Kishore rolled off May 1, 2026). Overall project progress stalled at 19% from June 17 to June 30. (EMS - Resource; ART - WSR)",
+            "condition": "If the effort gap persists without a ramp plan and client resources (7 of 9) become unavailable due to competing priorities, vacations, or attrition, velocity will decline.",
+            "consequence": "Velocity decline will increase sprint commitment risk (19 story points spike/mid-sprint changes, 16 story points carry-over in PI04 Sprint 3), delaying milestone completion (UAT Signoff August 14, Prod Deploy August 25) and forcing scope descope or schedule extension. Loss of 1 Ascender (50% of Ascension capacity) will create a single-person dependency, further constraining velocity."
+          },
+          "category": "Resource dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Confirm client resource commitment with names and availability percentages by July 30 and add 0.5 FTE Business Analyst capacity by August 5 to manage scope change pipeline.",
+          "contingencyCorrectiveAction": "If client resource availability drops below 80% or 1 Ascender becomes unavailable, engage backup Ascender from practice team and descope 0.5 sprint of lower-priority features to Phase 2 within 5 business days.",
+          "owner": "Saitej Ballav (Primary EM)",
+          "targetDate": "30-Jul-2026",
+          "status": "Open",
+          "reasoning": "The 82.2% effort gap has persisted with no ramp plan or ETA, indicating weak mitigation. The Co-Engineering model with 22% Ascension capacity creates heavy client resource dependency (7 of 9), and the absence of BA capacity increases requirements clarification risk. The overall project progress stalled at 19% for 13 days, indicating velocity unpredictability despite sprint velocity being consistently above plan. The likelihood is Possible because the project has demonstrated capacity to absorb some velocity unpredictability, but the effort gap and Co-Eng dependency create structural risk. The impact is Medium because velocity decline will delay milestone completion."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Customer and Relationship",
+          "riskDescription": {
+            "context": "Premera is planning a big-bang rollout to 2,500+ producers on October 22, 2026, using a mass registration email approach with no phased rollout or pilot. The end-to-end Edge–DataHub–Producer Portal (OKTA) registration process was validated with only 11 users as of October 22, and the status of the rollout is awaited as of October 23, 2026. (ALT - Watchlist Report)",
+            "condition": "If production defects (code smells 190, CVEs 86, test failure rate 15%) or performance issues (NFR validation pending) surface during the mass producer onboarding to 2,500+ users, the rollout will require rollback and remediation.",
+            "consequence": "Rollback and remediation will delay producer onboarding, disrupt the 2,500+ producers who received registration emails, and impact customer satisfaction and trust. The rollback may also delay the Hypercare milestone and extend the SOW overrun beyond September 2."
+          },
+          "category": "Deployment risk",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct phased rollout with 100 producers by October 15 to validate end-to-end registration and performance before big-bang rollout on October 22.",
+          "contingencyCorrectiveAction": "If critical defects or performance issues affect producers after big-bang rollout starts on October 22, roll back to pre-deployment state within 2 hours and activate remediation team with client communication plan to 2,500+ producers within 4 hours.",
+          "owner": "Saitej Ballav (Primary EM)",
+          "targetDate": "15-Oct-2026",
+          "status": "Open",
+          "reasoning": "The big-bang rollout to 2,500+ producers with no phased rollout or pilot creates high operational risk, as the end-to-end registration process was validated with only 11 users (0.44% of target population). The code quality issues (code smells 190, CVEs 86, test failure rate 15%) and NFR validation pending increase the likelihood of production defects or performance issues surfacing during mass onboarding. The likelihood is Possible because the application is technically ready (IT validation and PO/business validation completed), but the limited validation and code quality issues create defect escape risk. The impact is High because rollback during mass onboarding will disrupt 2,500+ producers."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Hypercare is planned for 4 weeks post-Go-Live (July 16 – August 31, 2026 per SOW baseline), but the revised Prod Deploy date is August 25, 2026, leaving only 6 days of Hypercare within the SOW term (August 25 – August 31). The revised Release date (September 2) extends 2 days beyond the SOW end. (EMS - Milestone; ART - Work Assignment; ART - WSR)",
+            "condition": "If production defects or performance issues surface during the big-bang rollout to 2,500+ producers (October 22), the 6-day Hypercare window within the SOW term will be insufficient for post-deployment stabilization.",
+            "consequence": "Hypercare will extend beyond the SOW end (August 31), requiring a contract amendment and delaying the Hypercare payment milestone ($130K, 20% of contract value). Extended Hypercare may expose margin erosion if additional effort is required without corresponding payment milestone adjustment."
+          },
+          "category": "Milestone compression",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Negotiate contract amendment with client to extend SOW end date to September 30 and Hypercare completion to September 22 by August 1.",
+          "contingencyCorrectiveAction": "If Hypercare incidents exceed 10 per week post-big-bang rollout, extend Hypercare to October 15 and escalate to client executive sponsor for contract amendment approval within 48 hours.",
+          "owner": "Saitej Ballav (Primary EM)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "The Hypercare window has been compressed from 4 weeks to 6 days within the SOW term, a 77% reduction. The big-bang rollout to 2,500+ producers with limited validation (11 users) and code quality issues increases the likelihood of production defects requiring extended Hypercare. The likelihood is Likely because the 6-day Hypercare window is insufficient for post-deployment stabilization (industry standard is 4 weeks), and the code quality issues and big-bang rollout create high defect escape risk. The impact is Medium because Hypercare extension will require a contract amendment and delay the Hypercare payment milestone ($130K)."
+        }
+      ]
+    }
+  ]
+}
