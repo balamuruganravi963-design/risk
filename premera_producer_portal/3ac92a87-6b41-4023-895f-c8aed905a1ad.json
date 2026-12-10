@@ -1,0 +1,219 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT",
+        "ART"
+      ],
+      "sourcesNotAvailable": [],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Development and Testing was scheduled to end on 15-June-2026, but by 22-July-2026 it was still at 98% complete and UAT remained at 0% with its 30-June-2026 date already passed. (ART - WSR - Progress Chart)",
+            "condition": "If the remaining build, integration and test closure work continues into the revised release path.",
+            "consequence": "UAT completion and downstream release dates may slip further beyond the revised plan, increasing delivery variance on the project schedule."
+          },
+          "category": "Milestone slippage",
+          "probability": "Very likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish daily standup with development, testing and UAT teams to track completion blockers and expedite closure by 31-July-2026.",
+          "contingencyCorrectiveAction": "Once UAT start date slips beyond 5-August-2026, escalate to delivery manager and client sponsor to re-baseline release schedule and secure additional UAT resource.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "31-Jul-2026",
+          "status": "Open",
+          "reasoning": "The delay is already occurring because a planned milestone has passed without completion and UAT has not started. The impact is high because the delay has already cascaded into revised release timing from July to September with limited schedule buffer remaining."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Nineteen scope changes are documented in the project tracker, and EMS records that about 14 scope changes have already added the equivalent of 0.75-1 sprint of effort. (ART - WSR - Scope Change Tracker)",
+            "condition": "If further scope additions are accepted during the remaining integration, E2E and release activities without full impact control.",
+            "consequence": "Delivery timelines may extend further as unplanned effort consumes sprint capacity and compresses remaining release activities."
+          },
+          "category": "Scope creep",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement change control board with delivery manager and client sponsor approval required for all new scope requests effective immediately.",
+          "contingencyCorrectiveAction": "Upon acceptance of scope change impacting sprint capacity by more than 10%, re-baseline sprint plan and escalate revised release date to governance.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "25-Jul-2026",
+          "status": "Open",
+          "reasoning": "There are multiple corroborating signals across EMS and ART that scope has already expanded materially and is still active in late delivery phases. Impact is high because the project has already lost schedule position and additional change would directly reduce the time available for UAT and release stabilization."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The project was waiting for 4 new Data Hub fields for total premium with ETA 30-July-2026, and the related issue states that if they arrive on 30-July-2026 the changes can only be completed by 5-August-2026. (ART - WSR - Risk & Issue Register)",
+            "condition": "If Data Hub delivery or downstream implementation extends beyond the stated ETA window.",
+            "consequence": "E2E and UAT business scenarios may be delayed, pushing release readiness further out on the schedule."
+          },
+          "category": "Dependency delay",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct daily coordination call with Data Hub team to monitor field delivery progress and flag any delay beyond 30-July-2026 immediately.",
+          "contingencyCorrectiveAction": "If Data Hub fields are not delivered by 30-July-2026, activate parallel workaround using synthetic data for E2E testing and escalate to client sponsor within 24 hours.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "29-Jul-2026",
+          "status": "Open",
+          "reasoning": "This is a live external dependency with a dated chain already showing delayed availability and late incorporation into the build. Impact is high because the remaining timeline is short and these fields are tied to premium calculation scenarios needed for business validation."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Auth0 change propagation required a DB connection configuration update by the Premera team because the project team did not have access to the ACPT tenant, and the ETA of 10-July-2026 had already passed by the 22-July-2026 status report. (ART - WSR - Risk & Issue Register)",
+            "condition": "If the required tenant configuration update remains pending during ACPT movement and release preparation.",
+            "consequence": "Environment progression may be delayed, slowing readiness for UAT and production release milestones."
+          },
+          "category": "Environment access dependency",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Escalate ACPT tenant access request to Premera infrastructure team lead and track daily until configuration update is completed.",
+          "contingencyCorrectiveAction": "If configuration update is not completed by 2-August-2026, engage backup Premera DevOps resource and notify UAT stakeholders of potential 5-day delay.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "26-Jul-2026",
+          "status": "Open",
+          "reasoning": "The risk has multiple concrete signals: access is restricted, the action depends on another team, and the stated ETA has passed. Impact is medium because it directly affects environment movement and testing readiness, but the consequence remains recoverable if addressed quickly."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "PI04 Sprint 3 metrics show 86 CVEs, including 4 Critical and 82 High, and 190 code smells with 2 Critical findings. (ART - WSR - PI04 Sprint 3 Metrics)",
+            "condition": "If critical and high security and code-quality findings remain unresolved into final testing and release hardening.",
+            "consequence": "Quality sign-off may be delayed as security and engineering quality gates could require additional remediation before release."
+          },
+          "category": "Security vulnerability exposure",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct daily security remediation review to prioritize and close all Critical CVEs and code smells before 10-August-2026 release hardening.",
+          "contingencyCorrectiveAction": "Once Critical CVE count exceeds 2 at release gate, activate emergency remediation sprint and escalate to client security officer for waiver or delay approval.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "05-Aug-2026",
+          "status": "Open",
+          "reasoning": "The signal is strong because the counts are high and include critical-severity findings close to release phases. Impact is high since unresolved security and quality findings can block sign-off or force remediation in a compressed timeline."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Backend code coverage was 57% in PI04 Sprint 3, while functional testing showed a 15% failure rate with 1 bug still open and spilled. (ART - WSR - PI04 Sprint 3 Metrics)",
+            "condition": "If unresolved defects and low backend test coverage persist through the remaining integration and E2E cycles.",
+            "consequence": "Defect leakage may rise in UAT, reducing test pass stability and delaying acceptance."
+          },
+          "category": "Defect leakage",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement daily defect triage and increase backend unit test coverage to 75% minimum before E2E testing starts on 1-August-2026.",
+          "contingencyCorrectiveAction": "If defect count in UAT exceeds 10 High-severity issues, pause UAT and deploy additional QA resource to stabilize test pass rate.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "30-Jul-2026",
+          "status": "Open",
+          "reasoning": "Low backend coverage and an active failure rate are leading indicators that defects may continue to surface in later test phases. Impact is medium because the issue is recoverable, but late discovery would slow UAT completion and acceptance."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "A key decision notes that no DevOps resource was planned for the project and support would be taken on-need from another engineer, while ACPT Azure Front Door and DNS completion remained in the next-week action list. (ART - WSR - Key Decision Items)",
+            "condition": "If environment and deployment work continues to rely on ad hoc support during final release preparation.",
+            "consequence": "Release engineering tasks may progress slower than planned, increasing the risk of schedule slippage in deployment readiness."
+          },
+          "category": "Specialist resource gap",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Secure dedicated DevOps engineer allocation for 10 hours per week from 25-July-2026 through release to support ACPT and production deployment tasks.",
+          "contingencyCorrectiveAction": "If DevOps support is unavailable and deployment tasks are delayed beyond 10-August-2026, engage external contractor and notify client of potential 3-day release delay.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "25-Jul-2026",
+          "status": "Open",
+          "reasoning": "The dependency on on-demand specialist support weakens execution certainty for late-stage infrastructure work, but there is evidence that some support has been identified. Impact is medium because the effect primarily lands on deployment readiness rather than core build completion."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "An open dependency remained for access to Premera-specific tools needed for AAVA integration, and the WSR also records a single-LLM limitation that prevents reviewer-agent use and leads to manual effort. (ART - WSR - Dependencies & Blockers)",
+            "condition": "If tool access and agent integration constraints continue during the remaining build and validation work.",
+            "consequence": "Automation efficiency may remain below expected levels, increasing manual effort and slowing delivery throughput."
+          },
+          "category": "Tool integration constraint",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Escalate Premera tool access request to client IT lead and implement manual review checkpoint for agent outputs until access is granted.",
+          "contingencyCorrectiveAction": "If tool access is not granted by 5-August-2026, allocate additional manual review resource and document efficiency variance for project closeout.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "The signal is supported by an open dependency plus a documented delivery effect of added manual effort. Impact is medium because the consequence is slower throughput rather than an immediate release block, but timing pressure amplifies the effect."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Data mappings were approved for continued development, but the project notes that if issues in mapped values lead back to design and entity stitching, there may be time impact. (ART - WSR - Risk & Issue Register)",
+            "condition": "If E2E testing or UAT exposes mapping defects that require design-level changes to entity stitching.",
+            "consequence": "Integration completion may be delayed as rework is introduced into late-stage validation cycles."
+          },
+          "category": "Integration rework",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct mapping validation review with Data Hub and business teams weekly to identify and resolve entity stitching issues before E2E testing.",
+          "contingencyCorrectiveAction": "If mapping defects requiring design rework are identified during E2E testing, activate rapid remediation team and notify UAT stakeholders of potential 5-day delay.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "29-Jul-2026",
+          "status": "Open",
+          "reasoning": "The project has chosen to proceed before all value discussions are fully closed, so the risk remains live even though progress has continued. Impact is medium because late integration rework would consume scarce time in E2E and UAT windows."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Customer and Relationship",
+          "riskDescription": {
+            "context": "The ALT watchlist states that Premera planned a big-bang registration email rollout to 2,500+ producers on 22-October after successful onboarding tests with 11 users. (ALT - Executive Watchlist Dashboard)",
+            "condition": "If production issues emerge during mass producer onboarding after the big-bang rollout starts.",
+            "consequence": "Customer rollout stability may be disrupted and the onboarding release may require rollback and remediation."
+          },
+          "category": "Production rollout instability",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement phased rollout approach with 100 producers in first wave, monitor for 48 hours, then scale to remaining producers incrementally.",
+          "contingencyCorrectiveAction": "If critical defect affects more than 5% of producers during rollout, activate immediate rollback to pre-deployment state and escalate to client sponsor within 2 hours.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "15-Oct-2026",
+          "status": "Open",
+          "reasoning": "The risk is explicitly called out on the watchlist and the scale difference between 11 tested users and 2,500+ producers limits confidence in production behavior at volume. Impact is high because a rollback during onboarding would materially affect customer experience and release credibility."
+        }
+      ]
+    }
+  ]
+}
