@@ -1,0 +1,279 @@
+{
+  "clientName": "Premera",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT",
+        "ART"
+      ],
+      "sourcesNotAvailable": [],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The project has already absorbed about 14 scope changes, equal to 0.75–1 sprint of added effort, and the artifact tracker shows 19 agreed scope changes overall. Further mitigation is still undefined for the open scope-change risk. (EMS - Risk)",
+            "condition": "If further scope additions are accepted without impact assessment and timeline adjustment.",
+            "consequence": "UAT and rollout dates could slip further from the revised September 2 deployment plan, increasing delivery variance against the original SOW milestone baseline. (ART - WSR - Timelines Check)"
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish formal change control board with mandatory impact assessment and client approval before accepting any new scope changes.",
+          "contingencyCorrectiveAction": "Once cumulative scope overrun exceeds 1.5 sprints, freeze all non-critical changes and escalate timeline revision to delivery leadership within 48 hours.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "05-Aug-2026",
+          "status": "Open",
+          "reasoning": "The signal is corroborated across EMS and ART: open scope growth has already consumed sprint capacity and the delivery timeline has already moved from the original SOW dates to a later rollout. Mitigation remains weak because the EMS risk says mitigation still needs to be arrived."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "As of July 22, integration testing, E2E testing support, UAT support, and pen test support were all at 0%, while UAT was scheduled for August 14–25 and production deployment for September 2. (ART - WSR - Progress Tracker)",
+            "condition": "If integration and downstream test phases do not start promptly after build completion.",
+            "consequence": "The September 2 production deployment could be delayed because the remaining validation phases have little visible buffer before rollout. (ART - WSR - Timelines Check)"
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Initiate integration testing immediately with daily progress tracking and allocate dedicated resources for E2E and UAT support phases.",
+          "contingencyCorrectiveAction": "If integration testing completion slips beyond August 7, activate parallel UAT preparation and escalate deployment date revision to program leadership immediately.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "This is a direct schedule compression signal: late-stage test activities were still at 0% close to the revised rollout window. Time to impact is short and the dependency chain from integration testing to UAT to prod deploy is strong."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Data Hub integration was still only 95% complete on July 22, and an open issue stated that mapping or entity-stitching discrepancies could create time impact if they trace back to design. (ART - WSR - Progress Tracker)",
+            "condition": "If live Data Hub mappings or stitched entities differ from the approved design assumptions during final integration.",
+            "consequence": "Integration completion could slip and push downstream testing and deployment activities out of the current plan. (ART - WSR - Open Items Risk & Issue Register)"
+          },
+          "category": "Integration complexity",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct daily Data Hub mapping validation sessions with business and DH teams to identify and resolve discrepancies before integration freeze.",
+          "contingencyCorrectiveAction": "Should entity-stitching issues require design rework, implement workaround mapping layer and defer non-critical field corrections to post-deployment sprint.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "08-Aug-2026",
+          "status": "Open",
+          "reasoning": "The dependency was a recurring theme across EMS and ART, and ART keeps an open integration risk even after earlier API availability issues were marked resolved in EMS. The consequence can be large because integration defects would hit the remaining critical path."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "A dependency for four additional total premium fields remained open with DH input needed by July 30, and the project noted that if those fields arrive on July 30, changes can only be completed by August 5. (ART - WSR - Open Items Risk & Issue Register)",
+            "condition": "If the required premium fields are delivered on or after the stated July 30 dependency date.",
+            "consequence": "UAT coverage could be compressed because the related changes and validation would occur only shortly before the August UAT window. (ART - WSR - Open Items Risk & Issue Register)"
+          },
+          "category": "At-risk dependency",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Coordinate with DH team to deliver premium field specifications by July 25 and pre-allocate development capacity for immediate implementation.",
+          "contingencyCorrectiveAction": "When premium fields arrive after July 27, prioritize other UAT scenarios first and schedule premium field validation as final UAT checkpoint.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "30-Jul-2026",
+          "status": "Open",
+          "reasoning": "The dependency is dated, open, and already linked by the source to schedule impact. The impact is medium rather than high because the source also describes a workaround to test other scenarios first."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The DB connection configuration for Auth0 in ACPT had to be updated by the Premera team because the project team did not have tenant access, and the open issue stated delay would impact the move to ACPT. (ART - WSR - Open Items Risk & Issue Register)",
+            "condition": "If the required Auth0 configuration update is not completed in time for ACPT movement.",
+            "consequence": "Environment readiness could be delayed, which may postpone final testing and cut into the deployment window. (ART - WSR - Open Items Risk & Issue Register)"
+          },
+          "category": "At-risk dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Escalate Auth0 configuration request to Premera team with named backup contact and confirm completion date by July 28.",
+          "contingencyCorrectiveAction": "If configuration update is unavailable by August 1, deploy to alternate environment for interim testing and parallel-track ACPT readiness.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "28-Jul-2026",
+          "status": "Open",
+          "reasoning": "This is a direct external dependency with a named constraint on access and a stated schedule effect. Likelihood is possible because support was in progress, but the team was dependent on another party to complete the change."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "The weekly artifact metrics reported 86 vulnerabilities, including 4 critical and 82 high, and 190 code smells with 2 critical findings in the same reporting period. (ART - WSR - PI04 Sprint 3 Metrics)",
+            "condition": "If critical security and code quality findings are not reduced before final validation and deployment approval.",
+            "consequence": "Quality acceptance could be delayed or additional remediation effort may be needed before release. (ART - WSR - PI04 Sprint 3 Metrics)"
+          },
+          "category": "Defect leakage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement daily security scan reviews with mandatory resolution of all critical and high vulnerabilities before integration testing starts.",
+          "contingencyCorrectiveAction": "If critical vulnerabilities remain unresolved by August 10, defer non-essential features and deploy hardened core functionality with phased feature rollout.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "10-Aug-2026",
+          "status": "Open",
+          "reasoning": "The signal is metric-based and current, with a high severity mix of open technical quality findings. Impact is high because unresolved security or quality findings can block release readiness late in the cycle."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Functional testing reported a 15% failure rate with 11 failed tests, and one bug remained open and spilled in the same sprint metrics. (ART - WSR - PI04 Sprint 3 Metrics)",
+            "condition": "If defect fixes and retesting do not keep pace as integration and UAT activities start.",
+            "consequence": "Defect leakage into UAT could increase and reduce confidence in the planned sign-off timeline. (ART - WSR - PI04 Sprint 3 Metrics)"
+          },
+          "category": "Defect leakage",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct daily defect triage sessions and enforce mandatory retest completion within 24 hours of each fix deployment.",
+          "contingencyCorrectiveAction": "Should failure rate exceed 10% during UAT entry, activate extended defect resolution sprint and communicate revised UAT sign-off date.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "12-Aug-2026",
+          "status": "Open",
+          "reasoning": "The current failure rate is a live leading indicator, but the open defect volume cited is still limited. Impact is medium because the issue is recoverable if fixes happen before the main UAT window."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Frontend code coverage was 98%, but backend coverage was 57%, while the SOW requires a minimum 80% automated test coverage for microservices. (ART - WSR - PI04 Sprint 3 Metrics)",
+            "condition": "If backend automated coverage remains below the contractual quality baseline into final testing.",
+            "consequence": "Release quality risk could rise because backend defects may escape into integration or UAT. (ART - SOW - Deliverables and Acceptance Criteria - Development)"
+          },
+          "category": "Quality threshold drift",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Allocate dedicated development time to add backend unit tests and achieve 80% coverage baseline before integration testing begins.",
+          "contingencyCorrectiveAction": "When coverage remains below 75% by August 5, implement enhanced manual testing for uncovered backend modules and document coverage gaps.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "05-Aug-2026",
+          "status": "Open",
+          "reasoning": "The measure is below the stated baseline and directly tied to defect prevention strength. Impact is medium because the effect is significant but can still be recovered through added coverage and testing before release."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "Infrastructure setup and DevOps work was only 70% complete by July 22, and a project decision stated there was no DevOps resource planned, with support taken only on an as-needed basis. (ART - WSR - Progress Tracker)",
+            "condition": "If the project continues to rely on ad hoc DevOps support during the remaining environment and release activities.",
+            "consequence": "Environment and deployment tasks could take longer than planned, increasing pressure on the final delivery schedule. (ART - WSR - Key Decision Items)"
+          },
+          "category": "Resource gap",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Secure dedicated DevOps resource allocation for remaining infrastructure tasks and establish daily availability commitment through August deployment.",
+          "contingencyCorrectiveAction": "Should DevOps support become unavailable during critical deployment window, engage backup infrastructure engineer from enterprise pool with 24-hour handover.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "The resourcing gap is explicit and aligns with incomplete DevOps progress late in the timeline. Impact is medium because the support model may still work, but it leaves little resilience for late-cycle issues."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Access to Premera-specific tools for AAVA integration was still open, with the dependency needed by June 15 and remaining unresolved in the July 22 tracker. (ART - WSR - Dependencies & Blockers)",
+            "condition": "If tool access remains unavailable while dependent agent and integration work continues.",
+            "consequence": "Automation-dependent tasks could require more manual effort and slow remaining delivery activities. (ART - WSR - Open Items Risk & Issue Register)"
+          },
+          "category": "Overdue mitigation",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Escalate tool access request to Premera IT security team and obtain provisional access approval by July 30.",
+          "contingencyCorrectiveAction": "If tool access is denied beyond August 1, switch to manual workflow for affected tasks and document manual process for audit.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "30-Jul-2026",
+          "status": "Open",
+          "reasoning": "This is an overdue dependency with a passed-needed date and an existing open risk on tools integration. The consequence is mainly schedule drag through manual work rather than immediate release failure."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Only one LLM was available in Port Key, and the open issue states this prevents use of a reviewer-agent and adds manual effort for some tasks. (ART - WSR - Open Items Risk & Issue Register)",
+            "condition": "If the project continues with a single available model for agent-assisted work in the remaining delivery stages.",
+            "consequence": "Quality consistency in agent-supported outputs may decline and increase review rework. (ART - WSR - Open Items Risk & Issue Register)"
+          },
+          "category": "Automation quality risk",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement standardized human review checklist for all agent-generated outputs and conduct peer validation before integration.",
+          "contingencyCorrectiveAction": "Should agent output quality issues cause rework delays, revert affected deliverables to manual development and adjust sprint capacity accordingly.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "05-Aug-2026",
+          "status": "Open",
+          "reasoning": "The source states a specific control weakness in the agent workflow and links it to quality and schedule effects. Likelihood is possible because human checkpoints are part of the mitigation, which reduces certainty of impact."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R - 012",
+          "subjectArea": "Customer and Relationship",
+          "riskDescription": {
+            "context": "The ALT watchlist states the application was technically ready for producer onboarding and the end-to-end registration flow worked for 11 users, but a big-bang rollout to 2,500+ producers was still awaiting status. (ALT - Watchlist Table)",
+            "condition": "If issues emerge during the mass producer onboarding under the big-bang rollout approach.",
+            "consequence": "Customer rollout could require rollback and remediation, delaying onboarding at scale. (ALT - Watchlist Table)"
+          },
+          "category": "Escalation",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct phased producer onboarding pilot with 100 users before big-bang rollout and validate all registration workflows under load.",
+          "contingencyCorrectiveAction": "If critical defects affect producers after mass onboarding starts, roll back to pre-deployment state and initiate remediation with executive notification.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "20-Aug-2026",
+          "status": "Open",
+          "reasoning": "The signal comes directly from the ALT watchlist and is tied to a large-volume rollout step with materially higher scale than the 11-user validation. Impact is high because rollback during onboarding would have immediate customer-facing consequences."
+        },
+        {
+          "sNo": 13,
+          "riskId": "R - 013",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "The project remained on a Watchlist in ALT while EMS still showed all RAG dimensions as Green, even though open schedule and scope-related risks were present in EMS and ART. (ALT - Watchlist Table)",
+            "condition": "If governance status continues to understate risk signals across milestone, scope, and dependency tracking.",
+            "consequence": "Corrective action could be delayed because project health escalation may occur later than the underlying delivery drift. (EMS - RAG)"
+          },
+          "category": "RAG-metric conflict",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Align RAG assessment criteria with active risk register and update EMS status to reflect current schedule and scope pressures.",
+          "contingencyCorrectiveAction": "When RAG-risk misalignment persists beyond next review cycle, escalate governance framework gap to program leadership for process correction.",
+          "owner": "Saitej Ballav (EM)",
+          "targetDate": "04-Aug-2026",
+          "status": "Open",
+          "reasoning": "This is supported by conflicting source signals rather than a single report: ALT shows watchlist treatment while EMS remains fully Green and ART carries active schedule risks. The impact is medium because the primary effect is later response rather than direct delivery failure by itself."
+        }
+      ]
+    }
+  ]
+}
