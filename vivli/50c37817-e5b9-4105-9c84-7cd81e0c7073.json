@@ -1,0 +1,260 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "12077",
+      "projectName": "Vivli - Researcher Experience Modernization & Workflow Automation",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ART"
+      ],
+      "sourcesNotAvailable": [
+        "ALT"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Sprint 1 PAT Early Access Review was still marked In Progress as of August 13, 2026, with no actual end date recorded — 27 days past its July 17 baseline end date. Client-side validation has not been formally closed, leaving Sprint 1 deliverables in an unaccepted state (ART - WSR - Project Timeline).",
+            "condition": "If the Sprint 1 PAT Early Access Review closure continues to be delayed without a confirmed acceptance date from the Vivli team, subsequent sprint validations remain unanchored.",
+            "consequence": "Accumulated client validation debt across Sprints 1 and 3 may compress the PAT window scheduled for August 31–September 18, 2026, risking a delay to the Code Freeze and Regression Period start dates."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish weekly client review checkpoints with Vivli team to prevent validation backlogs and enforce 3-day acceptance SLA per SOW.",
+          "contingencyCorrectiveAction": "Upon Sprint 1 PAT exceeding 30 days overdue, escalate to Rebecca Li and activate parallel PAT track for Sprint 3 within 48 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "16-08-2026",
+          "status": "Open",
+          "reasoning": "The review has been open 27 days past baseline with no closure signal as of August 13, and Sprint 3 Early Access Review is simultaneously open; the downstream PAT milestone has no buffer to absorb further client validation delays given the fixed October go-live target."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Sprint 1 Development completed on July 10, 2026 — seven days later than the July 3 baseline end date — due to broader scope and client cloud environment dependencies (EMS - Risk; ART - WSR - Project Timeline).",
+            "condition": "If the root causes of the Sprint 1 slippage — scope expansion and client environment dependency — recur in later sprints, cumulative schedule drift will continue.",
+            "consequence": "Repeated single-sprint slippages may cascade into a delay of the PAT start date beyond August 31, 2026, compressing the regression and go-live window."
+          },
+          "category": "Milestone slippage",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement sprint scope freeze 3 days before sprint start and validate client environment access before grooming to prevent recurrence.",
+          "contingencyCorrectiveAction": "If any sprint slips beyond 5 days, activate buffer sprint and communicate revised PAT start date to Vivli team.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "14-08-2026",
+          "status": "Open",
+          "reasoning": "The Sprint 1 slippage was recorded as resolved, but the same dependency class (client environment, scope additions) remains active in Sprint 4 and Sprint 5; Sprint 5 has already been extended by five days, indicating the pattern is recurring."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "Regression testing and extended PAT duration were added to the project after initiation but are not part of the original SOW, which defines a 16-week engagement ending September 11, 2026 (EMS - Risk; ART - SOW - Commencement Date and term).",
+            "condition": "If the added regression testing and extended PAT scope are delivered without a formal change request or amendment to the SOW, the contractual basis for the additional effort and timeline remains undefined.",
+            "consequence": "Uncontracted scope delivery may result in unrecoverable effort costs and contractual ambiguity over acceptance criteria and payment obligations for the extended engagement period."
+          },
+          "category": "Scope creep",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Secure formal change request approval for regression testing and extended PAT scope with revised payment terms before Sprint 5 completion.",
+          "contingencyCorrectiveAction": "Upon Code Freeze without signed change order, halt regression period and escalate to Srikanth Bogadapati for contract amendment within 24 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "28-08-2026",
+          "status": "Open",
+          "reasoning": "The project timeline already extends to October 30, 2026 — 49 days beyond the original SOW end — with no documented change order or payment terms for Weeks 17–22, and regression testing remains unexecuted, confirming the scope addition was absorbed without contractual coverage."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Zero automated and manual regression test cases were executed across all six sprints from June 2026 through October 2026, despite regression testing being flagged as added scope (EMS - EQ; EMS - Risk).",
+            "condition": "If regression testing continues to be absent through the formal Regression Period scheduled for September 21–October 9, 2026, defects introduced by incremental sprint changes will not be systematically caught before production deployment.",
+            "consequence": "Undetected regression defects may leak into production, increasing the likelihood of post-deployment incidents and extending the hypercare stabilization period beyond October 30, 2026."
+          },
+          "category": "Defect leakage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Automate regression test suite covering critical user paths and execute bi-weekly from Sprint 5 through regression period to prevent defect leakage.",
+          "contingencyCorrectiveAction": "Upon detection of critical production defect, activate emergency hotfix process and deploy rollback plan within 2 hours to limit impact.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "19-08-2026",
+          "status": "Open",
+          "reasoning": "Six consecutive sprints with zero regression test execution, combined with a 105-defect UAT spike in October, demonstrate that the absence of regression testing is already driving quality degradation; the dedicated automation environment required to execute regression tests was still unprovisioned as of August 13."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Four high-severity client-owned dependencies were open with no closure ETAs as of August 13, 2026: chat-based escalation requirements refinement, Azure monitoring and escalation email process confirmation, dedicated automation testing environment provisioning, and Guru Card fit assessment — all identified between July 29 and August 10, 2026 (ART - WSR - Project Open Items, Dependencies).",
+            "condition": "If these client dependencies remain unresolved when Sprint 4 and Sprint 5 deliverables require them, the team will be unable to complete or validate the dependent features within the planned sprint windows.",
+            "consequence": "Unresolved client dependencies may delay Sprint 4 and Sprint 5 completion, pushing the User Demo and PAT start date beyond August 28 and August 31, 2026 respectively."
+          },
+          "category": "Dependency risk",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct daily dependency status review with Vivli team and escalate unresolved items to Julie Wood after 3 days to prevent blockage.",
+          "contingencyCorrectiveAction": "If dependencies remain unresolved by Aug 20, activate workaround mode for Sprint 5 and escalate to Rebecca Li within 24 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "16-08-2026",
+          "status": "Open",
+          "reasoning": "All four dependencies are high severity, client-owned, and have been open for 3–15 days as of August 13 with no stated resolution dates; Sprint 4 development is already in progress and directly depends on at least two of these items (escalation requirements and Guru Card assessment)."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "The dedicated automation testing environment required for the mobilized automation resource has not been provisioned as of August 13, 2026 — open since July 29, 2026, with high severity and no closure ETA (ART - WSR - Project Open Items, Dependencies).",
+            "condition": "If the automation testing environment is not provisioned before Sprint 5 QA begins on August 19, 2026, the automation resource cannot execute planned automated test suites.",
+            "consequence": "Inability to run automated tests during Sprint 5 QA may result in insufficient test coverage ahead of PAT, increasing the volume of defects surfaced during formal acceptance testing."
+          },
+          "category": "Test environment dependency",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Secure automation environment provisioning commitment from Vivli team with delivery date before Aug 19 to enable Sprint 5 QA execution.",
+          "contingencyCorrectiveAction": "If environment is unavailable by Aug 19, execute manual test scripts and communicate coverage gap to Vivli team immediately.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "16-08-2026",
+          "status": "Open",
+          "reasoning": "The environment has been outstanding for 15 days with no progress update and Sprint 5 QA is six days away as of August 13; the automation resource is mobilized and idle without the environment, making the impact on Sprint 5 test coverage near-certain if unresolved."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Sprint 3 Early Access Review was still In Progress as of August 13, 2026, with no actual end date — six days past its August 7 baseline end date — indicating delayed client feedback on Sprint 3 deliverables (ART - WSR - Project Timeline).",
+            "condition": "If Sprint 3 Early Access Review is not formally closed before Sprint 4 Demo on August 17, 2026, unresolved Sprint 3 feedback will carry forward and merge with Sprint 4 PAT items.",
+            "consequence": "Accumulated unreviewed feedback across multiple sprints may overload the PAT phase, extending its duration beyond the September 18 baseline end date."
+          },
+          "category": "Milestone slippage",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Align Sprint 3 and Sprint 4 review closure with Vivli team before Aug 17 Demo to prevent feedback backlog accumulation.",
+          "contingencyCorrectiveAction": "If Sprint 3 review is not closed by Aug 17, merge feedback into Sprint 4 PAT and communicate extended PAT duration.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "16-08-2026",
+          "status": "Open",
+          "reasoning": "Sprint 1 PAT is simultaneously overdue by 27 days, establishing a pattern of delayed client reviews; with Sprint 4 Demo four days away and no closure signal on Sprint 3, the PAT feedback backlog is accumulating."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "Sprint 5 scope was expanded as of August 13, 2026 to include bug fixes, MSAL/RBAC implementation, GPT-5 Mini migration, DevOps IaC sign-off, and test coverage resolution — with the completion target extended five days to August 31, 2026 (ART - WSR - Sprint Plan Overview).",
+            "condition": "If the expanded Sprint 5 scope cannot be completed by August 31, 2026, the User Demo and PAT start date of August 31 will be delayed.",
+            "consequence": "A Sprint 5 overrun may compress or eliminate the buffer between PAT completion and the Code Freeze on September 18, 2026, increasing the risk of a delayed go-live."
+          },
+          "category": "Scope creep",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct daily Sprint 5 progress review and prioritize MSAL/RBAC and IaC sign-off over enhancements to meet Aug 31 target.",
+          "contingencyCorrectiveAction": "If Sprint 5 extends beyond Aug 31, defer non-critical enhancements to post-PAT and communicate revised User Demo date to Vivli.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "30-08-2026",
+          "status": "Open",
+          "reasoning": "Sprint 5 has not yet started as of August 13 and already carries seven distinct deliverable items including a model migration and security implementation; the five-day extension leaves no buffer against the PAT start date, and four open client dependencies could further constrain delivery."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "The project timeline extends to October 30, 2026 — 49 days beyond the original SOW end date of September 11, 2026 — with no documented change request, amendment, or payment terms covering Weeks 17 through 22 (ART - SOW - Commencement Date and term; ART - WSR - Project Timeline).",
+            "condition": "If the extended engagement period through October 30, 2026 is delivered without a formal contract amendment, Ascendion will have no contractual basis to invoice for the additional six to seven weeks of effort.",
+            "consequence": "Uncontracted delivery of Weeks 17–22 may result in unrecoverable revenue loss of up to approximately $60,500 (derived from the $242,000 contract value pro-rated over the extended period), directly eroding project margin."
+          },
+          "category": "Margin erosion",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Secure signed contract amendment covering Weeks 17–22 with payment terms before Sep 11 SOW end date to prevent revenue loss.",
+          "contingencyCorrectiveAction": "Upon Sep 11 without signed amendment, halt all post-SOW deliverables and escalate to Srikanth Bogadapati for immediate contract action within 24 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "09-09-2026",
+          "status": "Open",
+          "reasoning": "The extension is already in execution — the project is actively running beyond the SOW end with hypercare scheduled through October 30 — and no change order or amendment is evidenced in either source, making revenue recovery for the extended period contingent on a contract action that has not yet occurred."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "The Engineering Quotient dropped to 55% Red in October 2026 — 11 percentage points below the 66% Amber score recorded in August — driven by a quality sub-score collapse from 87.5% to 23.8% during the UAT Support sprint (EMS - EQ).",
+            "condition": "If the EQ Red status is not reversed before the formal Regression Period begins on September 21, 2026, the team will enter regression testing with an already-degraded quality baseline.",
+            "consequence": "A sustained EQ Red status through the regression phase may delay Code Freeze beyond September 18, 2026, pushing the production deployment window past October 10–16, 2026."
+          },
+          "category": "Quality degradation",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement daily defect triage and prioritize critical/high defect closure with root cause analysis to reverse EQ Red before Sep 21.",
+          "contingencyCorrectiveAction": "Upon EQ Red persisting through Sep 18 Code Freeze, activate extended regression period and escalate go-live delay to Vivli within 48 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "18-09-2026",
+          "status": "Open",
+          "reasoning": "The EQ has been Red or Amber across five of six sprints with a sharp deterioration in UAT; the Go-Green plan is limited to 'Code Fixes' with no ETAs, owners, or specific quality targets, making recovery before the regression period unlikely without immediate structured intervention."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "The UAT Support sprint recorded 105 total defects — 50 QE-identified and 55 UAT-identified, including 10 critical and 15 high severity — representing a 483% increase from the highest prior sprint defect count of 18 in Sprint 2 (EMS - EQ).",
+            "condition": "If the 105 open defects are not triaged, prioritized, and resolved before the PAT window closes on September 18, 2026, critical and high defects will remain open at Code Freeze.",
+            "consequence": "Unresolved critical and high defects at Code Freeze may block production deployment approval, delaying go-live beyond October 10–16, 2026 and extending hypercare costs."
+          },
+          "category": "Defect backlog",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct daily defect closure review and allocate dedicated resources to critical/high defects to clear backlog before Sep 18 Code Freeze.",
+          "contingencyCorrectiveAction": "Upon Code Freeze with open critical defects, defer go-live and activate emergency fix sprint with escalation to Vivli within 24 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "17-09-2026",
+          "status": "Open",
+          "reasoning": "With 10 critical and 15 high defects open and only the 'Code Fixes' Go-Green plan in place, the defect backlog is large relative to the remaining PAT and regression timeline; zero regression test execution means new defects may be introduced as fixes are applied, compounding the backlog."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R - 012",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "DevOps process automation extended over six weeks, directly contributing to project delay as noted in the October 2026 EQ productivity comment; DevOps maturity reached full CI/CD/CT/CM only in the UAT sprint after being limited to Continuous Deployment in Sprints 4 and 5 (EMS - EQ).",
+            "condition": "If DevOps IaC sign-off — a Sprint 5 deliverable — is not obtained before Code Freeze on September 18, 2026, the production deployment pipeline will not be fully validated.",
+            "consequence": "An unsigned-off DevOps IaC configuration at Code Freeze may delay production deployment or require post-freeze rework, compressing the October 10–16 go-live window."
+          },
+          "category": "Integration complexity",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate DevOps IaC configuration with Vivli team by Aug 28 and obtain formal sign-off before Sprint 5 completion to prevent deployment delay.",
+          "contingencyCorrectiveAction": "If IaC sign-off is not obtained by Sep 18, execute manual deployment validation and communicate deployment window extension to Vivli.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "28-08-2026",
+          "status": "Open",
+          "reasoning": "DevOps setup has already caused a six-week overrun and IaC sign-off remains a Sprint 5 open item as of August 13; with Sprint 5 not yet started and carrying seven concurrent deliverables, the sign-off may not be completed within the compressed sprint window."
+        }
+      ]
+    }
+  ]
+}
