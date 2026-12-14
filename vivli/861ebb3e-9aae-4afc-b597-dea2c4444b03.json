@@ -1,0 +1,279 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "12077",
+      "projectName": "Vivli - Researcher Experience Modernization & Workflow Automation",
+      "projectStatus": "At Risk",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ART",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "The SOW term ends October 31, 2026, while the project end date is December 18, 2026, creating a 48-day gap during which work may continue outside the original contract scope (EMS - Project; ART - SOW).",
+            "condition": "If Hypercare, defect resolution, or additional support activities extend beyond the SOW end date without a formal contract amendment or change request,",
+            "consequence": "the project may incur unplanned effort and cost overruns, with no contractual mechanism to invoice the client for post-SOW work, eroding margin and creating commercial ambiguity."
+          },
+          "category": "SOW term mismatch",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Execute formal contract amendment by October 25, 2026, defining post-SOW scope, rates, and payment terms to cover work through December 18, 2026.",
+          "contingencyCorrectiveAction": "Should work extend beyond October 31 without amendment, escalate to Srikanth Bogadapati and Rebecca Li within 24 hours to secure emergency change order.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "25-10-2026",
+          "status": "Open",
+          "reasoning": "The 48-day gap between SOW end (Oct 31) and project end (Dec 18) is documented in both EMS and ART sources. No change request or contract amendment is documented to cover post-SOW work. Likelihood is Likely because the project has already experienced scope expansion (regression testing and extended PAT added post-SOW per Risk 852), and team support is requested until sign-off (end of Oct / early Nov per ALT). Impact is Medium because unplanned effort may erode margin but is unlikely to cause project failure; the gap can be managed through contract amendment if identified early."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Regression testing and extended PAT were added to the project scope after initiation but are not part of the original SOW, yet no regression testing infrastructure has been established: 0 regression test cases were executed across all sprints (Sprints 1–5 and UAT Support – Oct 2026) (EMS - Risk 852; EMS - EQ).",
+            "condition": "If regression testing is required for production deployment (scheduled Oct 10–16, 2026 per ART timeline) without automated test coverage,",
+            "consequence": "manual regression testing may introduce significant cycle time delays, increase defect leakage risk, and constrain the team's capacity to address new defects discovered during deployment validation."
+          },
+          "category": "Regression testing gap",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Deploy automated regression test suite covering core validation rules and chatbot workflows by October 28, 2026, using existing Playwright framework from Sprint 4.",
+          "contingencyCorrectiveAction": "If regression defects exceed 10 critical or high severity by October 30, activate manual testing team and defer non-critical deployment features to post-production release.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "28-10-2026",
+          "status": "Open",
+          "reasoning": "The absence of regression testing infrastructure is confirmed by 0 regression test cases across all sprints (EMS - EQ) and the scope expansion documented in Risk 852 (EMS - Risk). The WSR timeline shows Regression Period scheduled Sep 21 – Oct 9, 2026 (ART - WSR), which has already passed as of the latest source date (Oct 23, 2026). Likelihood is Very Likely because regression testing is a standard pre-deployment activity, and the project has already experienced a defect surge in UAT (50 QE + 55 UAT defects per EMS - EQ). Impact is High because lack of regression testing increases the risk of production defects, which could delay deployment or require rollback."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "A dependency to provision a dedicated automation testing environment was identified on July 29, 2026, with High severity and assigned to the Vivli Team; as of August 13, 2026, the dependency remains In Progress with no resolution ETA (ART - WSR - Project Open Items, Dependencies).",
+            "condition": "If the automation testing environment is not provisioned before the next phase of automated testing (e.g., regression testing or production validation),",
+            "consequence": "the team may be forced to delay automated test execution or revert to manual testing, increasing cycle time and reducing test coverage, which could delay deployment or increase defect leakage."
+          },
+          "category": "Environment dependency",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Escalate environment provisioning to Vivli Team via weekly status review by October 24, 2026, with fallback to shared sandbox environment if dedicated environment unavailable.",
+          "contingencyCorrectiveAction": "Should dedicated environment remain unavailable by October 27, redirect automated tests to existing sandbox environment and document environment-specific test limitations for UAT sign-off.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "24-10-2026",
+          "status": "Open",
+          "reasoning": "The dependency has been open for 15 days as of Aug 13, 2026 (identified Jul 29, status as of Aug 13), with no ETA documented (ART - WSR). The project has already experienced a defect surge in UAT (50 QE + 55 UAT defects per EMS - EQ), suggesting test coverage gaps. Likelihood is Likely because the dependency is High severity and remains open with no ETA. Impact is Medium because the absence of a dedicated automation testing environment may delay automated test execution but can be mitigated by manual testing or use of non-dedicated environments, though with reduced efficiency."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "A dependency to confirm the Azure monitoring and escalation email failure alert process was identified on July 29, 2026, with High severity and assigned to the Vivli Team; as of August 13, 2026, the dependency remains In Progress with no resolution ETA. The WSR notes that Vivli is to create an internal story for the dead-letter queue (ART - WSR - Project Open Items, Dependencies).",
+            "condition": "If the Azure monitoring and escalation process is not confirmed before production deployment (scheduled Oct 10–16, 2026 per ART timeline),",
+            "consequence": "production incidents or failures may not be detected or escalated in a timely manner, increasing the risk of unresolved issues impacting end users and delaying incident resolution."
+          },
+          "category": "Monitoring and alerting dependency",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Confirm Azure monitoring configuration and dead-letter queue story completion with Vivli Team by October 26, 2026, including runbook sign-off for escalation procedures.",
+          "contingencyCorrectiveAction": "If monitoring is not confirmed by October 29, implement manual log review every 4 hours during Hypercare and escalate unacknowledged alerts to Vivli Service Manager within 30 minutes.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "26-10-2026",
+          "status": "Open",
+          "reasoning": "The dependency has been open for 15 days as of Aug 13, 2026 (identified Jul 29, status as of Aug 13), with no ETA documented (ART - WSR). The WSR notes that Vivli is to create an internal story for the dead-letter queue, indicating the dependency is not yet resolved. Likelihood is Likely because the dependency is High severity and remains open with no ETA, and production deployment is scheduled Oct 10–16 (ART - WSR). Impact is Medium because lack of monitoring and alerting may delay incident detection and resolution but is unlikely to prevent deployment; monitoring can be established post-deployment if necessary."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "A dependency to get Guru Card fit assessment in Agentic chat was identified on August 1, 2026, with High severity and assigned to Vivli/Ascendion Teams; as of August 13, 2026, the dependency remains In Progress with no resolution ETA (ART - WSR - Project Open Items, Dependencies).",
+            "condition": "If the Guru Card fit assessment is not completed before Agentic chat deployment (part of production deployment scheduled Oct 10–16, 2026 per ART timeline),",
+            "consequence": "the Agentic chat feature may be deployed without validated integration with the Guru Card knowledge base, increasing the risk of incomplete or inaccurate chatbot responses and requiring post-deployment rework."
+          },
+          "category": "Scope validation dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Complete Guru Card fit assessment with Vivli and Ascendion teams by October 27, 2026, documenting integration scope and knowledge base coverage requirements for Agentic chat.",
+          "contingencyCorrectiveAction": "If fit assessment is incomplete by October 29, deploy Agentic chat with baseline FAQ knowledge base only and schedule Guru Card integration as post-production enhancement.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "27-10-2026",
+          "status": "Open",
+          "reasoning": "The dependency has been open for 12 days as of Aug 13, 2026 (identified Aug 1, status as of Aug 13), with no ETA documented (ART - WSR). The dependency is High severity and assigned to both Vivli and Ascendion teams, indicating shared ownership. Likelihood is Possible because the dependency is High severity but has been open for a shorter period (12 days) compared to other dependencies (15 days), and the fit assessment may be completed before deployment. Impact is Medium because incomplete Guru Card integration may reduce chatbot accuracy but is unlikely to prevent deployment; the feature can be enhanced post-deployment if necessary."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "A dependency to refine chat-based escalation requirements was identified on August 10, 2026, with High severity and assigned to the Vivli Team, pending a discussion between Amruta and Sarah; as of August 13, 2026, the dependency remains In Progress with no resolution ETA (ART - WSR - Project Open Items, Dependencies).",
+            "condition": "If the chat-based escalation requirements are not refined before Agentic chat deployment (part of production deployment scheduled Oct 10–16, 2026 per ART timeline),",
+            "consequence": "the escalation workflow may be deployed with incomplete or ambiguous requirements, increasing the risk of incorrect escalation routing or missed escalations, which could impact customer satisfaction and require post-deployment rework."
+          },
+          "category": "Requirements dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Finalize chat-based escalation requirements with Amruta and Sarah by October 26, 2026, documenting escalation triggers, routing logic, and human reviewer assignment rules.",
+          "contingencyCorrectiveAction": "Should requirements remain undefined by October 28, deploy escalation workflow with default routing to Julie Wood and document refinement as Hypercare activity.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "26-10-2026",
+          "status": "Open",
+          "reasoning": "The dependency has been open for 3 days as of Aug 13, 2026 (identified Aug 10, status as of Aug 13), with no ETA documented (ART - WSR). The dependency is High severity and pending a discussion between two named individuals (Amruta and Sarah), indicating the requirement is not yet finalized. Likelihood is Possible because the dependency is High severity but has been open for a short period (3 days), and the discussion may be completed before deployment. Impact is Medium because incomplete escalation requirements may reduce escalation accuracy but are unlikely to prevent deployment; the workflow can be refined post-deployment if necessary."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "UAT sign-off was baselined for completion by August 17, 2026, revised to September 18, 2026, and is now overdue and tied to defect closure by October 30, 2026; as of October 23, 2026, 5 percent of defects remain open, including 11 bugs in the Agentic Chat stream (ART - WSR; ALT - Executive Risk Dashboard; ALT - Project Detail).",
+            "condition": "If the remaining 5 percent of defects are not closed by October 30, 2026,",
+            "consequence": "UAT sign-off will be further delayed, pushing deployment (scheduled Oct 10–16, 2026 per ART timeline) and Hypercare (scheduled Oct 19–30, 2026 per ART timeline) beyond their revised dates, and delaying the UAT Sign Off milestone invoice ($24,200, 10 percent of contract value per ART - SOW)."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Prioritize remaining 11 Agentic Chat bugs for closure by October 29, 2026, allocating additional circle support and conducting daily defect triage with Vivli Team.",
+          "contingencyCorrectiveAction": "If defects are not closed by October 30, escalate to Srikanth Bogadapati and Rebecca Li within 4 hours to secure conditional UAT sign-off with deferred non-critical fixes.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "29-10-2026",
+          "status": "Open",
+          "reasoning": "UAT sign-off is already overdue (baseline Aug 17, revised Sep 18, now tied to defect closure by Oct 30 per ART - WSR and ALT). As of Oct 23, 2026, 5 percent of defects remain open, with 7 days remaining to the Oct 30 ETA (ALT). The project has already experienced significant schedule slippage (Sprint 1 slipped 7 days, UAT Sign Off slipped 32 days, Deployment slipped 53 days per ART - WSR). Likelihood is Likely because the defect closure ETA is only 7 days away and 11 bugs remain in the Agentic Chat stream (ALT). Impact is High because further UAT sign-off delay will cascade to deployment and Hypercare, and delay the UAT Sign Off milestone invoice ($24,200 per ART - SOW)."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "The revised number of Ascenders dropped from 7 in Sprints 1–5 to 4.16 in UAT Support – Oct 2026, a 40.6 percent reduction; during the same period, velocity fell from 10.0 (Sprints 4–5) to 5.5 (UAT Support), a 45 percent decline (EMS - EQ).",
+            "condition": "If the Ascender count remains at 4.16 or further declines during the remaining project phases (regression testing, deployment, Hypercare),",
+            "consequence": "the team may lack sufficient capacity to close the remaining 5 percent of defects by October 30, 2026, support production deployment (scheduled Oct 10–16 per ART timeline), or provide Hypercare coverage (scheduled Oct 19–30 per ART timeline), increasing the risk of further schedule delays and quality issues."
+          },
+          "category": "Resource attrition",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Secure additional circle support commitment through November 5, 2026, maintaining minimum 6 Ascenders for defect resolution, deployment, and Hypercare coverage.",
+          "contingencyCorrectiveAction": "Should Ascender count drop below 4 by October 28, reallocate non-critical tasks to Vivli Team and extend Hypercare support window to November 10 with client approval.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "28-10-2026",
+          "status": "Open",
+          "reasoning": "The 40.6 percent Ascender reduction (7 → 4.16) in UAT Support is documented in EMS - EQ, and the velocity drop (10.0 → 5.5, 45 percent decline) occurred during the same period. No resource backfill plan or hiring ETAs are documented (EMS - Resource). The ALT next actions note that additional circle support is being provided and the team is requested for additional support until sign-off (end of Oct / early Nov per ALT - Project Detail), indicating resource constraint is recognized but not yet resolved. Likelihood is Likely because the resource reduction has already occurred and no backfill plan is documented. Impact is Medium because reduced capacity may delay defect closure and deployment but can be partially mitigated by additional circle support (ALT)."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "The Go-Green Plan field in the EMS RAG record contains only incomplete text: 'Code Fixes, ' with no further detail on corrective actions, owners, or ETAs (EMS - RAG).",
+            "condition": "If the project continues without a formal, documented Go-Green Plan that defines specific corrective actions, owners, and ETAs to address the Red EQ RAG (55.0 percent in UAT Support – Oct 2026) and overdue UAT sign-off,",
+            "consequence": "the project may lack a coordinated recovery strategy, increasing the risk that quality and schedule issues persist or worsen, and reducing visibility for stakeholders into the path to Green."
+          },
+          "category": "Governance gap",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Develop formal Go-Green Plan by October 25, 2026, documenting defect closure actions, regression testing approach, deployment readiness criteria, and owner assignments with weekly review cadence.",
+          "contingencyCorrectiveAction": "If Go-Green Plan is not approved by October 27, escalate to monthly program management review to secure executive sponsorship and resource commitment for recovery actions.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "25-10-2026",
+          "status": "Open",
+          "reasoning": "The Go-Green Plan is incomplete ('Code Fixes, ' per EMS - RAG), and the project is currently Red (EQ RAG 55.0 percent per EMS - EQ; ALT Risk Score 50, R2 – Red per ALT - Risk Score Trend). The ALT next actions (continue bug fixes, additional circle support) are tactical but lack formal plan, ETAs, or quantified targets (ALT - Project Detail). Likelihood is Likely because the Go-Green Plan has been incomplete since at least the EMS data submission date (Nov 9, 2026 per EMS - EQ), and no formal plan is documented in ART or ALT sources. Impact is Medium because lack of a formal Go-Green Plan may reduce coordination and visibility but does not directly cause delivery failure; the project can still recover through tactical actions (ALT)."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Production deployment is scheduled for October 10–16, 2026, and depends on UAT sign-off, which is overdue (baseline Aug 17, revised Sep 18, now tied to defect closure by Oct 30) (ART - WSR; ALT - Executive Risk Dashboard).",
+            "condition": "If UAT sign-off is not obtained by October 30, 2026, or if defect closure extends beyond that date,",
+            "consequence": "production deployment may be delayed beyond the October 10–16 window, pushing Hypercare (scheduled Oct 19–30) and the Deployment milestone invoice ($12,100, 5 percent of contract value per ART - SOW) into November, and reducing the buffer between project activities and the SOW end date (Oct 31, 2026)."
+          },
+          "category": "Deployment delay",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Secure UAT sign-off by October 30, 2026, through daily defect closure tracking and Vivli Team validation, enabling deployment start by November 2, 2026.",
+          "contingencyCorrectiveAction": "Once UAT sign-off is delayed beyond October 30, activate phased deployment approach starting with AI Form Check only by November 4 and defer Agentic Chat to November 8.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "30-10-2026",
+          "status": "Open",
+          "reasoning": "Deployment is scheduled Oct 10–16, 2026 (ART - WSR), but UAT sign-off is overdue and tied to defect closure by Oct 30 (ALT). As of Oct 23, 2026, 5 percent of defects remain open, with 7 days remaining to the Oct 30 ETA (ALT). The deployment window (Oct 10–16) has already passed as of the latest source date (Oct 23, 2026), indicating deployment is already delayed. Likelihood is Likely because UAT sign-off is overdue and defect closure is at risk. Impact is High because deployment delay will cascade to Hypercare, delay the Deployment milestone invoice ($12,100 per ART - SOW), and erode the buffer to the SOW end date (Oct 31)."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Hypercare is scheduled for October 19–30, 2026, ending one day before the SOW end date of October 31, 2026, leaving only a 1-day buffer; Hypercare depends on production deployment (scheduled Oct 10–16, 2026), which in turn depends on UAT sign-off (overdue) (ART - WSR; ART - SOW; ALT - Executive Risk Dashboard).",
+            "condition": "If production deployment is delayed beyond October 16, 2026, due to overdue UAT sign-off or defect closure delays,",
+            "consequence": "Hypercare may start late or extend beyond the SOW end date (Oct 31, 2026), requiring out-of-SOW effort and creating commercial ambiguity, as no contract amendment or change request is documented to cover post-SOW work."
+          },
+          "category": "Schedule buffer erosion",
+          "probability": "Very Likely",
+          "impact": "Medium",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Revise Hypercare schedule to November 5–15, 2026, securing contract amendment by October 27, 2026, to cover post-SOW support and align with deployment delay.",
+          "contingencyCorrectiveAction": "Upon Hypercare extension beyond October 31, invoke emergency change order process with Srikanth Bogadapati and Rebecca Li within 12 hours to authorize post-SOW effort and billing.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "27-10-2026",
+          "status": "Open",
+          "reasoning": "Hypercare is scheduled Oct 19–30, 2026, with a 1-day buffer to the SOW end date (Oct 31, 2026 per ART - SOW; ALT - Executive Risk Dashboard). Production deployment is scheduled Oct 10–16, 2026 (ART - WSR), but as of Oct 23, 2026, deployment is already delayed (the Oct 10–16 window has passed). UAT sign-off is overdue and tied to defect closure by Oct 30 (ALT). Likelihood is Very Likely because deployment is already delayed and UAT sign-off is overdue, making it almost certain that Hypercare will start late or extend beyond Oct 31. Impact is Medium because Hypercare extension may require out-of-SOW effort but is unlikely to prevent project completion; the gap can be managed through contract amendment if identified early."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R - 012",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "The team has requested additional support until sign-off is received, expected end of October or early November 2026 (ALT - Project Detail).",
+            "condition": "If additional support is provided beyond the SOW end date (October 31, 2026) without a formal contract amendment or change request,",
+            "consequence": "the project may incur unplanned labor costs that cannot be invoiced to the client, eroding margin and creating commercial ambiguity, as no mechanism exists to recover post-SOW effort."
+          },
+          "category": "Cost overrun",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Quantify additional support effort and secure contract amendment by October 27, 2026, defining rates and payment terms for post-SOW work through November 10, 2026.",
+          "contingencyCorrectiveAction": "Should additional support extend beyond October 31 without amendment, redirect non-critical tasks to Vivli Team and limit Ascendion effort to defect resolution and deployment support only.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "27-10-2026",
+          "status": "Open",
+          "reasoning": "The team has requested additional support until sign-off, expected end of Oct / early Nov 2026 (ALT - Project Detail). The SOW end date is Oct 31, 2026 (ART - SOW; ALT - Executive Risk Dashboard), and the project end date is Dec 18, 2026 (EMS - Project), creating a 48-day gap. No contract amendment or change request is documented (ART - SOW, WSR). Likelihood is Possible because the request for additional support is documented (ALT) but not yet confirmed, and the support may be provided within the SOW period if defect closure completes by Oct 30. Impact is Medium because unplanned labor costs may erode margin but are unlikely to cause project failure; the gap can be managed through contract amendment if identified early."
+        },
+        {
+          "sNo": 13,
+          "riskId": "R - 013",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "In UAT Support – Oct 2026, quality percentage collapsed from 87.5 percent (Sprints 3–5) to 23.8 percent, QE defects surged from 5 (Sprints 3–5) to 50, and UAT defects rose from 0 to 55, despite 100 percent unit and functional test coverage across all sprints (EMS - EQ).",
+            "condition": "If the root causes of the quality collapse and defect surge—such as inadequate integration testing, late discovery of defects, or gaps in test scenario coverage—are not addressed before regression testing and production deployment,",
+            "consequence": "additional defects may be discovered during regression testing (scheduled Sep 21 – Oct 9, 2026 per ART timeline, now passed) or production deployment (scheduled Oct 10–16, 2026 per ART timeline), increasing rework effort, delaying deployment, and reducing production stability."
+          },
+          "category": "Defect leakage",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct root cause analysis of UAT defect surge by October 26, 2026, identifying integration testing gaps and implementing enhanced test scenarios for regression and deployment validation.",
+          "contingencyCorrectiveAction": "If additional critical defects are discovered during deployment, roll back to pre-deployment state within 2 hours and activate extended remediation period through November 8 with daily Vivli Team validation.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "26-10-2026",
+          "status": "Open",
+          "reasoning": "The quality collapse (87.5 percent → 23.8 percent) and defect surge (5 → 50 QE defects, 0 → 55 UAT defects) in UAT Support are documented in EMS - EQ. The 100 percent unit and functional test coverage across all sprints did not prevent the defect surge, indicating gaps in test scenario coverage, integration testing, or UAT readiness. The project has no regression testing infrastructure (0 regression test cases per EMS - EQ). Likelihood is Very Likely because the defect surge has already occurred, and the root causes (gaps in integration testing, no regression testing automation) remain unaddressed. Impact is High because additional defects discovered during regression testing or production deployment may delay deployment or require rollback, and reduce production stability."
+        }
+      ]
+    }
+  ]
+}
