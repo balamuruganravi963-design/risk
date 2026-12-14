@@ -1,0 +1,220 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "12077",
+      "projectName": "Vivli - Researcher Experience Modernization & Workflow Automation",
+      "projectStatus": "At Risk",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [
+        "ART"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Regression testing has not been executed across any sprint from Sprint 1 (22-Jun-2026) through UAT Support (30-Oct-2026), with 0 manual and 0 automated regression test cases recorded. This gap persists despite regression testing being added to scope post-SOW initiation. (EMS - EQ, Sprint 1-5, Oct UAT; EMS - Risk)",
+            "condition": "If regression testing remains unexecuted in future phases or production support, changes to existing functionality will not be validated against dependent modules.",
+            "consequence": "Defects may leak into production, risking customer escalation, unplanned rework, and potential SOW extension. The Oct UAT defect spike (50 QE + 55 UAT defects, 10x increase from Sprint 1-5) demonstrates the impact of this gap."
+          },
+          "category": "Regression Testing Gap",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement automated regression test suite covering critical user journeys with weekly execution and defect tracking to prevent functional breaks.",
+          "contingencyCorrectiveAction": "Upon detection of production regression defect, activate rollback to last stable release and deploy emergency patch within 24 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "16-Nov-2026",
+          "status": "Open",
+          "reasoning": "The gap has persisted for 4+ months (Sprint 1 through Oct UAT) with no mitigation plan documented. The Oct UAT defect spike (50 QE + 55 UAT defects) is directly linked to this gap, demonstrating high impact. Likelihood is Very likely because the gap remains unaddressed as of 23-Oct-2026."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Automation percentage fluctuated between 32.5% (Sprint 4-5, Aug-2026) and 59.6% (Oct UAT, Oct-2026) across six sprints, consistently below the industry benchmark for AI/ML projects (70%+). Automated functional test cases remained minimal (0-150), and automated regression test cases remained at 0 across all sprints. (EMS - EQ, Sprint 1-5, Oct UAT)",
+            "condition": "If automation remains volatile and below benchmark in future phases, manual testing burden will increase, reducing test coverage and increasing test cycle time.",
+            "consequence": "Defect escape risk may persist, and test cycle time may compress sprint capacity, risking schedule delays and quality erosion. The Oct UAT quality collapse (87.5% → 23.8%) is partially linked to low automation."
+          },
+          "category": "Automation Insufficiency",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish automation target of 70% by implementing Playwright scripts for functional flows and Claude-assisted unit test generation weekly.",
+          "contingencyCorrectiveAction": "If automation drops below 50% in any sprint, reallocate two developers to test automation and defer low-priority features.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "30-Nov-2026",
+          "status": "Open",
+          "reasoning": "Automation volatility has persisted for 4+ months (Sprint 1 through Oct UAT) with no plan documented to stabilize or accelerate automation. The Oct UAT quality collapse (87.5% → 23.8%) is partially linked to low automation, demonstrating medium impact."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Quality dropped from 87.5% (Sprint 3-5, Jul-Aug-2026) to 23.8% (Oct UAT, Oct-2026), a 63.7% decline, driven by a 10x defect spike (5 QE defects in Sprint 1-5 → 50 QE defects in Oct UAT) and emergence of 55 UAT defects (previously 0). Critical defects jumped from 1 (Sprint 4-5) to 10 (Oct UAT). (EMS - EQ, Oct UAT)",
+            "condition": "If quality remains below 50% (critical threshold) in future phases or production support, production defect escape risk will escalate.",
+            "consequence": "Customer escalation, unplanned rework, and potential SOW extension or project delay may occur. The Oct UAT quality collapse has already triggered client escalation (Ongoing delays) and Risk Score drop (70 → 50)."
+          },
+          "category": "Quality Erosion",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct root-cause analysis of Oct UAT defects and implement mandatory code review and integration testing checkpoints before each release.",
+          "contingencyCorrectiveAction": "Once quality drops below 50%, escalate to delivery leadership, freeze new features, and allocate full team to defect remediation.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "09-Nov-2026",
+          "status": "Open",
+          "reasoning": "Quality has already breached the critical threshold (50%) and remains at 23.8% as of Oct UAT. The Oct UAT defect spike (50 QE + 55 UAT defects) and client escalation demonstrate high impact. Likelihood is Very likely because quality recovery is incomplete (95% defects fixed but quality not restored)."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "EQ dropped from 66.0% (Sprint 4-5, Aug-2026) to 55.0% (Oct UAT, Oct-2026), an 11-point decline, moving from Amber to Red. EQ is now 5.0 points below baseline (60.0%). If EQ continues to decline at the current rate (11.0 points per month), it will breach the R1 Deep Red threshold (<40%) in 1.4 months (mid-Dec-2026). (EMS - EQ, Oct UAT; EMS - Resource)",
+            "condition": "If EQ remains below baseline (60.0%) or continues to decline in future phases, delivery predictability and engineering discipline will erode further.",
+            "consequence": "Project may breach R1 Deep Red threshold (<40%) by mid-Dec-2026, triggering C-suite intervention and potential project escalation or termination. The Oct UAT EQ decline has already triggered Risk Score drop (70 → 50)."
+          },
+          "category": "EQ Deterioration",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Restore EQ to baseline by accelerating automation to 70%, strengthening code review rigor, and implementing weekly EQ tracking dashboards.",
+          "contingencyCorrectiveAction": "If EQ drops below 50%, invoke Circle support for quality recovery sprint and escalate to program leadership within 48 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "23-Nov-2026",
+          "status": "Open",
+          "reasoning": "EQ has declined from 66.0% (Sprint 4-5) to 55.0% (Oct UAT), moving from Amber to Red. If the decline continues at the current rate (11.0 points per month), EQ will breach R1 Deep Red threshold (<40%) in 1.4 months (mid-Dec-2026). No recovery plan documented."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "95% of defects are fixed and signed off by client as of 23-Oct-2026, leaving 5% (approximately 5-6 defects out of 105 total) still being worked. These defects are expected to close by 30-Oct-2026 (7 days remaining as of 23-Oct-2026). (ALT - Executive Dashboard, Project Detail)",
+            "condition": "If the remaining 5% defects are not closed by 30-Oct-2026, UAT sign-off will be delayed.",
+            "consequence": "UAT sign-off delay could push project completion beyond SOW end date (31-Oct-2026), risking SOW extension, client dissatisfaction, or contractual penalties."
+          },
+          "category": "Defect Closure Delay",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Prioritize remaining 5% defects with daily standup tracking and allocate dedicated resources to close all by 30-Oct-2026 target.",
+          "contingencyCorrectiveAction": "If defects remain open by 30-Oct, negotiate interim UAT sign-off with client and commit to production patch within one week.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "30-Oct-2026",
+          "status": "In Progress",
+          "reasoning": "95% of defects are closed, suggesting strong progress, but the remaining 5% have a tight ETA (30-Oct-2026, 7 days remaining as of 23-Oct-2026). No evidence of completion status as of 23-Oct-2026. Impact is Medium because UAT sign-off delay could push completion beyond SOW end (31-Oct-2026)."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "UAT sign-off is dependent on closure of remaining 5% defects (expected by 30-Oct-2026, 7 days remaining as of 23-Oct-2026). SOW ends 31-Oct-2026 (8 days remaining as of 23-Oct-2026). Additional support is requested until sign off (end of Oct/Early Nov). (ALT - Executive Dashboard, Next Actions; EMS - Project)",
+            "condition": "If UAT sign-off is delayed beyond 31-Oct-2026 (SOW end date), project completion will extend beyond SOW term.",
+            "consequence": "SOW extension may be required, risking client dissatisfaction, contractual renegotiation, or unplanned effort. The project end date (18-Dec-2026) is 48 days beyond SOW end (31-Oct-2026), suggesting extended support or warranty period not covered by original SOW."
+          },
+          "category": "Milestone Delay",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Secure client commitment for UAT sign-off by 31-Oct through daily defect closure updates and formal sign-off readiness review.",
+          "contingencyCorrectiveAction": "If sign-off slips past 31-Oct, activate SOW extension request with client and document additional effort for contractual amendment.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "31-Oct-2026",
+          "status": "In Progress",
+          "reasoning": "UAT sign-off is dependent on defect closure by 30-Oct-2026 (7 days remaining as of 23-Oct-2026). SOW ends 31-Oct-2026 (8 days remaining). Additional support requested until end of Oct/Early Nov, suggesting ETA may slip. Impact is Medium because SOW extension could trigger contractual renegotiation."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Release planning has been impacted by ongoing delays in delivery, including Sprint 1 slippage (one week delay, Resolved), DevOps Azure Portal setup delay (Mitigated), and Oct UAT defect spike (50 QE + 55 UAT defects). (ALT - Escalation; EMS - Risk, EQ)",
+            "condition": "If release planning remains impacted in future phases or production support, delivery predictability will erode further.",
+            "consequence": "Future releases may experience schedule delays, scope reductions, or quality compromises, risking customer dissatisfaction or contractual penalties. The Oct UAT quality collapse (87.5% → 23.8%) and Risk Score drop (70 → 50) demonstrate the impact of impacted release planning."
+          },
+          "category": "Release Planning Disruption",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish bi-weekly release planning sync with client to align scope, dependencies, and buffer for defect remediation cycles.",
+          "contingencyCorrectiveAction": "If release slips by more than one week, reduce scope to critical features and defer enhancements to next release.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "16-Nov-2026",
+          "status": "Open",
+          "reasoning": "Release planning has been impacted by multiple delays (Sprint 1 slippage, DevOps delay, Oct UAT defect spike) with no recovery plan documented. Likelihood is Likely because the pattern of delays is established. Impact is Medium because future releases may experience delays or quality compromises."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "Go-Green Plan states only Code Fixes with no ETAs, owners, or success criteria documented. Next Actions state Continue to work on Bug fixes and Testing for both streams due by week of Oct 26th, which is similarly reactive and lacks specificity. (EMS - RAG; ALT - Next Actions)",
+            "condition": "If Go-Green Plan remains incomplete or reactive (focused on defect remediation rather than root-cause elimination), quality erosion and defect leakage will persist.",
+            "consequence": "Future phases or production support may experience recurring quality issues, defect leakage, and customer escalation, risking SOW extension or project delay. The Oct UAT quality collapse (87.5% → 23.8%) and defect spike (50 QE + 55 UAT defects) demonstrate the impact of reactive mitigation."
+          },
+          "category": "Weak Mitigation Planning",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Define comprehensive Go-Green Plan with root-cause actions, named owners, weekly ETAs, and success metrics for quality restoration.",
+          "contingencyCorrectiveAction": "If quality issues recur after Go-Green Plan execution, escalate to program governance and request external quality audit.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "09-Nov-2026",
+          "status": "Open",
+          "reasoning": "Go-Green Plan has remained incomplete (Code Fixes with no ETAs/owners) across multiple periods with no plan documented to strengthen. Likelihood is Likely because the incomplete plan is a persistent governance gap. Impact is Medium because recurring quality issues could trigger customer escalation."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "No dedicated Scrum Master, QA Manager, or Client Manager is documented in Resource data. Scrum Master, BA, and Architect fields are NA or blank. Team Ownership is Co-Engineering (Client + Ascendion), with client-led regression testing and shared functional testing. (EMS - Resource)",
+            "condition": "If dedicated Scrum Master and QA Manager roles remain unfilled in future phases or production support, coordination and quality oversight gaps will persist.",
+            "consequence": "Sprint planning delays, backlog grooming gaps, test strategy weaknesses, and defect triage delays may occur, risking schedule delays and quality erosion. The Oct UAT quality collapse (87.5% → 23.8%) and defect spike (50 QE + 55 UAT defects) may be partially linked to QA oversight gaps."
+          },
+          "category": "Key Role Vacancy",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Onboard dedicated QA Manager and Scrum Master by mid-November to strengthen test strategy, sprint coordination, and defect triage.",
+          "contingencyCorrectiveAction": "If roles remain unfilled, assign interim QA lead from Circle and engage external Scrum Master consultant until permanent hire.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "16-Nov-2026",
+          "status": "Open",
+          "reasoning": "Dedicated Scrum Master and QA Manager roles have remained unfilled across multiple periods (Sprint 1 through Oct UAT) with no hiring plan documented. Likelihood is Likely because the gap is persistent. Impact is Medium because coordination and quality oversight gaps could contribute to schedule delays and quality erosion."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "SOW ends 31-Oct-2026, but project ends 18-Dec-2026 (48-day gap). ALT end date (Oct 31, 2026) matches SOW end, suggesting project end date (18-Dec-2026) may reflect extended support or warranty period not covered by original SOW. No plan documented to address this gap. (EMS - Project; ALT - Executive Dashboard)",
+            "condition": "If the 48-day gap between SOW end (31-Oct-2026) and project end (18-Dec-2026) is not formally documented or contracted, scope, effort, and financial ambiguity will persist.",
+            "consequence": "Unplanned effort, billing delays, or contractual disputes may occur during the 48-day gap (Nov-Dec-2026), risking margin erosion or customer dissatisfaction. The gap may also indicate extended support or warranty period not covered by original SOW."
+          },
+          "category": "SOW-Project End Date Misalignment",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Clarify Nov-Dec-2026 scope with client and formalize extended support terms, effort allocation, and billing in contractual amendment by mid-November.",
+          "contingencyCorrectiveAction": "If scope remains undefined by Nov 1st, freeze all non-critical work and escalate to commercial team for contract resolution.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "16-Nov-2026",
+          "status": "Open",
+          "reasoning": "48-day gap exists between SOW end (31-Oct-2026) and project end (18-Dec-2026) with no plan documented to address. Likelihood is Possible because the gap may reflect extended support period (not necessarily uncontracted). Impact is Medium because unplanned effort or billing delays could occur if gap is uncontracted."
+        }
+      ]
+    }
+  ]
+}
