@@ -1,0 +1,319 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "12077",
+      "projectName": "Vivli - Researcher Experience Modernization & Workflow Automation",
+      "projectStatus": "At Risk",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ART",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Sprint 1 delivery slipped by one week (baseline end 03-Jul-2026, actual end 10-Jul-2026) due to broader scope and client cloud environment dependencies, with only 4 of 11 team members engaged on implementation while others performed requirements analysis, resulting in 53% capacity utilization and velocity of 4.6 story points. (EMS - EQ Sprint 1, ART - WSR Project Timeline)",
+            "condition": "If requirements remain unstable or client dependencies recur in remaining phases (post-UAT through Hypercare, scheduled 19-Oct to 30-Oct-2026 per WSR timeline)",
+            "consequence": "subsequent sprints may experience similar partial engagement and velocity drops, delaying UAT sign-off (already 8 to 26 days past SOW baseline of 03-Aug to 23-Aug-2026) and pushing Hypercare completion beyond the revised end date of 30-Oct-2026, with potential contractual penalties or scope descoping."
+          },
+          "category": "Milestone slippage",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish weekly requirements freeze checkpoint with client stakeholder sign-off to prevent scope expansion during Hypercare phase.",
+          "contingencyCorrectiveAction": "Should requirements changes emerge after 25-Oct-2026, defer non-critical items to post-Hypercare release and escalate to Rebecca Li within 24 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "Regression testing and extended PAT duration were added to project scope after initiation but are not part of the original SOW (signed 12-May-2026, term 25-May-2026 to 11-Sep-2026), with regression testing assigned to client per EMS resource data but zero regression tests (manual or automated) executed across all six sprints (Sprint 1 through UAT Support Oct-2026). (EMS - Risk 852, EMS - EQ all sprints, ART - SOW)",
+            "condition": "If regression testing scope is not formalized via SOW amendment and assigned to Ascendion (not client), and if extended PAT duration (31-Aug to 18-Sep-2026 per ART WSR, vs. SOW baseline UAT Sign-Off 03-Aug to 23-Aug-2026) is not commercialized",
+            "consequence": "the project will continue to accumulate undetected regressions, increasing production defect risk post-deployment (10-Oct to 16-Oct-2026 per ART timeline), and Ascendion may incur uncompensated effort for extended PAT and defect remediation, eroding margin and creating commercial dispute risk."
+          },
+          "category": "Scope creep",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Initiate SOW amendment negotiation with client to formalize regression testing scope, assign ownership to Ascendion, and commercialize extended PAT effort.",
+          "contingencyCorrectiveAction": "Upon client refusal to amend SOW by 28-Oct-2026, activate reserve budget for uncompensated regression work and escalate margin impact to Srikanth Bogadapati immediately.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "23-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Quality score collapsed 73% from 87.5% (Sprints 3-5, Jul-Aug 2026) to 23.8% (UAT Support Oct-2026), driven by 10x surge in QE defects (5 average in Sprints 1-5 to 50 in UAT) and first appearance of 55 UAT defects in Oct-2026, with 33% Critical+High severity (10 Critical, 15 High) and zero regression testing across all sprints. (EMS - EQ UAT Support Oct-2026, EMS - EQ defect severity)",
+            "condition": "If the remaining 5% of defects (approximately 3-4 defects derived from 55 UAT defects x 5% per ALT as of 23-Oct-2026) are not closed by 30-Oct-2026 target, or if production deployment (10-Oct to 16-Oct-2026 per ART WSR) proceeds without full regression coverage",
+            "consequence": "UAT sign-off will be delayed beyond the already-overdue SOW baseline (03-Aug to 23-Aug-2026), production defects may escape to live environment causing clinical research workflow disruption or data integrity issues for Vivli users, and client satisfaction (already escalated per ALT triggers: 'ongoing delays in delivery') will further deteriorate, risking contract termination or warranty claims."
+          },
+          "category": "Defect leakage",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct daily defect triage with client QA team to prioritize Critical and High defects for closure by 28-Oct-2026.",
+          "contingencyCorrectiveAction": "Once defect closure extends beyond 30-Oct-2026, deploy hotfix team to production environment and activate 24/7 war room with client until stabilization.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "26-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "DevOps process automation dropped from 75% (Sprints 1-3, Jun-Jul 2026) to 25% (Sprints 4-5, Aug 2026), with DevOps maturity regressing from CI/CD/CT (Continuous Integration/Deployment/Testing) to CD-only, before recovering to 100% automation and CI/CD/CT/CM (Continuous Monitoring) in UAT Support Oct-2026. Azure Portal and pipeline setup issue caused significant delay in client testing per ALT escalation trigger (now mitigated as of 23-Oct-2026 with new DevOps resource). (EMS - EQ Sprints 1-5 and UAT, ALT - Project Detail escalation triggers)",
+            "condition": "If DevOps discipline remains inconsistent (evidenced by 50-percentage-point swings in automation and maturity regression mid-project), or if the newly mobilized DevOps resource (ALT: 'new resource joined') lacks sufficient ramp-up time before production deployment (10-Oct to 16-Oct-2026 per ART WSR)",
+            "consequence": "production deployment may encounter infrastructure issues (e.g., Terraform script errors, Azure trust store misconfigurations per ART WSR Sprint 4 scope), causing deployment rollback, extended downtime, or manual intervention requirements, delaying go-live and increasing operational risk during Hypercare (19-Oct to 30-Oct-2026 per ART WSR)."
+          },
+          "category": "DevOps instability",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate Terraform deployment scripts and Azure trust store configuration through dry-run deployment to staging environment by 28-Oct-2026.",
+          "contingencyCorrectiveAction": "Should production deployment fail validation checks, roll back to previous stable build and engage Azure support for 4-hour resolution SLA.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "28-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Automated unit test count is highly erratic across sprints (45 in Sprint 1, 986 in Sprint 2, 96 in Sprint 3, 319 in Sprint 4, 2705 in Sprint 5, 200 in UAT Support Oct-2026), with zero automated regression tests and zero manual regression tests executed across all six sprints, and ART WSR Sprint 5 scope includes 'Issue AI-408 - Ensure Unit Test and/or Integration Test Coverages', indicating test coverage is a known gap. (EMS - EQ all sprints automation metrics, ART - WSR Sprint 5 scope)",
+            "condition": "If automated regression test suite is not established before production deployment (10-Oct to 16-Oct-2026 per ART WSR), and if unit/integration test coverage remains unverified (AI-408 open as of Sprint 5 planning per ART WSR)",
+            "consequence": "post-deployment changes (e.g., bug fixes, enhancements during Hypercare 19-Oct to 30-Oct-2026) will lack automated validation, increasing risk of introducing new defects into production, requiring manual testing that slows response time, and creating technical debt that compounds over steady-state support phases."
+          },
+          "category": "Automation gap",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement baseline regression test suite covering critical user journeys for Form Check and Agentic Chat by 29-Oct-2026.",
+          "contingencyCorrectiveAction": "If regression suite is incomplete by 30-Oct-2026, mandate manual smoke testing for all Hypercare hotfixes and allocate additional QA resource.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "29-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Project timeline extends to 30-Oct-2026 (Hypercare end date per ART WSR Project Timeline), which is 49 days (7 weeks) beyond the SOW end date of 11-Sep-2026 (ART SOW Commencement Date section), with UAT Sign-Off baseline of 03-Aug to 23-Aug-2026 per SOW Payment Profile now replaced by PAT 31-Aug to 18-Sep-2026 per ART WSR (8 to 26 days delay), and no milestones defined for November-December 2026 despite project end date of 18-Dec-2026 per EMS project details. (ART - SOW, ART - WSR Project Timeline, EMS - Project Details)",
+            "condition": "If UAT sign-off is delayed beyond 30-Oct-2026 (current ETA per ALT for remaining 5% defects), or if production deployment (10-Oct to 16-Oct-2026 per ART WSR) slips due to unresolved defects or infrastructure issues",
+            "consequence": "the project will overrun the revised end date of 30-Oct-2026 per ART WSR, requiring further timeline extension into November-December 2026 (for which no milestones or budget are defined per EMS/ART), increasing cost overrun risk (no finance data available to quantify per EMS), and potentially triggering SOW renegotiation or client refusal to pay remaining milestones (Deployment 5% $12,100 and Hypercare 10% $24,200 per ART SOW Payment Profile)."
+          },
+          "category": "Schedule overrun",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Secure formal UAT sign-off from client by 30-Oct-2026 with documented acceptance of remaining 5% defects as post-Hypercare backlog.",
+          "contingencyCorrectiveAction": "Upon UAT sign-off delay past 30-Oct-2026, escalate to Rebecca Li and Srikanth Bogadapati to negotiate interim acceptance and final payment release within 48 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "28-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "No Scrum Master or Business Analyst assigned to the project per EMS resource data for both teams ('AI Form Validation & Agentic Chat' and 'Vivli Development Team'), with Sprint 1 slippage attributed to 'broader scope' and partial team engagement on 'requirements analysis' per EMS EQ Sprint 1 productivity comment, and ART WSR open dependency 'Refine chat-based escalation requirements (pending Amruta-Sarah discussion)' identified 10-Aug-2026 with High severity and In Progress status. (EMS - Resource, EMS - EQ Sprint 1, ART - WSR Project Open Items Dependencies)",
+            "condition": "If requirements for remaining scope (post-UAT: production deployment, user training, Hypercare per ART WSR timeline) are not locked down by a dedicated BA, or if sprint planning and retrospectives continue without a dedicated Scrum Master",
+            "consequence": "requirements instability may recur (as in Sprint 1), causing rework, velocity drops, and schedule slippage during Hypercare (19-Oct to 30-Oct-2026 per ART WSR), and lack of Scrum Master may result in ad hoc sprint execution, missed impediment removal, and poor team morale, delaying closure of remaining 5% defects (ALT ETA 30-Oct-2026) and UAT sign-off."
+          },
+          "category": "Key-person dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Assign interim Scrum Master from AI circle to facilitate daily standups and impediment removal during Hypercare phase.",
+          "contingencyCorrectiveAction": "If Scrum Master is unavailable, designate senior developer as acting coordinator and conduct bi-daily sync calls with Mona Mohan.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "21-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Customer and Relationship",
+          "riskDescription": {
+            "context": "Client escalation triggers include 'ongoing delays in delivery' and 'impacted release planning' per ALT Project Detail as of 23-Oct-2026, with DevOps issue causing 'a lot of delay in client's testing' and concern that 'team did not test with historical data provided by client, instead tested with synthetic data' (both now marked Mitigated per ALT), and no customer feedback data (CSAT, sentiment) available in EMS KPI or ART WSR despite SOW governance requiring weekly/monthly/quarterly reviews. (ALT - Project Detail escalation triggers, EMS - KPI, ART - SOW Governance)",
+            "condition": "If the remaining 5% of defects (ALT ETA 30-Oct-2026) are not closed on time, or if production deployment (10-Oct to 16-Oct-2026 per ART WSR) encounters issues due to insufficient testing with historical data",
+            "consequence": "client dissatisfaction may escalate from current 'At Risk' status (ALT Executive Dashboard) to formal complaint or contract dispute, risking non-payment of final milestones (Deployment 5% $12,100 and Hypercare 10% $24,200 per ART SOW Payment Profile), negative reference impact for future HCLS opportunities, and potential warranty claims or penalty clauses."
+          },
+          "category": "Escalation",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct weekly client satisfaction pulse check with Julie Wood during Hypercare to address concerns proactively before formal escalation.",
+          "contingencyCorrectiveAction": "Should client escalate dissatisfaction to Rebecca Li, activate executive engagement with Srikanth Bogadapati and offer extended warranty support as goodwill gesture.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "22-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "No RAG status available for Scope, Quality, Time, Cost, or Resources in EMS project details (all fields null), with ART WSR showing qualitative RAG (Scope ON TRACK, Schedule UNDER REVIEW, Cost ON TRACK as of 13-Aug-2026) but no quantitative KPIs, SLAs, or targets defined in EMS or ART, and Go-Green Plan in EMS RAG data is placeholder text 'Code Fixes,' with no owners, ETAs, or success criteria. (EMS - RAG, ART - WSR Executive Dashboard)",
+            "condition": "If RAG governance is not established with weekly updates and quantitative KPIs (velocity, defect density, test coverage, schedule variance, cost variance) before Hypercare (19-Oct to 30-Oct-2026 per ART WSR)",
+            "consequence": "the project will lack early warning of scope, cost, or schedule drift during Hypercare and steady-state transition, preventing proactive course correction, and increasing risk of uncontrolled cost overrun (no finance data available per EMS to quantify current burn), client dissatisfaction (no CSAT tracking per EMS/ART), or defect leakage to production (quality RAG not tracked per EMS)."
+          },
+          "category": "Governance gap",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement weekly RAG dashboard with quantitative KPIs for defect density, velocity, and schedule variance starting 21-Oct-2026.",
+          "contingencyCorrectiveAction": "If RAG tracking is not operational by 25-Oct-2026, escalate governance gap to Delivery Manager and request PMO support for dashboard setup.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "21-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "No finance data available in EMS (NBL array empty) or ART WSR (no invoicing, payment, budget vs. actual, forecast, or margin data), with SOW defining fixed-price $242,000 for 16 weeks (25-May to 11-Sep-2026) and milestone-based payment profile (15% Team Mobilization, 30% Requirements & Design, 15% Build & Test Phase 1, 15% Build & Test Phase 2, 10% UAT Sign-Off, 5% Deployment, 10% Hypercare), but ART WSR timeline extending to 30-Oct-2026 (7 weeks beyond SOW end date) with no documented SOW amendment or change request. (EMS - Finance, ART - WSR, ART - SOW Payment Profile)",
+            "condition": "If the 7-week timeline extension (11-Sep to 30-Oct-2026 per ART WSR vs. SOW) and scope additions (regression testing, extended PAT per EMS Risk 852, user training per ART WSR timeline) are not commercialized via SOW amendment or change request",
+            "consequence": "Ascendion will incur uncompensated effort for extended UAT, regression testing, and Hypercare, eroding project margin (no baseline margin data per EMS/ART to quantify), and creating commercial dispute risk if client refuses to pay final milestones (Deployment 5% $12,100 and Hypercare 10% $24,200 per ART SOW Payment Profile) on grounds that deliverables are late or out of scope."
+          },
+          "category": "Margin erosion",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Negotiate change request with client to commercialize 7-week extension and regression testing scope by 25-Oct-2026.",
+          "contingencyCorrectiveAction": "Upon client rejection of change request by 28-Oct-2026, document uncompensated effort and escalate margin impact to finance leadership for reserve allocation.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Client concern that 'team did not test with historical data provided by client, instead tested with synthetic data' per ALT escalation trigger (now marked Mitigated as of 23-Oct-2026), with ART SOW Client Responsibilities requiring 'labelled historical DRFs (past submissions marked as approved/rejected with reviewer comments) for agent validation' and 'representative set of sample/anonymized DRFs (approved, rejected, edge cases)' by Week 2 (01-Jun-2026 derived from SOW commencement date 25-May-2026). (ALT - Project Detail escalation triggers, ART - SOW Client Responsibilities)",
+            "condition": "If production deployment (10-Oct to 16-Oct-2026 per ART WSR) proceeds with AI agents (Use Case 1 Form Check and Use Case 2 Agentic Chat per ART SOW Services) trained primarily on synthetic data rather than validated against full historical data set",
+            "consequence": "AI agents may produce inaccurate form validation results or chatbot responses when encountering real-world edge cases in production, leading to false positives (rejecting valid submissions) or false negatives (approving invalid submissions), disrupting researcher workflows, eroding user trust in AI automation, and requiring manual review fallback that negates the AI efficiency benefits promised in SOW Use Case 1 ('reduce review cycles through intelligent submission validation')."
+          },
+          "category": "Data quality",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate AI agent accuracy against client-provided historical DRFs through sample testing covering 100 edge cases by 27-Oct-2026.",
+          "contingencyCorrectiveAction": "If AI accuracy falls below 90% threshold on historical data, activate manual review workflow for flagged submissions and retrain models during Hypercare.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "27-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 12,
+          "riskId": "R - 012",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Four open dependencies as of 13-Aug-2026 per ART WSR, all High severity and In Progress: (1) 'Refine chat-based escalation requirements (pending Amruta-Sarah discussion)' identified 10-Aug-2026, owner Vivli Team; (2) 'Confirm Azure monitoring and escalation email failure alert process. Vivli to do the story internally for dead-letter queue' identified 29-Jul-2026, owner Vivli Team; (3) 'Provision dedicated automation testing environment' identified 29-Jul-2026, owner Vivli Team; (4) 'Get Guru Card fit assessment in Agentic chat' identified 01-Aug-2026, owner Vivli/Ascendion Teams. (ART - WSR Project Open Items Dependencies)",
+            "condition": "If client-owned dependencies (3 of 4 are Vivli Team-owned per ART WSR) are not resolved before production deployment (10-Oct to 16-Oct-2026 per ART WSR), particularly Azure monitoring/alerting setup (dependency 2) and automation testing environment (dependency 3)",
+            "consequence": "production deployment may proceed without adequate monitoring infrastructure (Azure monitoring and dead-letter queue for email failure alerts per dependency 2), creating operational blind spots that delay detection of production issues during Hypercare (19-Oct to 30-Oct-2026 per ART WSR), and lack of dedicated automation testing environment (dependency 3) will prevent post-deployment regression testing, increasing risk of defects in future releases or hotfixes."
+          },
+          "category": "Dependency blocker",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Confirm closure of Azure monitoring setup and automation testing environment dependencies with Vivli Team by 24-Oct-2026.",
+          "contingencyCorrectiveAction": "If client dependencies remain open by 28-Oct-2026, deploy interim monitoring solution using Azure Application Insights and allocate shared QA environment.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "24-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 13,
+          "riskId": "R - 013",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Velocity dropped 45% from 10.0 story points (Sprints 4-5, Aug 2026) to 5.5 story points (UAT Support Oct-2026), with team capacity utilization declining from 100% (70 story points planned and completed in Sprints 4-5) to 75% (60 story points completed out of 80 capacity in UAT Support), and EMS EQ UAT productivity comment noting 'DevOps which extended over 6 weeks which delayed the project' and 'Velocity is not applicable as we are in UAT. Bugs are being fixed as they come.' (EMS - EQ Sprints 4-5 and UAT Support Oct-2026)",
+            "condition": "If the team remains in reactive defect-fixing mode during Hypercare (19-Oct to 30-Oct-2026 per ART WSR) rather than transitioning to proactive support and knowledge transfer",
+            "consequence": "Hypercare activities (post-go-live support, issue triage and resolution, user adoption support, system stabilization, transition to steady-state support per ART SOW Payment Profile Hypercare phase) will be delayed or incomplete, preventing closure of Hypercare milestone and final payment (10% $24,200 per ART SOW Payment Profile), and steady-state support team will lack adequate knowledge transfer, increasing operational risk post-Hypercare."
+          },
+          "category": "Velocity decline",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Transition team from defect-fixing to knowledge transfer mode by 28-Oct-2026 with documented handover sessions for steady-state support.",
+          "contingencyCorrectiveAction": "If defect backlog prevents knowledge transfer by 30-Oct-2026, extend Hypercare support by 1 week and conduct compressed handover sessions.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "28-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 14,
+          "riskId": "R - 014",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "ALT Risk Score is 50 as of 16-Oct-2026, classified R2 Red per ALT legend ('High Risk: Significant deviation in scope/budget or critical resource gaps. Path to recovery is unclear without intervention'), down from 70 (R1 Red) on 02-Oct-2026 and 09-Oct-2026, with ALT noting project is under 'Escalated / Potential to Escalate' program grouping and EM is Mona Mohan. (ALT - Risk Score Trend, ALT - Executive Dashboard)",
+            "condition": "If Risk Score does not improve to Amber Low (71-85 per ALT legend) or Green (86-100) by Hypercare end (30-Oct-2026 per ART WSR), indicating sustained recovery and closure of remaining 5% defects (ALT ETA 30-Oct-2026)",
+            "consequence": "the project will remain on executive escalation watchlist post-Hypercare, requiring continued circle support (ALT notes 'additional help from circle continues to be provided' and 'AI circle is also closely involved'), consuming leadership bandwidth, and creating reputational risk for Primary EM Mona Mohan and AI & Data Science practice, potentially impacting future HCLS opportunity pursuit or client reference."
+          },
+          "category": "Executive escalation",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Achieve Risk Score improvement to Amber Low by closing remaining 5% defects and securing UAT sign-off by 30-Oct-2026.",
+          "contingencyCorrectiveAction": "If Risk Score remains Red by 30-Oct-2026, prepare executive briefing for leadership review and request extended circle support through November.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "30-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 15,
+          "riskId": "R - 015",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "ART WSR Sprint 5 scope includes 'Migrate services to GPT-5 Mini and validate functionality post-transition' (Sprint 5 planned 17-Aug to 28-Aug-2026 per ART WSR Project Timeline), and Sprint 4 scope includes 'LLM Selection based on metrics set from the dataset' (Sprint 4 planned 03-Aug to 14-Aug-2026), indicating LLM (Large Language Model) technology is being changed mid-project, with no mention of GPT-5 Mini in ART SOW Software Products section (which lists Azure OpenAI, LangGraph, Azure Cosmos DB, etc.). (ART - WSR Sprint 4 and Sprint 5 scope, ART - SOW Software Products)",
+            "condition": "If migration to GPT-5 Mini (Sprint 5 scope per ART WSR) was not completed and validated before UAT Support (01-Oct to 30-Oct-2026 per ART WSR timeline), or if GPT-5 Mini introduces behavioral changes in AI agents (Use Case 1 Form Check and Use Case 2 Agentic Chat per ART SOW) that were not fully regression-tested",
+            "consequence": "production deployment (10-Oct to 16-Oct-2026 per ART WSR) may encounter AI agent accuracy or performance issues due to LLM model differences, requiring rollback to prior LLM or emergency retraining, delaying go-live and increasing defect risk during Hypercare (19-Oct to 30-Oct-2026 per ART WSR), and creating technical debt if GPT-5 Mini migration is incomplete or partially reverted."
+          },
+          "category": "Technology change",
+          "probability": "Unlikely",
+          "impact": "Medium",
+          "rag": "Green",
+          "mitigationPreventiveAction": "Validate GPT-5 Mini migration completeness through performance benchmarking against baseline metrics by 26-Oct-2026.",
+          "contingencyCorrectiveAction": "If GPT-5 Mini performance degrades below baseline, roll back to prior LLM version and document migration as post-Hypercare enhancement.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "26-Oct-2026",
+          "status": "Open",
+          "reasoning": ""
+        }
+      ]
+    }
+  ]
+}
