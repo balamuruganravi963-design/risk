@@ -1,0 +1,139 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "12077",
+      "projectName": "Vivli - Researcher Experience Modernization & Workflow Automation",
+      "projectStatus": "At Risk",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT",
+        "ART"
+      ],
+      "sourcesNotAvailable": [],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "The original SOW effective 12 May 2026 specified a 16-week term ending 11 September 2026, but the current EMS SOW end date is 31 October 2026 and the WSR timeline shows Hyper Care ending 30 October 2026, creating a 49-day extension with no documented change request or SOW amendment (ART - SOW, EMS - Project Details, ART - WSR).",
+            "condition": "If the project completes Hyper Care by 31 October 2026 as currently planned but the original SOW commercials and payment milestones remain tied to the 11 September end date.",
+            "consequence": "The 49-day extension may result in unbilled effort, margin erosion, or contractual ambiguity regarding scope, deliverables, and payment terms for work performed beyond the original SOW term, potentially leading to billing disputes or delayed invoice approvals."
+          },
+          "category": "Contractual ambiguity",
+          "probability": "Very likely",
+          "impact": "Medium",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Execute formal SOW amendment documenting revised end date, payment milestones, and deliverables by 25 October to align commercials with current timeline.",
+          "contingencyCorrectiveAction": "Upon client rejection of SOW amendment, escalate to Srikanth Bogadapati and Rebecca Li within 24 hours to negotiate interim billing arrangement covering effort beyond 11 September.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "The 49-day gap between the original SOW end date (11 Sep) and the current SOW end date (31 Oct) represents a 43% extension of the original 16-week term, yet no formal change request, SOW amendment, or revised payment milestone structure is documented in any source. The likelihood is Very Likely because the extension is already in effect (Hyper Care is scheduled to end 30 Oct per WSR timeline). The impact is Medium because the absence of a formal CR creates contractual ambiguity that may delay billing or require retroactive negotiation."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Regression testing and extended PAT duration were added to the project scope after initiation and are not part of the original SOW, as documented in a July 2026 risk entry marked Mitigated, yet EMS EQ data shows 0 automated regression test cases executed across all six sprints from July to October 2026, and the WSR timeline includes a 15-day Regression Period from 21 September to 9 October (EMS - Risk, EMS - EQ, ART - WSR).",
+            "condition": "If the Regression Period from 21 September to 9 October, which has already passed as of 23 October, was executed manually due to the absence of automated regression test cases.",
+            "consequence": "The manual execution of regression testing may have consumed unplanned effort, extended the schedule beyond the original SOW term, and increased the risk of defect escapes into production, as evidenced by the 50 QE and 55 UAT defects identified in October 2026 UAT Support."
+          },
+          "category": "Scope creep / Test coverage gap",
+          "probability": "Very likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement automated regression test suite covering critical user journeys for Form Check and Agentic Chat by 28 October to prevent future defect leakage.",
+          "contingencyCorrectiveAction": "Upon detection of production defects post-deployment, activate emergency defect triage with AI circle support and deploy hotfix within 48 hours, escalating to client within 4 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "28-Oct-2026",
+          "status": "Open",
+          "reasoning": "The risk was marked Mitigated in July 2026, but the mitigation plan stated 'Identified part of PMR, mitigation needs to be arrived' (incomplete), and EMS EQ data confirms 0 automated regression test cases across all sprints. The likelihood is Very Likely because the Regression Period has already occurred, and the absence of automation is confirmed. The impact is High because the defect surge (50 QE plus 55 UAT defects in Oct vs. 5 plus 0 avg in Sprint 1-5) suggests significant regression leakage."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "The Quality metric in the October 2026 UAT Support EQ submission dropped to 23.8%, a 72.9% decline from the 87.5% average recorded in August 2026 Sprints 4-5, driven by a surge in defect volumes and insufficient test coverage (EMS - EQ).",
+            "condition": "If the root causes of the quality collapse—late QA automation mobilization, absence of regression automation, DevOps instability—are not fully addressed before the remaining 5% of defects are closed by the 30 October target date.",
+            "consequence": "Additional defects may surface during final UAT sign-off or post-deployment, requiring emergency fixes, delaying Go-Live beyond the planned 10-16 October window, or causing production defect leakage and client dissatisfaction."
+          },
+          "category": "Quality metric collapse",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct root cause analysis of October defect surge and implement corrective actions including enhanced code review and automated unit test coverage by 27 October.",
+          "contingencyCorrectiveAction": "Should post-UAT defects exceed 10, deploy dedicated defect resolution squad with AI circle support and extend Hyper Care by one week, communicating revised timeline to client.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "27-Oct-2026",
+          "status": "Open",
+          "reasoning": "The quality collapse is a lagging indicator of process gaps that accumulated over Sprints 1-5. The October EQ remarks state 'DevOps which extended over 6 weeks which delayed the project' and 'Velocity is not applicable as we are in UAT. Bugs are being fixed as they come,' confirming reactive defect management. The likelihood is Likely because the root causes have been partially addressed (DevOps automation recovered to 100% in Oct) but not fully resolved (0 automated regression test cases remain)."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "The project's risk score declined from 70 (Amber High) on 18 September, 25 September, and 2 October 2026 to 50 (Red) on 9 October and 16 October 2026, a 28.6% drop, with the ALT Deck classifying the project as At Risk with an R2 Red RAG level indicating High Risk: Significant deviation in scope or budget or critical resource gaps, path to recovery is unclear without intervention (ALT - Risk Score Trend, ALT - Executive Dashboard).",
+            "condition": "If the systemic issues driving the risk score deterioration—quality collapse, defect surge, DevOps instability, scope creep without formal CR—are not resolved through the planned mitigations of bug fixes by week of October 26, additional DevOps help from AI circle, and team support until sign-off.",
+            "consequence": "The project may remain in Red RAG status beyond the SOW end date of 31 October, requiring executive intervention, formal recovery planning, or client negotiations to reset expectations, timelines, and commercials, and increasing the risk of client dissatisfaction or contract termination."
+          },
+          "category": "Risk score deterioration / Systemic issues",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish weekly executive steering committee reviews through November to monitor recovery progress and validate closure of systemic issues including automation gaps and DevOps stability.",
+          "contingencyCorrectiveAction": "If risk score remains at 50 or below by 31 October, initiate formal recovery plan with Srikanth Bogadapati and communicate revised delivery roadmap to client within 72 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "31-Oct-2026",
+          "status": "Open",
+          "reasoning": "The risk score drop from 70 to 50 occurred between 2 October and 9 October, coinciding with the October 2026 UAT Support EQ submission showing quality collapse and defect surge. The ALT legend defines R2 Red as 'Path to recovery is unclear without intervention,' suggesting that the current mitigations may be insufficient. The likelihood is Possible because the ALT Slide 14 states 'Key Challenges / Blockers: None – On Track' as of 23 Oct, but the risk score remains at 50 (Red) as of 16 Oct."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "As of 23 October 2026, 50 QE defects and 55 UAT defects were identified during October 2026 UAT Support, representing a 900% increase in QE defects and the first appearance of UAT defects compared to the Sprint 1-5 average of 5 QE and 0 UAT defects, with 95% of defects now fixed and signed off but the remaining 5% still open (EMS - EQ, ALT - Executive Dashboard).",
+            "condition": "If the remaining 5% of defects are not closed by the 30 October target date as stated in the ALT Deck.",
+            "consequence": "UAT sign-off will be delayed beyond the planned Hyper Care end date of 30 October, potentially extending the project beyond the SOW term of 31 October and the current project end date of 18 December, and increasing the risk of client escalation or contractual penalties."
+          },
+          "category": "Defect backlog / Milestone delay",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Prioritize remaining 5% defects for closure by 30 October with daily triage and additional team support from AI circle to meet UAT sign-off deadline.",
+          "contingencyCorrectiveAction": "Once 30 October deadline is breached, escalate to Rebecca Li and David Ochi immediately, propose revised UAT sign-off date within 48 hours, and secure client approval for extended Hyper Care.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "30-Oct-2026",
+          "status": "Open",
+          "reasoning": "The ALT Slide 4 explicitly states 'Any delay would lead to delay in UAT signoff (overdue),' indicating that the 30 October target is already under pressure. The ALT date is 23 Oct, leaving only 7 days to close the remaining 5% of defects, and the ALT next steps state 'Continue to work on Bug fixes and Testing for both the streams. Due by week of Oct 26th,' which is only 3 days after the ALT date. The impact is High because UAT sign-off is a contractual milestone and a prerequisite for Go-Live."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The EMS project end date is 18 December 2026, which is 48 days after the EMS SOW end date of 31 October 2026, but no milestones, phases, or activities are defined in EMS for the period between 31 October and 18 December, and the WSR timeline shows Hyper Care ending 30 October with no subsequent milestones (EMS - Project Details, ART - WSR).",
+            "condition": "If the project requires additional work, support, or warranty activities between the SOW end date of 31 October and the project end date of 18 December.",
+            "consequence": "The 48-day gap may result in unplanned effort, unclear scope, or billing disputes if the client expects continued support or if defects surface post-deployment, and the absence of defined milestones prevents proactive planning and resource allocation."
+          },
+          "category": "Schedule gap / Milestone ambiguity",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Define post-SOW support scope, milestones, and resource allocation for November-December period by 28 October and secure client sign-off on revised project plan.",
+          "contingencyCorrectiveAction": "If post-deployment defects or support requests arise after 31 October, engage backup resource pool and communicate scope change request to client within 24 hours for approval.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "28-Oct-2026",
+          "status": "Open",
+          "reasoning": "The 48-day gap between SOW end (31 Oct) and project end (18 Dec) is a structural issue that creates ambiguity about the project's post-SOW activities. This gap may be intended for warranty support, defect fixes, or knowledge transfer, but no milestones or activities are documented. The likelihood is Possible because the gap exists in the EMS data, but it may be a data entry issue rather than a real schedule gap. The impact is Medium because the gap creates ambiguity that may lead to billing disputes or unplanned effort."
+        }
+      ]
+    }
+  ]
+}
