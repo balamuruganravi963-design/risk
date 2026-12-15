@@ -1,0 +1,319 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "12077",
+      "projectName": "Vivli - Researcher Experience Modernization & Workflow Automation",
+      "projectStatus": "At Risk",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT",
+        "ART"
+      ],
+      "sourcesNotAvailable": [],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Sprint 1 delivery slipped by 7 days (baseline end: Jul 3, 2026; actual end: Jul 10, 2026) due to broader scope and client cloud environment dependencies, compressing the customer validation window. (EMS - Risk-851; ART - SOW Milestone)",
+            "condition": "If the compressed validation window reduces feedback incorporation time for subsequent sprints,",
+            "consequence": "then UAT defect detection may be delayed, increasing the risk of late-stage quality issues and further schedule pressure on the Oct 31, 2026 SOW end date."
+          },
+          "category": "Milestone slippage",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish bi-weekly validation checkpoints with client stakeholders during each sprint to accelerate feedback cycles and prevent validation backlog.",
+          "contingencyCorrectiveAction": "If validation delays exceed 3 business days, escalate to the Client Service Manager and activate parallel review tracks with backup reviewers.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "Sprint 1 slip is resolved (EMS - Risk-851), but the 7-day delay compressed validation time, potentially contributing to the Oct UAT defect surge (105 defects). Subsequent sprints (2-5) recovered schedule adherence, but the UAT Support phase (Oct 1-30) consumed 29 days for defect resolution, leaving minimal buffer before SOW end (Oct 31). Likelihood is Possible (historical event with ongoing downstream effect); Impact is Medium (noticeable schedule pressure but recoverable if defects close by Oct 30)."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "Regression testing and extended PAT duration were added after project initiation but are not part of the original SOW, creating potential scope creep and contractual ambiguity. The EMS shows 0 automated regression test cases across all sprints, and regression testing is client-only (no Ascender-led regression capability). (EMS - Risk-852; EMS - EQ; EMS - Resource)",
+            "condition": "If the post-SOW regression scope remains unmet or client-dependent without formal change control,",
+            "consequence": "then unplanned effort may accumulate, margin may erode, and regression coverage gaps may manifest as late-stage defects, impacting UAT sign-off and deployment readiness."
+          },
+          "category": "Scope creep",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Initiate formal change request process for regression scope, document effort estimates, and secure client sign-off on revised SOW by mid-November.",
+          "contingencyCorrectiveAction": "If client rejects change request, implement lightweight regression suite using existing automation tools and allocate 20% sprint capacity for regression coverage.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "Risk-852 is marked Mitigated, but the mitigation plan is vague ('mitigation needs to be arrived'). The absence of Ascender-led regression testing (0 automated regression tests, client-only ownership per EMS - Resource) and the Oct UAT defect surge (55 UAT defects) suggest regression gaps persist. Likelihood is Likely (scope added post-SOW, no formal change control documented, regression capability gap confirmed); Impact is Medium (contractual ambiguity and unplanned effort, but no material financial or schedule breach yet)."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "DevOps automation regressed from 75% (Sprint 1-3) to 25% (Sprint 4-5), losing Continuous Integration and Continuous Testing capabilities. A 6-week DevOps delay occurred (per EMS - EQ Oct comment), delaying pre-UAT validation. (EMS - EQ)",
+            "condition": "If DevOps maturity instability recurs or the Oct recovery (100% automation) is not sustained,",
+            "consequence": "then automated testing coverage may degrade again, increasing defect leakage risk and delaying future releases or production deployment."
+          },
+          "category": "DevOps maturity regression",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct weekly DevOps health checks with CI/CD pipeline monitoring and enforce mandatory code review gates to sustain 100% automation maturity.",
+          "contingencyCorrectiveAction": "If DevOps automation drops below 75%, engage AI circle backup resources within 48 hours and implement manual smoke testing as interim control.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "08-Nov-2026",
+          "status": "Open",
+          "reasoning": "DevOps automation recovered to 100% in Oct (EMS - EQ), but the Sprint 4-5 regression (75% to 25%) and 6-week delay demonstrate instability. The Oct recovery came too late to prevent the UAT defect surge (50 QE + 55 UAT defects). Likelihood is Possible (historical regression, recovery achieved but sustainability uncertain); Impact is High (DevOps instability directly contributed to quality collapse and defect surge, with potential to delay production deployment if recurrence occurs)."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Engineering Quotient (EQ) declined from Amber (66-69.6%) in Jul-Aug 2026 to Red (55%) in Oct 2026, driven by a quality score collapse from 87.5% to 23.8%. QE defects surged from 5 (Sprint 5) to 50 (Oct UAT Support), and 55 UAT defects emerged in Oct. (EMS - EQ)",
+            "condition": "If the remaining 5% of defects (per ALT - Executive Risk Dashboard, Slide 4) are not closed by Oct 30, 2026,",
+            "consequence": "then UAT sign-off will be delayed beyond the Oct 31 SOW end date, impacting production deployment readiness and potentially triggering contractual penalties or client escalation."
+          },
+          "category": "Defect leakage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement daily defect triage with prioritized closure plan, allocate dedicated resources for critical/high severity defects, and track closure daily until Oct 30.",
+          "contingencyCorrectiveAction": "Upon breach of Oct 30 deadline, activate emergency defect resolution team, escalate to Delivery Manager and Client Service Manager within 24 hours, and negotiate 5-day extension.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "30-Oct-2026",
+          "status": "Open",
+          "reasoning": "The EQ drop to Red (55%) and quality collapse (23.8%) are confirmed by EMS - EQ. ALT reports 95% of defects fixed and signed off, with remaining 5% expected to close by Oct 30 (ALT - Executive Risk Dashboard, Slide 4). The Oct 30 target is 1 day before SOW end (Oct 31), leaving no buffer. Likelihood is Likely (defect closure is in progress but tight timeline, and ALT notes 'any delay would lead to delay in UAT sign-off (overdue)'); Impact is High (UAT sign-off delay would breach SOW end date and delay production deployment)."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "The team tested with synthetic data instead of historical data provided by the client, raising client concerns about test coverage adequacy. This issue is marked Mitigated in ALT (ALT - Project Detail, Slide 14), but the Oct UAT defect surge (55 UAT defects) suggests validation gaps persisted. (ALT - Project Detail, Slide 14; EMS - EQ)",
+            "condition": "If synthetic data testing masked edge cases or data quality issues that only surface with production-like historical data,",
+            "consequence": "then additional defects may emerge during final UAT or post-deployment, requiring rework and delaying production sign-off or triggering post-go-live support escalations."
+          },
+          "category": "Test coverage gap",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Execute full regression test cycle with client-provided historical data by Nov 10 and validate all edge cases identified in UAT defect log.",
+          "contingencyCorrectiveAction": "If historical data testing reveals additional defects, allocate 2-week buffer for defect resolution and communicate revised go-live date to client by Nov 15.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "10-Nov-2026",
+          "status": "Open",
+          "reasoning": "ALT marks the synthetic data testing issue as Mitigated (ALT - Project Detail, Slide 14), but the Oct UAT defect surge (55 UAT defects, EMS - EQ) suggests test coverage gaps remained. The client's concern about historical data testing indicates potential edge case or data quality issues not caught in earlier testing. Likelihood is Possible (issue marked mitigated, but UAT defects suggest incomplete resolution); Impact is Medium (additional defects may delay UAT sign-off or require post-deployment fixes, but no evidence of critical production risk yet)."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "UAT sign-off is overdue as of Oct 23, 2026 (per ALT - Executive Risk Dashboard, Slide 4). The SOW end date is Oct 31, 2026, and the UAT Support phase (Oct 1-30) consumed 29 days for defect resolution, leaving a 1-day buffer. Post-UAT milestones (Production Deployment, Training, Hypercare) are not recorded in EMS, creating schedule visibility gaps. (ALT - Executive Risk Dashboard, Slide 4; EMS - Milestone; ART - SOW)",
+            "condition": "If UAT sign-off is not obtained by Oct 30, 2026, or if post-UAT milestones (Production Deployment, Training, Hypercare) are delayed,",
+            "consequence": "then the project may breach the Oct 31 SOW end date, requiring a contract extension, delaying production go-live, and potentially incurring client dissatisfaction or contractual penalties."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Secure UAT sign-off by Oct 30 through daily client touchpoints, finalize post-UAT milestone schedule by Nov 5, and communicate revised timeline to stakeholders.",
+          "contingencyCorrectiveAction": "Upon UAT sign-off delay beyond Oct 30, escalate to Client Escalation Point and Ascendion Escalation Point within 12 hours, negotiate 10-day SOW extension, and activate fast-track deployment plan.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "30-Oct-2026",
+          "status": "Open",
+          "reasoning": "ALT confirms UAT sign-off is overdue as of Oct 23 (ALT - Executive Risk Dashboard, Slide 4), and the remaining 5% defects are targeted for closure by Oct 30 (1 day before SOW end). The EMS does not record post-UAT milestones (Production Deployment, Training, Hypercare), preventing schedule risk assessment. The ART - SOW shows Deployment (Week 14, Aug 24-30) and Hypercare (Weeks 15-16, Aug 31 - Sep 11) were baseline milestones, but no actual dates are recorded. Likelihood is Likely (UAT sign-off already overdue, tight defect closure timeline, no buffer); Impact is High (SOW end date breach, production deployment delay, potential contractual penalties)."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "RAG status is not specified across all dimensions (Overall, Scope, Cost, Timeline, Quality, Talent, CSAT) in the EMS, despite the EQ deterioration from Amber (66%) to Red (55%) and the quality collapse (87.5% to 23.8%). The Go-Green Plan entry is 'Code Fixes' with no ETAs, ownership, or measurable success criteria. (EMS - RAG)",
+            "condition": "If RAG status and a detailed Go-Green Plan with ETAs and owners are not established,",
+            "consequence": "then proactive risk escalation and corrective action tracking will be severely constrained, undermining governance rigor and preventing timely intervention to address quality and schedule risks."
+          },
+          "category": "Governance gap",
+          "probability": "Very Likely",
+          "impact": "Medium",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish RAG status across all dimensions by Nov 1, define Go-Green Plan with specific actions, owners, and ETAs by Nov 5, and report weekly.",
+          "contingencyCorrectiveAction": "Once RAG gap persists beyond Nov 5, escalate to Delivery Manager and Program Management Office, mandate weekly governance reviews, and assign dedicated PMO resource for tracking.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "05-Nov-2026",
+          "status": "Open",
+          "reasoning": "The absence of RAG status across all dimensions (EMS - RAG) is a confirmed data gap, and the Go-Green Plan ('Code Fixes') is non-specific. The EQ drop to Red (55%) and quality collapse (23.8%) should trigger Red quality RAG, but no status is recorded. Likelihood is Very Likely (RAG gap is already occurring, no evidence of corrective action); Impact is Medium (governance gap prevents proactive risk management but does not directly cause delivery failure; however, it amplifies other risks by delaying intervention)."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "No finance data (planned cost, actual cost, variance, margin, billing, forecast) is available in the EMS. The SOW is fixed-price ($242,000 for 16 weeks, May 25 - Sep 11, 2026) with milestone-based billing, but no invoiced, paid, or pending amounts are recorded. The Sprint 1 slippage, 6-week DevOps delay, and 29-day UAT Support phase suggest potential unplanned effort and margin pressure. (EMS - Finance; ART - SOW)",
+            "condition": "If unplanned effort from Sprint 1 slippage, DevOps delays, and extended UAT defect resolution is not tracked or billed,",
+            "consequence": "then margin erosion may occur, and the fixed-price contract may result in financial loss if additional effort exceeds the $242,000 contract value."
+          },
+          "category": "Margin erosion",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct margin review by Nov 8, quantify unplanned effort, and initiate change request for out-of-scope work if margin erosion exceeds 10%.",
+          "contingencyCorrectiveAction": "If margin erosion exceeds 15%, escalate to Finance and Delivery Manager, freeze non-critical scope, and negotiate cost recovery with client by Nov 20.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "08-Nov-2026",
+          "status": "Open",
+          "reasoning": "The absence of finance data in EMS prevents margin assessment, but the Sprint 1 slip (7 days), 6-week DevOps delay (EMS - EQ Oct comment), and 29-day UAT Support phase (vs. 11-day standard sprint) suggest unplanned effort. The fixed-price SOW ($242,000, ART - SOW) limits revenue upside, so unplanned effort directly impacts margin. Likelihood is Possible (unplanned effort is evident, but no data confirms margin erosion); Impact is Medium (potential financial loss, but no evidence of material breach or penalty yet)."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "The EMS resource data reports 0 Ascenders for both teams (AI Form Validation & Agentic Chat, Vivli Development Team), but the EQ data shows revised Ascender counts ranging from 4.16 (Oct UAT Support) to 7.0 (Sprint 2-5), indicating a 7-person underreporting. Regression testing is client-only (no Ascender-led regression capability), and functional testing is shared (Client + Ascender). (EMS - Resource; EMS - EQ)",
+            "condition": "If resource planning accuracy is compromised by the Ascender headcount discrepancy, or if the absence of Ascender-led regression testing persists,",
+            "consequence": "then resource allocation may be misaligned, regression coverage gaps may widen, and quality accountability may be diffused, increasing the risk of late-stage defects and schedule delays."
+          },
+          "category": "Resource planning gap",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Reconcile Ascender headcount by Nov 1, assign dedicated regression testing resource by Nov 10, and define clear quality accountability matrix with client by Nov 15.",
+          "contingencyCorrectiveAction": "If regression resource is unavailable, engage AI circle contractor for 4-week assignment and implement automated regression suite using existing tools by Nov 20.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "The 7-person Ascender headcount discrepancy (0 reported vs. 4-7 revised, EMS - Resource vs. EMS - EQ) is a confirmed data quality issue. The absence of Ascender-led regression testing (client-only, EMS - Resource) is a capability gap that contributed to the Oct UAT defect surge (55 UAT defects, EMS - EQ). Likelihood is Possible (resource gap is evident, but no immediate staffing crisis or attrition reported); Impact is Medium (resource misalignment and regression gap increase defect risk, but no evidence of critical resource shortage yet)."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "No SLA or KPI data is available in the EMS. The SOW Governance section mentions 'Define and measure delivery KPIs' as part of Weekly Project Status Review, but no specific SLAs, KPIs, targets, or actuals are provided. The absence of SLA/KPI tracking prevents performance benchmarking and early warning signals for SLA breaches or KPI degradation. (EMS - SLA; EMS - KPI; ART - SOW - Governance)",
+            "condition": "If SLA and KPI metrics are not established and tracked,",
+            "consequence": "then performance accountability will be weakened, SLA breaches may go undetected, and quantitative evidence for corrective action or escalation will be unavailable, undermining delivery quality and client satisfaction."
+          },
+          "category": "Governance gap",
+          "probability": "Very Likely",
+          "impact": "Medium",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Define SLA and KPI metrics by Nov 5, establish baseline targets with client agreement, and implement weekly tracking dashboard by Nov 12.",
+          "contingencyCorrectiveAction": "Once SLA/KPI gap persists beyond Nov 12, escalate to Program Management Office, mandate monthly performance reviews, and assign PMO resource for metric governance.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "12-Nov-2026",
+          "status": "Open",
+          "reasoning": "The absence of SLA and KPI data in EMS is a confirmed gap (EMS - SLA; EMS - KPI). The SOW mentions KPI definition (ART - SOW - Governance), but no KPIs are recorded. The EQ quality score drop (87.5% to 23.8%) and defect surge (5 to 105) would typically trigger SLA breach alerts, but the absence of SLA data prevents this linkage. Likelihood is Very Likely (SLA/KPI gap is already occurring, no evidence of corrective action); Impact is Medium (governance gap prevents performance benchmarking and early warning, but does not directly cause delivery failure)."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The ALT Risk Score declined from 70 (Amber High, A1) on Oct 2 and Oct 9, 2026, to 50 (Red, R2) on Oct 16, 2026, representing a net deterioration of 20 points over 14 days. The R2 Red classification indicates 'High Risk: Significant deviation in scope/budget or critical resource gaps. Path to recovery is unclear without intervention.' The project is on the Escalated / Potential to Escalate watchlist as of Oct 23, 2026. (ALT - Risk Score Trend, Slide 16; ALT - Executive Risk Dashboard, Slide 4)",
+            "condition": "If the Risk Score remains at R2 Red (50) or deteriorates further without a clear recovery plan,",
+            "consequence": "then the project may require C-suite intervention, client escalation may intensify, and the path to UAT sign-off and production deployment may become unclear, risking project stall or formal client complaint."
+          },
+          "category": "Escalation",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Develop comprehensive recovery plan with milestone-specific actions by Nov 1, present to client and leadership by Nov 3, and track weekly progress against recovery targets.",
+          "contingencyCorrectiveAction": "Upon Risk Score deterioration below 50 or client escalation, activate C-suite engagement within 24 hours, convene emergency steering committee, and deploy senior leadership to client site.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "03-Nov-2026",
+          "status": "Open",
+          "reasoning": "The ALT Risk Score drop from 70 to 50 over 14 days (Oct 2-16) is a rapid deterioration, and the R2 Red classification confirms high risk (ALT - Risk Score Trend, Slide 16). The project is on the Escalated / Potential to Escalate watchlist (ALT - Executive Risk Dashboard, Slide 4), and UAT sign-off is overdue (ALT - Executive Risk Dashboard, Slide 4). Likelihood is Likely (Risk Score already at R2 Red, no recovery plan documented, UAT sign-off overdue); Impact is High (R2 Red definition includes 'path to recovery is unclear without intervention,' and further deterioration could trigger C-suite intervention or formal client complaint)."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R - 012",
+          "subjectArea": "Customer and Relationship",
+          "riskDescription": {
+            "context": "Client escalation occurred due to ongoing delays in delivery, specifically related to DevOps not setting up Azure Portal as per client direction, causing significant delay in client testing. The escalation is marked Mitigated (DevOps) in ALT (ALT - Project Detail, Slide 14), but the UAT sign-off is overdue as of Oct 23, 2026 (ALT - Executive Risk Dashboard, Slide 4). (ALT - Project Detail, Slide 14; ALT - Executive Risk Dashboard, Slide 4)",
+            "condition": "If UAT sign-off delays persist beyond Oct 30, 2026, or if additional delivery delays occur,",
+            "consequence": "then client escalation may recur, client satisfaction (CSAT) may decline, and the client relationship may be strained, potentially impacting future engagement renewals or references."
+          },
+          "category": "Escalation",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct weekly client satisfaction check-ins, provide transparent status updates on defect closure progress, and secure UAT sign-off by Oct 30 to rebuild trust.",
+          "contingencyCorrectiveAction": "If client escalation recurs, engage Client Service Manager and Ascendion Escalation Point within 12 hours, offer on-site support, and present recovery roadmap with executive sponsorship.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "30-Oct-2026",
+          "status": "Open",
+          "reasoning": "The client escalation related to DevOps delays is marked Mitigated (ALT - Project Detail, Slide 14), and the DevOps issue is resolved (new resource joined, Azure portal/pipeline setup fully resolved, ALT - Project Detail, Slide 14). However, UAT sign-off is overdue (ALT - Executive Risk Dashboard, Slide 4), and the remaining 5% defects are targeted for closure by Oct 30 (1 day before SOW end). Likelihood is Possible (escalation is mitigated, but UAT delay risk remains); Impact is Medium (client relationship strain and CSAT decline, but no evidence of formal complaint or contract termination risk yet)."
+        },
+        {
+          "sNo": 13,
+          "riskId": "R - 013",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Functional test automation is low (150 automated vs. 80 manual test cases in Oct UAT Support), and regression test automation is 0 across all sprints. The automation score is volatile (54.6% to 37.5% to 44.4% to 32.5% to 32.5% to 59.6%), and manual functional test cases remain high (30-430 across sprints). (EMS - EQ)",
+            "condition": "If functional and regression test automation coverage is not increased,",
+            "consequence": "then manual testing effort will remain high, test cycle times will be longer, and defect detection may be delayed, increasing the risk of late-stage quality issues and schedule pressure in future releases or production support."
+          },
+          "category": "Automation maturity gap",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement automated regression suite covering 80% of critical test cases by Nov 20, leverage Playwright and Claude-based test generation, and reduce manual test dependency.",
+          "contingencyCorrectiveAction": "If automation target is not met, allocate additional QA resource for manual regression testing and extend test cycle by 1 week with client notification.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "20-Nov-2026",
+          "status": "Open",
+          "reasoning": "The low functional test automation (150 automated vs. 80 manual in Oct, EMS - EQ) and 0 regression test automation (EMS - EQ) are confirmed gaps. The volatile automation score (32.5% to 59.6%, EMS - EQ) suggests inconsistent automation adoption. The high manual functional test case count (30-430 across sprints, EMS - EQ) indicates manual testing dependency. Likelihood is Likely (automation gap is persistent across sprints, no evidence of systematic improvement); Impact is Medium (manual testing increases cycle time and defect detection delay, but no evidence of critical quality failure yet)."
+        },
+        {
+          "sNo": 14,
+          "riskId": "R - 014",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "No observations, assumptions, or dependencies are recorded in the EMS. The ART - SOW lists 12 client dependencies (e.g., provide sample DRFs by Week 2, provide FAQ knowledge base by Week 2, provision user accounts, notify of planned outages), but none are tracked in the EMS. The absence of dependency tracking prevents dependency-risk linkage analysis. (EMS - Observation, Assumption, Dependency; ART - SOW - Client Responsibilities)",
+            "condition": "If client dependencies (e.g., historical data provision, environment access, domain expert availability) are not tracked and monitored,",
+            "consequence": "then dependency delays may go undetected, impacting development and testing timelines, and the project may lack evidence to attribute schedule slippage to client-side blockers."
+          },
+          "category": "Dependency tracking gap",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish dependency tracking log by Nov 1, assign owners for each client dependency, and review status weekly in project status meetings.",
+          "contingencyCorrectiveAction": "If client dependency delays exceed 5 business days, escalate to Client Service Manager, document impact on project timeline, and negotiate revised milestone dates.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The absence of observations, assumptions, and dependencies in EMS is a confirmed gap (EMS - Observation, Assumption, Dependency). The ART - SOW lists 12 client dependencies (ART - SOW - Client Responsibilities), but none are tracked in EMS. The Sprint 1 slip was attributed to 'client cloud environment dependencies' (EMS - Risk-851), but no dependency tracking data exists to monitor this. Likelihood is Possible (dependency gap is evident, but no immediate dependency-driven delay reported beyond Sprint 1); Impact is Medium (dependency tracking gap prevents proactive risk management and attribution of delays, but no evidence of critical dependency blocker yet)."
+        },
+        {
+          "sNo": 15,
+          "riskId": "R - 015",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "The Code Quality Index is 0.0 across all sprints (Sprint 1-5, Oct UAT Support), indicating either missing data or a non-functional metric. Code reuse is minimal (0-30%), and the PR/MR closure time increased from 1 hour (Sprint 1-5) to 4 hours (Oct UAT Support). Review effectiveness spiked dramatically in Sprint 5 (2,890) and Oct (533.33), likely due to batch reviews or defect-driven code changes. (EMS - EQ)",
+            "condition": "If the Code Quality Index remains non-functional or if code quality issues persist,",
+            "consequence": "then code maintainability and technical debt may accumulate, increasing the risk of defect recurrence, longer defect resolution times, and higher post-deployment support effort."
+          },
+          "category": "Code quality gap",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Activate Code Quality Index tracking by Nov 8, enforce code review standards with 2-hour PR closure SLA, and conduct technical debt assessment by Nov 15.",
+          "contingencyCorrectiveAction": "If Code Quality Index reveals critical technical debt, allocate 1-week refactoring sprint and defer non-critical features to post-deployment backlog with client agreement.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "The Code Quality Index of 0.0 across all sprints (EMS - EQ) is a confirmed data gap or non-functional metric. The low code reuse (0-30%, EMS - EQ) and increased PR/MR closure time (1 hour to 4 hours, EMS - EQ) suggest code quality or review rigor issues. The review effectiveness spike in Sprint 5 (2,890) and Oct (533.33) may indicate batch reviews or defect-driven rework. Likelihood is Possible (code quality gap is evident, but no direct evidence of critical code quality failure); Impact is Medium (code quality issues increase technical debt and defect recurrence risk, but no evidence of production-critical code failure yet)."
+        }
+      ]
+    }
+  ]
+}
