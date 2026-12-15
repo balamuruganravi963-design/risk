@@ -1,0 +1,319 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "12077",
+      "projectName": "Vivli - Researcher Experience Modernization & Workflow Automation",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ART",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Sprint 1 development actual end date was July 10, 2026, seven days beyond the baseline end of July 3, 2026, due to broader scope and client cloud environment dependencies (ART - WSR - Project Timeline). The slip reduced the customer validation window and compressed the buffer available for subsequent sprint planning.",
+            "condition": "If the client cloud environment dependency that caused the Sprint 1 slip is not formally resolved before downstream milestones begin, similar access or environment delays may recur in later phases such as PAT or deployment.",
+            "consequence": "Recurring environment-related delays could push the PAT start date beyond August 31, 2026, further compressing the regression and deployment window and risking the October go-live target."
+          },
+          "category": "Milestone slippage",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish weekly cloud environment access reviews with client infrastructure team to validate readiness before each deployment phase.",
+          "contingencyCorrectiveAction": "If environment access is blocked within 48 hours of a planned deployment gate, escalate to client service manager and activate alternate sandbox environment.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "15-Aug-2026",
+          "status": "Open",
+          "reasoning": "The Sprint 1 slip is a single confirmed instance with no documented root-cause resolution in the mitigation plan; ALT confirms ongoing delivery delays and DevOps environment issues in October, suggesting the environment dependency pattern persisted, but the slip itself was absorbed and later sprints completed on schedule, limiting current likelihood."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Automated functional test cases were zero in Sprints 2, 4, and 5 (July 6 – August 28, 2026), with only 9 automated functional test cases in Sprint 3, despite manual functional test cases growing from 183 (Sprint 2) to 430 (Sprint 5) (EMS - EQ). The team relied on manual validation for an increasing volume of form validation rules across these sprints.",
+            "condition": "If functional test automation coverage remains insufficient when integrated UAT and regression testing begin, defects introduced across multiple sprints will not be caught by automated checks.",
+            "consequence": "Defect leakage into UAT and regression phases may increase the volume of post-integration defects, delaying UAT sign-off and extending the defect resolution cycle beyond the October 30 target."
+          },
+          "category": "Defect leakage",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement automated functional test coverage for all form validation rules using Playwright framework before regression testing begins.",
+          "contingencyCorrectiveAction": "Upon detection of UAT defect count exceeding 50, activate dedicated defect triage team and escalate critical defects to client within 24 hours with daily status updates.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "20-Sep-2026",
+          "status": "In Progress",
+          "reasoning": "The consequence has already partially materialised: 55 UAT defects and 50 QE defects were identified in October UAT Support (EMS - EQ; ALT - Project Detail), directly traceable to the functional test automation gap across Sprints 2–5; the risk now bears on whether the remaining 5% open defects and any regression-phase defects can be closed before the October 30 deadline."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "Regression testing and extended PAT duration were added to the project after initiation but are not included in the original SOW, which covers a fixed fee of $242,000 for 16 weeks ending September 11, 2026 (EMS - Risk; ART - SOW - Charges). The mitigation plan recorded in EMS states only that the item was identified in a PMR with no specific contractual resolution documented.",
+            "condition": "If the out-of-SOW regression testing and extended PAT activities are executed without a formal SOW amendment or change request, Ascendion will absorb the associated effort under the fixed-bid contract.",
+            "consequence": "Unplanned effort for regression and extended PAT could erode project margin on the fixed-bid engagement, reducing the profitability of the remaining $60,500 in uninvoiced milestones."
+          },
+          "category": "Scope creep",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Secure formal SOW amendment documenting regression testing and extended PAT scope with client sign-off before September regression period begins.",
+          "contingencyCorrectiveAction": "If SOW amendment is not signed by September 1, redirect regression testing to client-owned resources and limit Ascendion scope to defect fixes only.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "25-Aug-2026",
+          "status": "Open",
+          "reasoning": "The scope addition is confirmed across EMS and ART sources with no documented change request or SOW amendment; the regression period (September 21 – October 9) and extended PAT appear in the WSR timeline but not in the original SOW, and no contractual resolution is evidenced in any source (EMS - Risk; ART - WSR - Project Timeline)."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "As of August 13, 2026, four high-severity client-side dependencies remained open: refinement of chat-based escalation requirements (identified August 10), confirmation of Azure monitoring and escalation email failure alert process (identified July 29), provisioning of a dedicated automation testing environment (identified July 29), and Guru Card fit assessment in Agentic Chat (identified August 1) (ART - WSR - Project Open Items, Dependencies). None had a confirmed resolution date.",
+            "condition": "If any of these client-owned dependencies remain unresolved when Sprint 5 development and PAT activities begin, the dependent features cannot be completed or validated on schedule.",
+            "consequence": "Unresolved client dependencies could delay Sprint 5 completion and the integrated user demo planned for August 28, 2026, pushing the PAT start date and compressing the regression and deployment window."
+          },
+          "category": "Dependency risk",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct weekly dependency closure reviews with client stakeholders and document resolution ETAs for all four open dependencies before Sprint 5 starts.",
+          "contingencyCorrectiveAction": "If client dependencies remain unresolved by August 20, descope dependent features from Sprint 5 and defer to post-deployment enhancement phase with client agreement.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "16-Aug-2026",
+          "status": "Open",
+          "reasoning": "All four dependencies were high-severity and open with no ETAs as of August 13; the ALT deck (October 23) confirms ongoing delivery delays and UAT sign-off overdue, suggesting at least some dependencies were not resolved in time to prevent schedule impact (ART - WSR - Project Open Items, Dependencies; ALT - Project Detail)."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "DevOps process automation dropped from 75% in Sprints 1–3 to 25% in Sprints 4–5 (August 3–28, 2026), with only Continuous Deployment retained and Continuous Integration and Continuous Testing lost, due to an extended DevOps setup that lasted over six weeks (EMS - EQ). The overall automation score fell from 54.6% to 32.5% across the same period.",
+            "condition": "If the DevOps pipeline is not fully stabilised and CI/CT restored before regression testing and deployment activities begin, automated quality gates will not be active during the most critical validation phases.",
+            "consequence": "Absence of CI and CT automation during regression and deployment could allow defects to pass undetected into production, increasing post-deployment defect risk and potentially delaying go-live sign-off."
+          },
+          "category": "Overdue mitigation",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Restore Continuous Integration and Continuous Testing in Azure DevOps pipeline with automated quality gate validation before regression period starts.",
+          "contingencyCorrectiveAction": "If CI/CT restoration is not complete by September 15, implement manual code review checkpoints at each deployment stage and notify client of increased validation time.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "10-Sep-2026",
+          "status": "In Progress",
+          "reasoning": "The DevOps automation drop is confirmed in EMS EQ data for Sprints 4–5; ALT confirms the DevOps Azure Portal setup failure caused UAT testing delays and required a new resource to resolve, indicating the pipeline instability had direct schedule and quality consequences (EMS - EQ; ALT - Project Detail)."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "The WSR project timeline dated August 13, 2026, shows Hypercare ending October 30, 2026, which is 49 days beyond the SOW baseline end date of September 11, 2026 (ART - WSR - Project Timeline; ART - SOW - Commencement Date and Term). No change request, SOW amendment, or client approval for this extension is documented in any of the three sources.",
+            "condition": "If the 49-day schedule extension is not formalised through a SOW amendment or change order before the original SOW end date, Ascendion will be delivering services beyond the contractual term without documented client commitment.",
+            "consequence": "Delivering services beyond the SOW term without a formal amendment may create contractual ambiguity over payment obligations for the UAT sign-off, deployment, and Hypercare milestones totalling $60,500."
+          },
+          "category": "Scope creep",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Secure formal SOW amendment documenting revised end date of October 30, 2026, with client executive sign-off before September 11 baseline end date.",
+          "contingencyCorrectiveAction": "Upon reaching September 11 without signed amendment, halt all non-critical work and escalate to Ascendion senior leadership and client executive sponsor within 24 hours to resolve contractual status.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "05-Sep-2026",
+          "status": "Open",
+          "reasoning": "The 49-day extension is confirmed by comparing the SOW baseline (ART - SOW) with the WSR timeline (ART - WSR); no amendment is evidenced in any source, and the ALT deck (October 23) shows the project still active with an end date of October 31, 2026, without referencing a formal extension document, creating material contractual and payment risk on $60,500 in remaining milestones."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Sprint 5 scope includes migrating both Form Check and Agentic Chat services from the current LLM to GPT-5 Mini and validating functionality post-transition, with completion targeted for August 28, 2026 (ART - WSR - Sprint Plan Overview). No validation plan, rollback procedure, or performance baseline for GPT-5 Mini is documented in the sources.",
+            "condition": "If GPT-5 Mini behaves differently from the current model on production-representative data, functional regressions may be introduced into both streams during the migration.",
+            "consequence": "Undetected functional regressions from the model migration could increase the UAT defect count and delay UAT sign-off, adding to the existing defect backlog and extending the October 30 closure target."
+          },
+          "category": "Integration complexity",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct parallel validation of GPT-5 Mini against current model using client-provided historical data before migration to production environment.",
+          "contingencyCorrectiveAction": "If GPT-5 Mini introduces functional regressions detected during validation, roll back to current model and defer migration to post-deployment phase with client approval.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "23-Aug-2026",
+          "status": "Open",
+          "reasoning": "Model migrations carry inherent output variability risk, particularly for AI form validation and chat use cases where response quality is business-critical; no validation plan or rollback is documented, and the migration was planned during the same sprint as other high-priority items, reducing available validation time (ART - WSR - Sprint Plan Overview)."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "Sprint 5 scope includes completing MSAL/RBAC implementation to strengthen authentication and role-based access control, with completion targeted for August 28, 2026 (ART - WSR - Sprint Plan Overview). The SOW Annex A requires Ascendion resources to complete Vivli security training before receiving access, and the client platform handles clinical research data subject to data governance requirements (ART - SOW - Client Responsibilities/Dependencies; ART - SOW - Annex A).",
+            "condition": "If MSAL/RBAC implementation is not completed and validated before deployment to production, the application will go live with incomplete authentication and access control controls.",
+            "consequence": "Deploying without completed MSAL/RBAC could expose the platform to unauthorised access, creating a compliance and security risk that may require post-deployment remediation and could delay client acceptance of the production release."
+          },
+          "category": "Overdue mitigation",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Complete MSAL/RBAC implementation with security validation and client sign-off before production deployment gate on October 10.",
+          "contingencyCorrectiveAction": "If MSAL/RBAC validation fails during deployment gate review, defer production go-live and implement temporary role restrictions until full MSAL/RBAC is validated and signed off.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "30-Sep-2026",
+          "status": "Open",
+          "reasoning": "MSAL/RBAC was still pending as of August 13 with no completion confirmation in later sources; the ALT deck (October 23) does not reference MSAL/RBAC as resolved, and the security training requirement in the SOW underscores the client's sensitivity to access control on a clinical research data platform (ART - WSR - Sprint Plan Overview; ART - SOW - Annex A)."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Sprint 5 scope includes obtaining DevOps Infrastructure-as-Code sign-off for both Form Check and Agentic Chat services, with completion targeted for August 28, 2026 (ART - WSR - Sprint Plan Overview). The ALT deck (October 23) confirms the DevOps Azure Portal was not set up per client direction, causing UAT testing delays, and that a new resource was required to resolve the issue (ALT - Project Detail).",
+            "condition": "If DevOps IaC sign-off is not obtained before the regression period and production deployment window, the deployment pipeline will not have client-approved infrastructure configuration.",
+            "consequence": "Absence of IaC sign-off could block production deployment approval, delaying the go-live date beyond October 16, 2026, and deferring the $12,100 deployment payment milestone."
+          },
+          "category": "Dependency risk",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Obtain DevOps Infrastructure-as-Code sign-off from client infrastructure team with documented approval before regression testing period begins.",
+          "contingencyCorrectiveAction": "If IaC sign-off is not received by September 25, escalate to client service manager and deploy using existing approved infrastructure configuration with change freeze.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "20-Sep-2026",
+          "status": "In Progress",
+          "reasoning": "The DevOps IaC sign-off was pending as of August 13 and the ALT deck confirms the DevOps setup failure caused material UAT delays requiring a new resource; the pattern of DevOps-related delays across multiple phases increases the likelihood that IaC sign-off will also face delays (ART - WSR - Sprint Plan Overview; ALT - Project Detail)."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "The project end date in EMS is December 18, 2026, while the SOW end date is October 31, 2026 (ALT end date) or September 11, 2026 (SOW baseline), and no SOW amendment or extension agreement is documented in any source (EMS - Project Details; ART - SOW - Commencement Date and Term; ALT - Executive Risk Dashboard). The remaining uninvoiced milestones total $60,500 (UAT sign-off $24,200, Deployment $12,100, Hypercare $24,200).",
+            "condition": "If the project continues to operate beyond the SOW end date of October 31, 2026, into the November–December 2026 period without a funded extension, Ascendion will incur delivery costs without contractual revenue coverage.",
+            "consequence": "Delivering services in the post-SOW period without a funded amendment could result in unrecovered costs and margin erosion on the fixed-bid engagement, with no contractual basis to invoice for work performed after October 31."
+          },
+          "category": "Margin erosion",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Secure SOW amendment or separate work order covering November–December 2026 period with approved funding before October 31 SOW end date.",
+          "contingencyCorrectiveAction": "If funding extension is not approved by October 20, initiate project closure activities and transition all remaining work to client-owned resources or separate engagement.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "15-Oct-2026",
+          "status": "Open",
+          "reasoning": "The 48-day gap between the SOW end (Oct 31) and project end (Dec 18) is confirmed across EMS and ALT sources; the ALT deck shows the project at R2 Red with UAT sign-off overdue and additional support requested into early November, making post-SOW activity likely without a documented funding mechanism (EMS - Project Details; ALT - Executive Risk Dashboard)."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "As of October 23, 2026, 5% of defects across both Form Check and Agentic Chat streams remain open, with 11 bug fixes still in progress for Agentic Chat; the expected closure date is October 30, 2026, and UAT sign-off is already overdue (ALT - Executive Risk Dashboard; ALT - Project Detail). The project risk score dropped from 70 to 50 (R2 Red) between October 9 and October 16, 2026.",
+            "condition": "If the remaining 5% of open defects are not resolved and signed off by October 30, 2026, UAT sign-off will not be obtained within the SOW period.",
+            "consequence": "Failure to close the remaining defects by October 30 could delay UAT sign-off beyond the SOW end date, blocking the $24,200 UAT sign-off payment milestone and cascading into deployment and Hypercare delays."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Prioritize remaining 11 Agentic Chat bug fixes with daily standup tracking and client validation checkpoints to achieve October 30 closure target.",
+          "contingencyCorrectiveAction": "Upon missing October 30 target, escalate to client executive sponsor within 24 hours, activate extended support team, and negotiate revised UAT sign-off date with daily defect closure reporting.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "28-Oct-2026",
+          "status": "In Progress",
+          "reasoning": "UAT sign-off is already overdue as of October 23 with only 7 days to the October 30 target; 11 Agentic Chat bug fixes remain in progress and additional DevOps support is still being provided, indicating the closure timeline is tight with active execution risk (ALT - Executive Risk Dashboard; ALT - Project Detail)."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R - 012",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "The EQ score for the UAT Support period (October 2026) is 55%, rated Red, with the quality sub-score collapsing to 23.8% from 87.5% in Sprint 5; 55 valid UAT defects and 50 QE defects were identified in October, including 10 Critical and 15 High severity defects (EMS - EQ). The productivity comment notes DevOps extended over six weeks, delaying the project.",
+            "condition": "If the 10 Critical and 15 High severity UAT defects are not fully resolved and regression-tested before production deployment, defects of significant severity will be present in the production release.",
+            "consequence": "Deploying with unresolved Critical or High defects could result in production failures on the clinical research data platform, requiring emergency hotfixes and potentially triggering client escalation beyond the current level."
+          },
+          "category": "Defect leakage",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Resolve all Critical and High severity defects with regression testing validation before production deployment gate on October 10.",
+          "contingencyCorrectiveAction": "If Critical or High defects remain unresolved at deployment gate, defer production go-live and implement emergency defect resolution sprint with client daily status updates.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "08-Oct-2026",
+          "status": "In Progress",
+          "reasoning": "The ALT deck (October 23) reports 95% of defects fixed and signed off, suggesting most Critical and High defects are resolved, but 5% remain open with no severity breakdown provided; the pattern of defect leakage from sprints into UAT and the absence of regression testing capability in-house sustain a meaningful risk of residual high-severity defects reaching production (EMS - EQ; ALT - Project Detail)."
+        },
+        {
+          "sNo": 13,
+          "riskId": "R - 013",
+          "subjectArea": "Customer and Relationship",
+          "riskDescription": {
+            "context": "A client escalation was raised for ongoing delivery delays, and the DevOps Azure Portal was not set up per client direction, causing significant delays in client testing; the client also raised a concern that the team tested with synthetic data instead of the historical data provided by the client (ALT - Project Detail). The project is listed under the Escalated / Potential to Escalate program grouping as of October 23, 2026 (ALT - Executive Risk Dashboard).",
+            "condition": "If UAT sign-off is not obtained by October 30 and delivery delays continue into November, the client escalation may intensify beyond the current mitigated state.",
+            "consequence": "An escalating client relationship could result in formal complaints, reduced client confidence in the platform, and risk to contract renewal or future engagement opportunities with Vivli."
+          },
+          "category": "Escalation",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct weekly executive steering committee reviews with client leadership to communicate progress and resolve escalation concerns before October 30 UAT target.",
+          "contingencyCorrectiveAction": "If client escalation intensifies beyond October 30, engage Ascendion senior leadership to conduct formal recovery planning session with client executive sponsor and document agreed recovery path.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "25-Oct-2026",
+          "status": "In Progress",
+          "reasoning": "The escalation triggers (DevOps failure, synthetic data testing, ongoing delays) are confirmed in ALT and the project remains in the Escalated / Potential to Escalate grouping; the ALT deck notes both issues as mitigated, but the UAT sign-off overdue and R2 Red risk score indicate the underlying delivery risk that drove the escalation has not been fully resolved (ALT - Executive Risk Dashboard; ALT - Project Detail)."
+        },
+        {
+          "sNo": 14,
+          "riskId": "R - 014",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "As of October 23, 2026, UAT sign-off is overdue and the $24,200 UAT sign-off payment milestone has not been triggered; the deployment ($12,100) and Hypercare ($24,200) milestones are also not yet invoiced, leaving $60,500 of the $242,000 fixed-bid contract uninvoiced (ALT - Executive Risk Dashboard; ART - SOW - Payment Profile). The project risk score is R2 Red at 50.",
+            "condition": "If UAT sign-off is not obtained and deployment and Hypercare milestones are not completed within the SOW period, the remaining three payment milestones will not be triggered.",
+            "consequence": "Failure to trigger the remaining three milestones could result in $60,500 of revenue being delayed or at risk of non-collection, directly impacting the financial close of the fixed-bid engagement."
+          },
+          "category": "Billing delay",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Accelerate UAT sign-off closure with daily defect resolution tracking and client validation to trigger payment milestone before October 31 SOW end date.",
+          "contingencyCorrectiveAction": "Upon UAT sign-off delay beyond October 31, escalate to Ascendion finance and client procurement within 48 hours to negotiate interim payment or revised milestone schedule with executive sign-off.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "29-Oct-2026",
+          "status": "In Progress",
+          "reasoning": "UAT sign-off is already overdue with 5% defects still open as of October 23 and only 7 days to the October 30 target; the sequential dependency of deployment and Hypercare on UAT sign-off means all three remaining milestones ($60,500) are at risk if the October 30 closure is missed (ALT - Executive Risk Dashboard; ART - SOW - Payment Profile)."
+        },
+        {
+          "sNo": 15,
+          "riskId": "R - 015",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "As of October 23, 2026, the existing DevOps person requires additional support from the AI circle, and the team has requested additional coverage until UAT sign-off is received, expected at end of October or early November 2026 (ALT - Project Detail). The DevOps Azure Portal setup failure required a new resource to be onboarded to resolve the issue.",
+            "condition": "If the additional DevOps support from the circle is withdrawn or unavailable before UAT sign-off and deployment are completed, the single DevOps person will be the sole resource managing pipeline, environment, and deployment activities.",
+            "consequence": "Single-person DevOps dependency during the critical deployment window could delay production deployment if the resource is unavailable, pushing the go-live date beyond October 16 and deferring the deployment payment milestone."
+          },
+          "category": "Key-person dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Secure committed DevOps circle support through November 15 with documented backup resource assignment to cover deployment and Hypercare phases.",
+          "contingencyCorrectiveAction": "If circle DevOps support is withdrawn before deployment completion, engage external DevOps contractor and defer non-critical deployment activities to post-go-live phase with client agreement.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The need for circle-level DevOps augmentation is confirmed in ALT, indicating the existing DevOps resource is insufficient alone; the deployment window (October 10–16) is imminent relative to the October 23 ALT date, and any gap in DevOps coverage during this window would directly impact go-live (ALT - Project Detail; ART - WSR - Project Timeline)."
+        }
+      ]
+    }
+  ]
+}
