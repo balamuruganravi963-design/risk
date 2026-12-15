@@ -1,0 +1,180 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "12077",
+      "projectName": "Vivli - Researcher Experience Modernization & Workflow Automation",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ART"
+      ],
+      "sourcesNotAvailable": [
+        "ALT"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Quality dropped to 23.8% in Oct-2026 and UAT defects rose to 55 during UAT Support after earlier sprints carried much lower recorded defect levels. This shows defect discovery shifted late into UAT rather than being contained earlier in delivery (EMS - EQ).",
+            "condition": "If remaining defect fixes do not stabilise before the next acceptance or deployment phase, late-stage validation will continue to surface unresolved functional issues.",
+            "consequence": "Go-live readiness may be delayed through continued quality breach on the project's primary quality metric, and customer acceptance could slip in the UAT-to-deployment window."
+          },
+          "category": "Defect leakage",
+          "probability": "Very likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct daily defect triage with severity-based closure targets to resolve critical and high UAT defects before PAT entry.",
+          "contingencyCorrectiveAction": "Once critical defects exceed 10 open items or PAT entry date is breached, escalate to project board and deploy backup QA resource within 48 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "The adverse effect is already occurring because the quality metric is in Red and defect discovery is concentrated in UAT. No source shows a dated, credible closure plan beyond generic code-fix language, so both linkage strength and near-term impact are high."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Regression testing was added after project initiation but was not part of the original SOW, and automated regression test cases remained at 0 across reported EQ periods. Regression testing is also client-owned in the resource setup, increasing manual validation dependence (EMS - Risk).",
+            "condition": "If new fixes and late scope items are introduced without automated regression coverage, each change will increase the chance of reintroducing defects during validation.",
+            "consequence": "Quality may deteriorate again through repeat defect escape and extended retest cycles on future release or closure activities."
+          },
+          "category": "Regression coverage gap",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Automate top 20 regression scenarios using Playwright and integrate into CI/CD pipeline by sprint end.",
+          "contingencyCorrectiveAction": "Should regression defects exceed 5 per sprint, activate manual regression testing by client team and extend validation window by one week.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "30-Nov-2026",
+          "status": "Open",
+          "reasoning": "Multiple corroborating signals exist across risk, EQ, and resource data: out-of-SOW regression need, zero automated regression, and client dependency. Mitigation is weak because the historical scope issue was marked mitigated, but the metric condition driving the risk remained unresolved."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The project SOW ends on 2026-10-31, while the project end date is 2026-12-18 in EMS and the artifact timeline extends hypercare to 2026-10-30 after the original SOW term had been Sep-2026. The timeline therefore shows delivery activity and support windows stretching beyond the original commercial baseline (ART - SOW/WSR).",
+            "condition": "If defect resolution and acceptance continue beyond the contracted delivery assumptions, final closure activities will run against a compressed or misaligned schedule baseline.",
+            "consequence": "The project may miss planned completion or require further date movement on the primary delivery schedule metric."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Align revised project end date with stakeholders and baseline hypercare completion to Dec-18-2026 in formal change request.",
+          "contingencyCorrectiveAction": "If hypercare extends beyond Dec-18-2026, invoke SOW extension clause and notify client of revised closure date within 5 business days.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "20-Nov-2026",
+          "status": "Open",
+          "reasoning": "The chronology already shows timeline extension and late quality pressure, which increases the probability of further delivery drift. Impact is medium because delay is visible but the sources do not quantify a confirmed missed go-live or final milestone breach beyond the revised plan."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Sprint 1 had a one-week slip tied to broader scope and client environment dependency, and project artifacts still show open client-side dependencies such as automation environment provisioning and monitoring confirmation during Aug-2026. This keeps delivery exposed to external dependency timing rather than purely internal execution (ART - WSR).",
+            "condition": "If client-owned environments, approvals, or dependency decisions remain unresolved near planned validation or deployment dates, downstream activities will wait on external readiness.",
+            "consequence": "Scheduled demos, PAT, UAT, or deployment activities could slip on the primary timeline metric because dependent work cannot complete on time."
+          },
+          "category": "Dependency delay",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish weekly dependency checkpoint with client to track automation environment provisioning and monitoring alert setup completion.",
+          "contingencyCorrectiveAction": "When client dependency blocks sprint demo or PAT by 3 days, escalate to client escalation point and defer affected milestone by one sprint cycle.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "25-Nov-2026",
+          "status": "Open",
+          "reasoning": "There is historical recurrence of dependency-driven delay and open dated dependencies in the artifacts, which strengthens the signal. Impact remains medium because the sources show schedule exposure but not a confirmed current critical-path miss caused by one specific dependency."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "DevOps process automation moved from 75% in Jul-2026 to 25% in Aug-2026 and then 100% in Oct-2026, while the Oct productivity note says DevOps extended over 6 weeks and delayed the project. The delivery pipeline therefore shows instability rather than a steady operating baseline (EMS - EQ).",
+            "condition": "If pipeline and release engineering remain unstable while fixes continue, build, validation, and deployment flow will keep absorbing avoidable delays and rework.",
+            "consequence": "Technical integration readiness may weaken further, increasing cycle delay and slowing defect resolution throughput on the delivery flow metric."
+          },
+          "category": "DevOps instability",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Stabilize CI/CD pipeline by implementing automated smoke tests and monitoring build success rate weekly to maintain 95% threshold.",
+          "contingencyCorrectiveAction": "Upon pipeline failure rate exceeding 10% in any week, roll back to last stable configuration and engage DevOps specialist within 24 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "22-Nov-2026",
+          "status": "Open",
+          "reasoning": "This risk is supported by both the metric swing and an explicit delay comment, so the signal is stronger than a single data point. Impact is medium because the pipeline recovered in the latest snapshot, but the volatility indicates the control may not yet be durable."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "Regression testing and extended PAT were added after project initiation and were explicitly noted as outside the original SOW, while artifact timelines also show an extended delivery window versus the original term. This indicates scope has moved beyond the initial contractual baseline (EMS - Risk).",
+            "condition": "If additional delivery activities continue without formal scope alignment to the active contractual baseline, more effort will be consumed under disputed or unclear coverage.",
+            "consequence": "Contract performance may be strained through unplanned scope consumption on the scope-versus-SOW metric, with knock-on delivery friction."
+          },
+          "category": "Scope creep",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Document regression testing and extended PAT scope in formal change request and obtain client sign-off by month-end.",
+          "contingencyCorrectiveAction": "If client disputes additional scope or delays sign-off beyond 10 business days, freeze non-SOW activities and escalate to steering committee.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "29-Nov-2026",
+          "status": "Open",
+          "reasoning": "The scope shift is directly evidenced in the source and is reinforced by timeline extension in artifacts. Impact is medium because contractual ambiguity is visible, but the sources do not confirm a formal dispute, rejected change, or quantified commercial breach."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "Regression testing is client-owned, functional testing is shared, and an automation resource was only mobilized from Sprint 4 while front-end testing had already been identified as heavily manual. This leaves validation capacity dependent on late or external test support rather than a fully embedded delivery team model (ART - WSR).",
+            "condition": "If client-side testing capacity or late-added automation support does not keep pace with defect fixes and retest demand, validation throughput will remain constrained.",
+            "consequence": "Delivery may slow through limited testing capacity on the primary resource-driven validation throughput metric."
+          },
+          "category": "Testing capacity dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Allocate backup QA resource from Ascendion bench to support client-owned regression testing and reduce manual validation bottleneck.",
+          "contingencyCorrectiveAction": "If client testing capacity delays sprint validation by 2 days, deploy backup QA resource and extend sprint cycle by 3 working days.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "27-Nov-2026",
+          "status": "Open",
+          "reasoning": "There are clear signals of manual-test dependence and shared ownership, but the latest source does show some mitigation through automation resource mobilization. That keeps likelihood below likely, while the consequence remains meaningful because testing throughput directly affects acceptance timing."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "The project has no populated overall RAG or dimension RAGs in EMS, and the Go-Green plan is recorded only as 'Code Fixes,' without a dated, measurable recovery baseline. At the same time, Oct-2026 EQ is Red at 55%, showing governance signals are weaker than the underlying metrics require (EMS - Project/RAG/EQ).",
+            "condition": "If governance reporting continues without measurable recovery commitments tied to the observed metric decline, emerging delivery issues will be escalated late and corrected reactively.",
+            "consequence": "Project control may weaken on the governance health metric, reducing timely intervention against schedule and quality deterioration."
+          },
+          "category": "Weak recovery governance",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Populate overall RAG and dimension RAGs in EMS with dated recovery targets and establish weekly governance review cadence.",
+          "contingencyCorrectiveAction": "Should EQ remain Red for two consecutive reporting periods, escalate to steering committee and implement mandatory daily status reporting.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "18-Nov-2026",
+          "status": "Open",
+          "reasoning": "The conflict between poor underlying metrics and incomplete governance signalling is already visible in the source data. Impact is medium because this is an amplifier risk: it may not create the defect or delay itself, but it can materially worsen time to response."
+        }
+      ]
+    }
+  ]
+}
