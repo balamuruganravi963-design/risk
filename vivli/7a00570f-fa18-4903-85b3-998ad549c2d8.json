@@ -1,0 +1,134 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "12077",
+      "projectName": "Vivli - Researcher Experience Modernization & Workflow Automation",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS - Project Details",
+        "EMS - EQ (Engineering Quotient)",
+        "EMS - Milestones",
+        "EMS - Resources",
+        "EMS - Risks",
+        "EMS - RAG",
+        "ART - SOW (Statement of Work, dated 12 May 2026)",
+        "ART - WSR (Weekly Status Report, dated 13 Aug 2026)",
+        "Knowledge Base - Risk Mitigation Historical KB",
+        "Knowledge Base - Risk Mitigation Standard Reference KB"
+      ],
+      "sourcesNotAvailable": [
+        "ALT - Account Leadership Team Deck (client-only match excluded per instructions)",
+        "EMS - SLA",
+        "EMS - KPI",
+        "EMS - Finance",
+        "EMS - Observations",
+        "EMS - Assumptions",
+        "EMS - Dependencies"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R-001",
+          "subjectArea": "Quality Assurance",
+          "riskDescription": {
+            "context": "UAT Support (October 2026) recorded 105 defects — 21 times the sprint average of 5 — including 10 critical and 15 high-severity items, driving the EQ Quality score to collapse from 87.5% in Sprint 5 to 23.8% (Red), a 72.8% decline. Regression testing remains 0% automated across all six sprints, and the dedicated automation testing environment provisioned by the client remains unresolved as a high-severity open dependency as of 13 August 2026 (EMS – EQ; ART – WSR).",
+            "condition": "If the critical and high-severity defect backlog from UAT Support is not resolved to client acceptance thresholds before the UAT Sign-Off gate (SOW Weeks 11–13, targeted 26 August 2026)",
+            "consequence": "the project may fail to obtain UAT sign-off within the planned window, triggering a cascade that delays Product Acceptance Testing (planned 31 August – 18 September 2026), Code Freeze (18 September 2026), and the Regression Period (21 September – 9 October 2026), ultimately pushing the Product Deployment Go-Live beyond its planned date of 10–16 October 2026."
+          },
+          "category": "Operational",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement daily defect triage with severity-based prioritization and assign dedicated QA resources to close all critical and high-severity defects by 22 August 2026.",
+          "contingencyCorrectiveAction": "Upon UAT sign-off delay beyond 26 August, activate escalation to client leadership, deploy backup QA team from bench, and compress PAT timeline by 5 days with daily checkpoint reviews.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "22-Aug-2026",
+          "status": "Open",
+          "reasoning": "The prediction is highly credible due to persistent and cross-source-reinforced evidence. EMS EQ data confirms 105 defects (10 critical, 15 high) surfaced in UAT Support, with the Quality score at 23.8% — the lowest recorded across the entire project lifecycle. The ART WSR (13 August 2026) corroborates this, noting that PAT early verification feedback is still being assessed and worked for closure, with no sign-off date confirmed. The SOW payment milestone for UAT Sign-Off ($24,200, 10% of contract value) requires 'critical defects resolved and business approval obtained,' a gate that is directly threatened by the current defect volume. Mitigation is weak: the Go-Green Plan states only 'Code Fixes' with no target dates, owners, or success criteria (EMS – RAG), and the regression testing automation gap (0% across all sprints) means defect re-introduction risk is uncontrolled. The UAT Sign-Off end date is 13 days from the WSR date, leaving an extremely compressed remediation window. Historical recurrence supports this prediction: Sprint 2 showed an early defect spike (18 QE defects, 3.6× average) that was not addressed, contributing to the UAT quality collapse. Time to impact is immediate — within the current reporting cycle."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R-002",
+          "subjectArea": "Schedule & Delivery",
+          "riskDescription": {
+            "context": "Regression testing has recorded 0% automation across all six sprints (Sprints 1–5 and UAT Support), with client resources designated as the sole owners of regression testing per the team resource allocation; simultaneously, the provisioning of a dedicated automation testing environment — a high-severity dependency raised on 29 July 2026 — remains unresolved and in progress as of 13 August 2026 (EMS – EQ; EMS – Resources; ART – WSR).",
+            "condition": "If regression test automation coverage remains at 0% and the dedicated automation environment is not provisioned before the Regression Period begins on 21 September 2026",
+            "consequence": "the 19-day Regression Period (21 September – 9 October 2026) could extend significantly beyond its planned end date due to manual execution bottlenecks and client resource availability constraints, compressing or eliminating the buffer before Product Deployment Go-Live on 10–16 October 2026 and is likely to cause the Go-Live milestone to slip."
+          },
+          "category": "Operational",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Automate 50% of critical regression test suite by 10 September 2026 using Playwright framework and secure client commitment for dedicated automation environment provisioning by 25 August 2026.",
+          "contingencyCorrectiveAction": "If automation environment is not provisioned by 25 August, escalate to Ascendion service manager and client escalation point, deploy manual testing team with 3 additional QA resources, and extend Regression Period to 16 October with Go-Live slip notification.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "10-Sep-2026",
+          "status": "Open",
+          "reasoning": "This risk is credible through cross-source reinforcement and historical recurrence. EMS EQ data confirms 0% regression automation across all six sprints — not a single automated regression test case was executed at any point in the project lifecycle. The ART WSR explicitly lists 'Provision dedicated automation testing environment' as a high-severity open dependency with no resolution ETA as of 13 August 2026. The ART WSR also documents a prior front-end testing coverage risk (marked Complete) that acknowledged reliance on manual validation — a pattern that persists. The resource allocation in EMS assigns regression testing exclusively to the client, creating an external dependency on the critical path that previously caused Sprint 1 to slip one week (EMS – Risk-851). The Regression Period is a 19-day window with no documented buffer before Go-Live, and Hypercare has already slipped 33 days from the SOW baseline (03 September to 19 October), indicating the schedule has no remaining slack. The scope creep risk (regression testing added post-SOW without contractual coverage, EMS – Risk-852) remains substantively unmitigated despite being marked 'Mitigated,' as evidenced by the 0% automation and undefined post-SOW milestone structure. Time to impact is 39 days from the WSR date, within the next two sprint cycles."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R-003",
+          "subjectArea": "Scope & Commercial",
+          "riskDescription": {
+            "context": "The SOW defines a 16-week engagement ending 11 September 2026 at $242,000 fixed-price, yet the EMS project end date is recorded as 18 December 2026 — a 98-day extension — with no milestones, scope definition, or contractual coverage documented for the 48-day period from 1 November to 18 December 2026; additionally, regression testing and extended PAT were added post-SOW initiation without a formal change request or impact assessment, and the mitigation plan for this scope creep risk states only 'mitigation needs to be arrived' (EMS – Project Details; EMS – Risks; ART – SOW).",
+            "condition": "If the post-SOW period (1 November – 18 December 2026) is not formally scoped, milestone-gated, and contractually amended before UAT Sign-Off completion",
+            "consequence": "the project could incur unplanned delivery effort beyond the fixed-price contract boundary, exposing Ascendion to margin erosion on the $242,000 contract and creating commercial ambiguity that may result in a client dispute over deliverable scope and payment obligations during the Hypercare and post-Hypercare phases."
+          },
+          "category": "Project-Level",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct commercial impact assessment of post-SOW scope by 20 August 2026, define milestones for 1 November to 18 December period, and obtain client sign-off on contractual amendment with revised payment terms by 30 August 2026.",
+          "contingencyCorrectiveAction": "Should client refuse contractual amendment by 30 August, invoke Master Services Agreement escalation clause, freeze all post-SOW deliverables, and redirect team to contract closure activities with formal handover by 31 October 2026.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "30-Aug-2026",
+          "status": "Open",
+          "reasoning": "The prediction is credible due to documented scope creep, weak mitigation, and a concrete 48-day unplanned period with no milestone governance. EMS records a 98-day gap between the SOW end (11 September 2026 per ART SOW) and the EMS project end date (18 December 2026), with no milestones defined for 1 November to 18 December. The ART WSR revises Hypercare to 19–30 October 2026, already a 33-day slip from the SOW baseline of 3–16 September 2026, consuming the schedule buffer. Risk-852 (scope creep: regression testing and extended PAT added post-SOW) is marked 'Mitigated' in EMS but has no actionable mitigation plan — the plan text explicitly states 'mitigation needs to be arrived,' confirming the mitigation is a placeholder. The fixed-price commercial model ($242,000) means any unplanned effort post-SOW directly erodes margin with no mechanism for cost recovery unless a formal change order is executed. Historical pattern: Sprint 1 scope expansion (broader scope than planned) was the root cause of the one-week delay (EMS – Risk-851), establishing a recurring pattern of scope additions without formal control. The SOW Annex A AI provisions further complicate scope boundaries by defining separate ownership of Client Materials vs. Ascendion Technical Elements, creating potential IP and deliverable scope disputes if the engagement extends informally. Time to impact is at the SOW end boundary (31 October 2026), approximately 79 days from the WSR date."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R-004",
+          "subjectArea": "Engineering Quality",
+          "riskDescription": {
+            "context": "Sprint 5 scope (yet to start as of 13 August 2026, planned 17–26 August 2026) includes migration of services to GPT-5 Mini with post-transition functional validation, occurring concurrently with MSAL/RBAC implementation, escalation workflow integration, and DevOps IaC sign-off — all within an 8-day development window and a 3-day QA window; the project is simultaneously carrying 105 unresolved UAT defects (10 critical, 15 high severity) from the prior UAT Support phase, and functional test automation collapsed to 0% across Sprints 2–5 before recovering to 65.2% in UAT Support (EMS – EQ; ART – WSR).",
+            "condition": "If the GPT-5 Mini model migration in Sprint 5 introduces functional regressions or latency degradation in the AI Form Check validation or Agentic Chat workflows that are not detected within the compressed 3-day QA window",
+            "consequence": "the User Demo (Integrated Workflow) planned for 28 August 2026 and the subsequent Product Acceptance Testing phase (31 August – 18 September 2026) may be delayed or invalidated, as undetected model-level regressions could surface during PAT client review, requiring an additional remediation cycle that the schedule has no buffer to absorb."
+          },
+          "category": "Technical",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish GPT-5 Mini migration validation baseline with LLM evaluation metrics by 15 August 2026, extend Sprint 5 QA window to 5 days, and conduct parallel testing of GPT-4 and GPT-5 Mini outputs to identify regressions before User Demo.",
+          "contingencyCorrectiveAction": "If functional regressions are detected during User Demo on 28 August, roll back to GPT-4 model configuration, defer GPT-5 Mini migration to post-Go-Live phase, and communicate revised migration timeline to client with impact assessment.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "15-Aug-2026",
+          "status": "Open",
+          "reasoning": "The prediction is credible due to the convergence of multiple weak signals and a compressed delivery window. The ART WSR explicitly lists GPT-5 Mini migration as a Sprint 5 scope item alongside four other high-complexity deliverables (MSAL/RBAC, escalation workflow, DevOps IaC sign-off, unit/integration test coverage), all within an 8-day development and 3-day QA window. LLM model migrations carry inherent regression risk — changes in model behavior, token handling, response formatting, and latency can invalidate existing automated test baselines, particularly for the AI Form Check validation logic which relies on deterministic rule-based outputs. The EMS EQ data shows functional test automation collapsed to 0% in Sprints 2–5 and only recovered to 65.2% in UAT Support, meaning the automated test suite is not mature enough to provide confidence in a model migration. The ART WSR also notes that LLM evaluation based on metrics from the dataset is still in progress as of 13 August 2026, indicating the migration readiness criteria are not yet defined. The SOW Annex A clause 4 requires 'reasonable testing and validation of AI Tools prior to deployment,' but the compressed Sprint 5 QA window (3 days) is insufficient for thorough model validation given the existing defect backlog. Historical pattern: DevOps changes in Sprints 4–5 caused a 6-week delay and quality regression, establishing a precedent for infrastructure/platform changes introducing instability. Time to impact is 4–15 days from the WSR date, within the current sprint cycle."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R-005",
+          "subjectArea": "Delivery Governance",
+          "riskDescription": {
+            "context": "Platform Adoption has been scored at 0% across all six sprints despite Claude being actively used and adopted as the client-approved AI tool, and the Code Quality Index has recorded 0.0 across all sprints despite the project being an AIML application development engagement on Azure OpenAI and LangGraph — two measurement failures that suppress the EQ score by an estimated 20 percentage points and eliminate code maintainability visibility entirely; additionally, 28.6% of UAT Support defects remain unclassified by severity, and the Ascenders count dropped from 7 (Sprints 1–5) to 0 (UAT Support) with no attrition or reclassification record (EMS – EQ; EMS – Resources).",
+            "condition": "If the Platform Adoption scoring misconfiguration, the Code Quality Index measurement gap, and the Ascenders count discrepancy are not corrected before the next EQ submission cycle covering Sprint 5 and PAT activities",
+            "consequence": "the EQ score for the upcoming PAT and Go-Live phases is likely to remain artificially deflated or structurally inaccurate, causing delivery leadership to make resourcing, quality gate, and go-live readiness decisions based on metrics that do not reflect actual engineering health, potentially allowing critical quality or platform adoption gaps to go undetected until production deployment."
+          },
+          "category": "Project-Level",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct EQ measurement audit by 19 August 2026, recalibrate Platform Adoption scoring to recognize Claude usage, implement SonarQube for Code Quality Index baseline, and reconcile Ascenders count with HR records to validate team composition.",
+          "contingencyCorrectiveAction": "If measurement corrections are not completed by 19 August, submit EQ with documented measurement caveats, escalate to EQ governance team for scoring logic review, and implement manual quality tracking dashboard with weekly reporting to leadership.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "19-Aug-2026",
+          "status": "Open",
+          "reasoning": "The prediction is credible due to persistent, multi-cycle measurement failures with no documented remediation. EMS EQ data confirms Platform Adoption has been 0% across all six sprint cycles despite explicit comments in each sprint confirming Claude usage ('Client approved tool Claude is being utilized,' 'Claude platform has been adopted'). This is not a one-cycle anomaly — it is a structural scoring misconfiguration persisting for the entire project duration. Code Quality Index 0.0 across all sprints for an AIML project is implausible given the complexity of LangGraph agent workflows and Azure OpenAI integrations; it indicates either tool misconfiguration or non-measurement, eliminating technical debt visibility. The Ascenders count drop from 7 to 0 in UAT Support with no corresponding attrition record creates a data integrity gap that affects normalized velocity calculations and resource planning. These measurement failures are cross-source reinforced: the ART WSR confirms Claude is in active use for LLM evaluation and automation, yet EMS records 0% platform adoption. The Go-Green Plan ('Code Fixes') is not linked to any measurement correction, confirming no remediation is planned. As the project moves into PAT and Go-Live phases — the highest-stakes delivery gates — decisions on go-live readiness will rely on EQ scores that understate platform value and omit code quality signals. Time to impact is within the next EQ submission cycle (Sprint 5, due approximately September 2026)."
+        }
+      ]
+    }
+  ]
+}
