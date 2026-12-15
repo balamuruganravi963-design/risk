@@ -1,0 +1,201 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "12077",
+      "projectName": "Vivli - Researcher Experience Modernization & Workflow Automation",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [
+        "ART",
+        "PEER"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "As of 23 October 2026, 95% of defects are fixed and signed off, with the remaining 5% still being worked and expected closure by 30 October. The SOW end date is 31 October 2026. (ALT - Executive Risk Dashboard; EMS - Project Details)",
+            "condition": "If the remaining 5% of defects are not closed by 30 October 2026",
+            "consequence": "UAT sign-off will be delayed beyond the SOW end date of 31 October, putting the contractual delivery milestone at risk and consuming the 1.5-month buffer to the project end date of 18 December 2026."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish daily defect closure reviews with the team to track remaining defects and remove blockers before 30 October.",
+          "contingencyCorrectiveAction": "If defects remain open beyond 30 October, escalate to the client immediately with a revised sign-off date and activate additional circle support to accelerate closure within 48 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "28-Oct-2026",
+          "status": "Open",
+          "reasoning": "The defect closure deadline is 7 days away from the data date (23 October). The quality score collapsed 73% from Sprint 5 to UAT Support (87.5% to 23.8%), and 105 defects were discovered in UAT (50 QE + 55 UAT), indicating late-stage quality issues. The mitigation plan is generic with no specific actions or ETAs documented. The likelihood is Likely due to the tight timeline and high defect volume. The impact is High because SOW breach triggers contractual and client escalation consequences."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "The quality score dropped from 87.5% in Sprint 5 (August 2026) to 23.8% in UAT Support (October 2026), a 73% decline. Valid QE defects surged from 5 in Sprint 5 to 50 in UAT Support, and 55 UAT defects were discovered for the first time in October. Of the 75 total defects, 25 are critical or high severity (33.3%). (EMS - EQ)",
+            "condition": "If the root causes of the quality collapse—late defect discovery, insufficient shift-left testing, and synthetic data testing—are not addressed",
+            "consequence": "Additional defects may surface post-UAT sign-off, leading to production defect leakage, client dissatisfaction, and potential rework or warranty claims."
+          },
+          "category": "Defect leakage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct root cause analysis on critical and high defects and implement mandatory integration testing with historical data before UAT closure.",
+          "contingencyCorrectiveAction": "Upon discovery of any critical defect post-UAT sign-off, activate the warranty team immediately and roll back the deployment to the last stable build within 24 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "29-Oct-2026",
+          "status": "Open",
+          "reasoning": "The 10x surge in QE defects and the first appearance of UAT defects in October indicate a systemic test effectiveness gap. Unit test coverage was 100% across all sprints, yet defects leaked to UAT, showing that coverage does not equal effectiveness. The client raised a concern that the team tested with synthetic data instead of historical data, which was mitigated, but the defect surge occurred after mitigation. The likelihood is Likely because the underlying test process weaknesses persist. The impact is High because 33.3% of defects are critical/high, and production defect leakage would escalate client dissatisfaction and trigger warranty or remediation costs."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "The number of Ascenders (senior/experienced team members) dropped from 7 in Sprints 1–5 (July–August 2026) to 0 in UAT Support (October 2026). The revised Ascender count dropped 41% from 7.0 to 4.16 in the same period. This drop coincides with the quality score collapse from 87.5% to 23.8% and the defect surge from 5 to 50 QE defects. (EMS - EQ)",
+            "condition": "If the loss of senior team members is not mitigated through backfill, knowledge transfer, or additional support by the end of October 2026",
+            "consequence": "Defect resolution capability and code quality may continue to degrade, delaying UAT sign-off and increasing the risk of production defect leakage."
+          },
+          "category": "Key-person dependency",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Secure backfill Ascenders from the circle and conduct knowledge transfer sessions on critical defect areas by 29 October.",
+          "contingencyCorrectiveAction": "If defect resolution velocity drops below target by 30 October, escalate to the practice head and deploy senior architects from adjacent projects within 48 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "29-Oct-2026",
+          "status": "Open",
+          "reasoning": "The Ascender drop from 7 to 0 is a 100% loss of senior capacity, and the timing aligns precisely with the quality collapse and defect surge in UAT. The ALT deck states the team requested additional support until sign-off (end of October/early November), confirming the resource gap is recognized but not yet closed. No attrition or hiring data is present in EMS, so the cause and mitigation of the Ascender drop are unclear. The likelihood is Likely because the gap persists as of 23 October, and the impact is High because senior expertise is critical for defect triage, root cause analysis, and quality stabilization."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Velocity dropped 45% from 10.0 story points in Sprint 5 (August 2026) to 5.5 story points in UAT Support (October 2026). The EQ comment states that velocity is not applicable in UAT as bugs are being fixed as they come. The defect surge (50 QE + 55 UAT defects) consumed team capacity. (EMS - EQ)",
+            "condition": "If defect triage continues to consume velocity and no additional capacity is added by the end of October 2026",
+            "consequence": "The remaining 5% of defects may not be closed by 30 October, delaying UAT sign-off and putting the SOW end date of 31 October at risk."
+          },
+          "category": "Throughput loss",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Allocate additional circle support to defect triage and prioritize critical defects for closure by 29 October.",
+          "contingencyCorrectiveAction": "Should velocity remain below target by 28 October, activate the extended support team and communicate a revised sign-off date to the client.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "27-Oct-2026",
+          "status": "Open",
+          "reasoning": "The velocity drop is a direct consequence of the defect surge, and the team is in reactive defect-fixing mode rather than feature delivery mode. The ALT deck states that additional help from the circle is being provided to support the existing DevOps person, and the team requested additional support until sign-off, suggesting mitigation is in progress. The likelihood is Possible because mitigation is underway but not yet validated. The impact is Medium because the velocity drop affects defect closure speed, which in turn affects UAT sign-off, but the consequence is recoverable if additional capacity is effective."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "DevOps process automation dropped from 75% in Sprints 1–3 (July 2026) to 25% in Sprints 4–5 (August 2026), then recovered to 100% in UAT Support (October 2026). The EQ comment states that DevOps extended over 6 weeks and delayed the project. The ALT deck confirms that DevOps did not set up the Azure Portal as per client direction, causing a lot of delay in client testing. A new resource joined and the issue was resolved fully. (EMS - EQ; ALT - Executive Risk Dashboard, Project Detail)",
+            "condition": "If the newly added DevOps resource does not sustain the 100% automation level or if Azure Portal configuration drifts",
+            "consequence": "UAT testing may be disrupted again, delaying defect discovery and sign-off, and eroding client confidence in delivery stability."
+          },
+          "category": "Integration complexity",
+          "probability": "Unlikely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate Azure Portal configuration weekly with the client and document the setup in a runbook to prevent drift.",
+          "contingencyCorrectiveAction": "If Azure Portal automation drops below 90%, engage the backup DevOps resource and notify the client within 24 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The DevOps issue was mitigated as of 23 October 2026, with the new resource onboarded and the Azure Portal/pipeline setup issue resolved fully. The DevOps automation recovered to 100% in UAT Support, and the ALT deck states the issue is mitigated. However, the 6-week delay in Sprints 4–5 caused late UAT testing and contributed to the defect surge. The likelihood is Unlikely because the issue is resolved and a new resource is in place. The impact is Medium because a recurrence would disrupt UAT testing and delay sign-off, but the mitigation is validated and the risk is now residual."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "Regression testing and extended PAT (Product Acceptance Testing) duration were added after project initiation but are not part of the original SOW. The risk was opened on 16 July 2026 with severity Major, likelihood Likely, and impact Medium. The risk status is Mitigated, but no change request or SOW amendment details are documented in EMS. The ALT deck states that client escalation occurred due to impacted release planning. (EMS - Risk; ALT - Executive Risk Dashboard)",
+            "condition": "If the scope addition (regression testing and extended PAT) was not formalized through a change request or SOW amendment",
+            "consequence": "Contractual ambiguity may lead to disputes over deliverables, timelines, or commercials, and the client may refuse to accept the extended scope or demand additional work without compensation."
+          },
+          "category": "Scope creep",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Secure written confirmation from the client on the scope addition and document it in a formal change request by 31 October.",
+          "contingencyCorrectiveAction": "If the client disputes the scope addition after sign-off, escalate to the delivery manager and invoke the contract amendment process within 48 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "31-Oct-2026",
+          "status": "In Progress",
+          "reasoning": "The risk was identified in mid-July 2026 and marked as Mitigated, but the EMS does not provide details on how the mitigation was achieved (e.g., CR signed, SOW amended, verbal agreement). The ALT deck confirms that client escalation occurred due to impacted release planning, suggesting the scope addition had downstream effects. The EQ data shows 0 automated regression test cases in all sprints, and the resource data shows regression testing is owned by the client, indicating the scope addition may not have been fully executed. The likelihood is Possible because the mitigation is not validated with formal documentation. The impact is Medium because contractual ambiguity can lead to disputes, but the risk is mitigated and the project is nearing completion."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Unit test coverage was 100% across all sprints (July–October 2026), but 50 QE defects and 55 UAT defects were discovered in UAT Support (October 2026). The ALT deck states that the client's concern was that the team tested with synthetic data instead of historical data provided by the client. This risk was mitigated, but the defect surge occurred after mitigation. (EMS - EQ; ALT - Executive Risk Dashboard)",
+            "condition": "If the test effectiveness gap—high unit test coverage but low integration and UAT test coverage—is not addressed",
+            "consequence": "Additional defects may surface in production, leading to defect leakage, client dissatisfaction, and potential warranty claims or rework."
+          },
+          "category": "Defect leakage",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement mandatory integration and end-to-end testing with historical data for all future releases and validate coverage before UAT.",
+          "contingencyCorrectiveAction": "Should production defects exceed the warranty threshold, activate the support team and deploy a hotfix within 24 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "05-Nov-2026",
+          "status": "Open",
+          "reasoning": "The 100% unit test coverage did not prevent the defect surge in UAT, indicating a test effectiveness gap. The client raised a concern about synthetic data testing, which was mitigated, but the defect surge occurred after mitigation, suggesting the root cause was not fully addressed. The EQ data shows 0 automated regression test cases in all sprints, and the resource data shows regression testing is owned by the client, indicating a gap in end-to-end and regression testing. The likelihood is Possible because the test process weaknesses persist despite the mitigation. The impact is Medium because the defect surge occurred in UAT, not production, so the consequence is recoverable if defects are closed before sign-off."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "The UAT Support milestone is marked as Completed in EMS, but the EQ status for UAT Support is Submitted (not Approved) as of 9 November 2026. The parent milestone Sprint 00 Foundation & On boarding is marked as In Progress despite all child sprints (Sprint 1–5) being marked as Completed. (EMS - Milestone, EQ)",
+            "condition": "If the milestone status and EQ status are not reconciled and the milestone governance process is not enforced",
+            "consequence": "Milestone completion may be reported prematurely, leading to inaccurate project status reporting, misaligned stakeholder expectations, and potential audit or compliance issues."
+          },
+          "category": "Governance gap",
+          "probability": "Possible",
+          "impact": "Low",
+          "rag": "Green",
+          "mitigationPreventiveAction": "Review milestone closure criteria with the PMO and enforce EQ approval before marking milestones as Completed.",
+          "contingencyCorrectiveAction": "If audit flags the milestone status mismatch, reopen the milestone and update the status to align with EQ approval.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "08-Nov-2026",
+          "status": "Open",
+          "reasoning": "The disconnect between milestone status (Completed) and EQ status (Submitted, not Approved) suggests a process gap where milestones are closed before EQ approval. The parent milestone Sprint 00 is still In Progress despite all child sprints being Completed, indicating the milestone was not formally closed. The likelihood is Possible because the governance gap is evident in the data. The impact is Low because the consequence is primarily administrative (inaccurate reporting) and does not directly affect delivery, but it may lead to audit or compliance issues if not corrected."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Customer and Relationship",
+          "riskDescription": {
+            "context": "The ALT Risk Score dropped from 70 (02 October, 09 October, 16 October 2026) to 50 (16 October 2026), a net change of –20. The RAG level moved from A1 Amber High to R2 Red (High Risk: Significant deviation in scope/budget or critical resource gaps. Path to recovery is unclear without intervention). The ALT deck states that client escalation occurred due to ongoing delays in delivery (mitigated) and impacted release planning (open). (ALT - Risk Score Trend, Executive Risk Dashboard)",
+            "condition": "If the Risk Score continues to decline or remains at R2 Red beyond the SOW end date of 31 October 2026",
+            "consequence": "Client confidence in delivery capability may erode further, leading to escalation to senior leadership, potential contract penalties, or loss of future business."
+          },
+          "category": "Escalation",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct weekly client status reviews with a focus on defect closure progress and communicate the recovery plan by 30 October.",
+          "contingencyCorrectiveAction": "Once the Risk Score drops below 45 or client escalates to senior leadership, engage the account director and present a formal recovery plan within 48 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "30-Oct-2026",
+          "status": "Open",
+          "reasoning": "The Risk Score decline from 70 to 50 between 09 October and 16 October 2026 indicates a rapid deterioration in project health. The ALT deck confirms that client escalation occurred due to ongoing delays (mitigated by resolving the DevOps issue) and impacted release planning (still open). The EQ data shows the quality score collapsed to 23.8% and the defect surge occurred in October, corroborating the Risk Score decline. The likelihood is Possible because the Risk Score is at R2 Red as of 16 October, and the remaining 5% of defects are expected to close by 30 October, which is 14 days away. If defects are not closed on time, the Risk Score may decline further. The impact is Medium because client escalation has already occurred, and further deterioration may lead to senior leadership involvement or contractual consequences."
+        }
+      ]
+    }
+  ]
+}
