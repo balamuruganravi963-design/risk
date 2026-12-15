@@ -1,0 +1,181 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "12077",
+      "projectName": "Vivli - Researcher Experience Modernization & Workflow Automation",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [
+        "ART",
+        "PEER"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R-001",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "October UAT recorded 105 total defects (50 QE + 55 UAT), a 5–21× increase over prior sprints (5–18 defects in Sprints 1–5), while zero regression test cases (manual or automated) were executed across all six sprints despite regression testing added post-SOW. (EMS - EQ, Resource; ALT - Slide 14)",
+            "condition": "If the regression testing gap persists and the remaining 5% of defects are not closed by 7 November 2026",
+            "consequence": "Quality score may remain below 30% and defect density may exceed 80 defects per sprint in any continuation phase, preventing UAT sign-off closure and triggering formal client escalation beyond the current Red (50) risk score."
+          },
+          "category": "Defect Leakage",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish automated regression test suite covering critical user journeys and data validation paths before 14 November to prevent defect recurrence.",
+          "contingencyCorrectiveAction": "Upon defect count exceeding 50 in any continuation sprint, activate emergency code review with AI circle support and escalate to delivery manager within 24 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "14-11-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 2,
+          "riskId": "R-002",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "SOW end date was 31 October 2026. As of 23 October, 95% of defects were fixed and signed off, with the remaining 5% expected to close by 30 October. ALT Slide 14 states any delay would lead to UAT sign-off delay (overdue). (ALT - Slide 14; EMS - Project Details)",
+            "condition": "If the remaining 5% of defects are not closed and UAT sign-off is not obtained by 7 November 2026",
+            "consequence": "Project closure may slip beyond 18 December 2026 (project end date), triggering contractual breach discussions and potential penalty clauses under the fixed-bid SOW."
+          },
+          "category": "Milestone Slippage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct daily defect closure reviews with client QA team and prioritize remaining 5% defects by business impact to accelerate sign-off.",
+          "contingencyCorrectiveAction": "Should UAT sign-off delay beyond 7 November, engage delivery manager to negotiate formal change order and revised closure milestone with client by 10 November.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "07-11-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 3,
+          "riskId": "R-003",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Code quality index was 0.0 across all six sprints (July–October 2026), indicating no static analysis, vulnerability scanning, or code smell tracking. Average hours to close PR/MR increased 300% in October (1.0 → 4.0 hours). (EMS - EQ)",
+            "condition": "If code quality gates are not introduced before any continuation sprint or final sign-off validation",
+            "consequence": "Defect density may remain above 50 per sprint and PR cycle time may exceed 3 hours, prolonging rework cycles and delaying final UAT sign-off beyond 14 November 2026."
+          },
+          "category": "Code Quality Blind Spot",
+          "probability": "Very Likely",
+          "impact": "Medium",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement automated static code analysis with SonarQube and enforce PR quality gates requiring zero critical vulnerabilities before merge by 10 November.",
+          "contingencyCorrectiveAction": "Once PR cycle time exceeds 3 hours for two consecutive days, deploy additional code reviewer from AI circle and conduct daily standup to clear bottlenecks.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "10-11-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 4,
+          "riskId": "R-004",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "Regression testing and extended PAT duration were added post-SOW (Risk 852, opened 16 July 2026, status Mitigated), creating contractual ambiguity and unplanned effort. UAT Support sprint (October 2026) was 29 days, 2.6× longer than prior 11-day sprints. (EMS - Risk, Milestone)",
+            "condition": "If the client disputes the scope expansion or requests a formal change order reconciliation during final billing",
+            "consequence": "Margin may erode by more than 10% due to unplanned rework effort (105 defects, extended UAT Support), and billing may be delayed or contested, impacting revenue recognition for the fixed-bid SOW."
+          },
+          "category": "Margin Erosion",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Document all post-SOW scope changes with client sign-off and prepare change order justification with effort tracking by 15 November to support billing.",
+          "contingencyCorrectiveAction": "If client contests billing, escalate to delivery manager and commercial team to negotiate revised payment terms or scope adjustment within 5 business days.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "15-11-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 5,
+          "riskId": "R-005",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "A 32-day gap exists between Sprint 5 end (28 August 2026) and UAT Support start (1 October 2026) with no recorded milestones or sprints. Risk 851 (opened 16 July, status Resolved) documents cloud environment dependencies causing Sprint 1 slippage (one week delay). EQ UAT Support comment states 'DevOps which extended over 6 weeks which delayed the project.' (EMS - Milestone, Risk, EQ; ALT - Slide 14)",
+            "condition": "If environment or access dependencies recur during final sign-off validation or any post-UAT production deployment phase",
+            "consequence": "Project closure may slip an additional 2–3 weeks beyond 18 December 2026, and production deployment may be delayed into January 2027, impacting client go-live commitments."
+          },
+          "category": "Environment Dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate Azure portal access and pipeline configuration with DevOps team weekly and document backup environment access procedures by 12 November to prevent recurrence.",
+          "contingencyCorrectiveAction": "Should environment access be blocked for more than 2 business days, activate backup DevOps resource and escalate to client infrastructure team immediately.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "12-11-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 6,
+          "riskId": "R-006",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "ALT Slide 14 (23 October 2026) states the client's concern was that the team tested with synthetic data instead of historical data provided by the client. Risk 852 (opened 16 July, status Mitigated) references this concern. October UAT recorded 55 UAT defects, a new defect class (zero UAT defects in Sprints 1–5). (ALT - Slide 14; EMS - Risk, EQ)",
+            "condition": "If UAT validation reveals data-related defects in the final 5% of remaining fixes or in any post-sign-off production validation",
+            "consequence": "UAT sign-off may be delayed an additional 1–2 weeks beyond 7 November 2026, and production deployment may require a data remediation phase, delaying go-live into late November or early December 2026."
+          },
+          "category": "Data Quality Issue",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Revalidate all critical test scenarios using historical data provided by client and document test coverage report by 11 November to confirm data quality.",
+          "contingencyCorrectiveAction": "If data-related defects are found in remaining 5% fixes, deploy data remediation team and communicate revised sign-off date to client within 48 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "11-11-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 7,
+          "riskId": "R-007",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "The Go-Green Plan in EMS is 'Code Fixes, ' (trailing comma, no owner, no ETA, no success criteria). EQ declined from 68.9% (Amber, Sprint 1) to 55% (Red, UAT Support). No new risks were logged in EMS for August, September, or October 2026 despite EQ Red status, 105 defects, and risk score drop from 70 to 50. (EMS - RAG, Risk, EQ; ALT - Slide 16)",
+            "condition": "If the incomplete Go-Green Plan and risk logging gap persist through final sign-off and project closure phases",
+            "consequence": "Governance oversight may fail to identify or escalate emerging issues in any continuation phase, and lessons-learned documentation may be incomplete, increasing risk of recurrence in future phases or similar projects."
+          },
+          "category": "Governance Gap",
+          "probability": "Likely",
+          "impact": "Low",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Define complete Go-Green Plan with owner, ETA, and success criteria, and establish weekly risk review cadence with delivery manager by 08 November.",
+          "contingencyCorrectiveAction": "If new risks emerge without formal logging, escalate to delivery manager and conduct emergency risk assessment session within 2 business days.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "08-11-2026",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 8,
+          "riskId": "R-008",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Velocity dropped 45% in October UAT Support (5.5) compared to Sprints 2–5 average (10.0). EQ UAT Support velocity comment states 'Velocity is not applicable as we are in UAT. Bugs are being fixed as they come.' Sprint 1 velocity was 4.6 due to partial team engagement (4 of 11 members active). (EMS - EQ)",
+            "condition": "If any continuation sprint or post-UAT production support phase is required beyond 18 December 2026",
+            "consequence": "Delivery velocity may remain below 6.0 story points per sprint, reducing throughput by 40% and extending any continuation phase by 2–3 weeks beyond planned closure."
+          },
+          "category": "Velocity Instability",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish sprint planning baseline with full team engagement and define velocity target of 8 story points for any continuation phase by 13 November.",
+          "contingencyCorrectiveAction": "Should velocity fall below 6 story points in continuation sprint, reallocate tasks and engage additional resources from AI circle within 3 business days.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "13-11-2026",
+          "status": "Open",
+          "reasoning": ""
+        }
+      ]
+    }
+  ]
+}
