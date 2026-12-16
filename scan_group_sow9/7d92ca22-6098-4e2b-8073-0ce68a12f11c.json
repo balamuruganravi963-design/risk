@@ -1,0 +1,240 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11300",
+      "projectName": "SCAN Group - SOW 9 - Microservices for DSO Application",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS"
+      ],
+      "sourcesNotAvailable": [
+        "ALT",
+        "ART"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Delivery Quality Assurance",
+          "riskDescription": {
+            "context": "Unit test coverage has been reported at zero percent in twenty-two of twenty-four sprints across the full year, with eighty percent coverage achieved only in two sprints before reverting to zero the following sprint (EMS - EQ). The EQ submission remarks explicitly flagged the absence of unit test coverage and requested resubmission, yet no sustained remediation followed (EMS - EQ). The code quality index is also reported at zero across all sprints, and review effectiveness stands at ten percent with a single review per sprint (EMS - EQ).",
+            "condition": "The persistent absence of unit test coverage may allow latent defects to accumulate undetected in the codebase, and a future code change or integration event could trigger a quality failure that surfaces in client UAT or production.",
+            "consequence": "A defect escape in a healthcare application could compromise data integrity, trigger a client escalation, and attract compliance scrutiny, putting the engagement's quality standing and client relationship at risk."
+          },
+          "category": "Delivery Practices",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish mandatory unit test coverage gates at seventy percent minimum in the CI/CD pipeline with automated build failure for non-compliance before each sprint closure.",
+          "contingencyCorrectiveAction": "Upon detection of a production defect linked to untested code, activate immediate code freeze, conduct root-cause analysis within twenty-four hours, deploy emergency patch with full regression suite, and escalate to client delivery manager with remediation timeline.",
+          "owner": "Girish Deshi S (EM)",
+          "targetDate": "31-Jan-2025",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Testing Continuity",
+          "riskDescription": {
+            "context": "The active team operates under a co-engineering model in which the client owns all functional and regression testing roles; both functional and regression testing are recorded as unavailable on the Ascender side (EMS - Resource). Zero automated regression test cases have been executed across all twenty-four sprints, leaving the team entirely dependent on client-side manual testing to validate each sprint's output (EMS - EQ). No service-level commitment or dependency tracker governs the client's testing throughput (EMS - EQ).",
+            "condition": "The client testing team may become unavailable, reduce bandwidth, or deprioritise this engagement, leaving Ascender with no independent means to validate deliverables and no fallback testing capability.",
+            "consequence": "Sprint completion would stall, planned deliverables could not be formally accepted, and the LUT-Provider milestone in progress could slip, affecting the delivery schedule and client confidence."
+          },
+          "category": "Client Dependency",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish weekly dependency tracker with client QE lead documenting testing capacity commitments, sprint-by-sprint availability, and escalation path for bandwidth constraints before each sprint planning session.",
+          "contingencyCorrectiveAction": "If client testing capacity drops below committed level for two consecutive sprints, activate backup Ascender QE resource from bench pool, execute parallel smoke testing internally, and escalate to delivery manager for client capacity review within forty-eight hours.",
+          "owner": "Girish Deshi S (EM)",
+          "targetDate": "15-Jan-2025",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Test Automation Maturity",
+          "riskDescription": {
+            "context": "Automation has been capped at thirty to forty percent for the majority of sprints in the year, with zero automated unit, functional, and regression test cases recorded across all twenty-four sprints (EMS - EQ). An eighty-eight percent automation level was achieved in two sprints but was not sustained, reverting to forty percent the following sprint (EMS - EQ). A prior observation noting the absence of automation testing was formally closed in early 2025, yet the gap persists through the end of the reporting period (EMS - Observation, EMS - EQ).",
+            "condition": "The forty percent automation ceiling may persist without a deliberate investment plan, and as integration scope and codebase complexity grow, manual testing effort may no longer keep pace with sprint delivery demand.",
+            "consequence": "Testing would become a sprint bottleneck, increasing the risk of defect escape, reducing sprint throughput, and eroding the team's current delivery predictability."
+          },
+          "category": "Delivery Practices",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement automated regression test suite covering critical user journeys with minimum seventy percent automation target, integrated into CI/CD pipeline with bi-weekly automation coverage reviews starting next sprint.",
+          "contingencyCorrectiveAction": "Once manual testing effort exceeds team capacity by twenty percent for two consecutive sprints, reallocate one developer to full-time automation backlog reduction, engage automation CoE for tooling support, and defer low-priority feature work until automation debt is cleared.",
+          "owner": "Girish Deshi S (EM)",
+          "targetDate": "28-Feb-2025",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Governance and Risk Management",
+          "riskDescription": {
+            "context": "The project risk register is empty with no active risks documented, and no assumptions or dependencies are recorded anywhere in the project data (EMS - Risk). Milestone records carry no risk, dependency, or business-benefit fields, and several milestones whose baseline end dates have passed remain in an in-progress status with no updated forecast or commentary (EMS - Milestone). No escalation matrix, dependency tracker, or story-point commitment reporting has been established, as reflected in multiple closed observations that were never sustainably remediated (EMS - Observation).",
+            "condition": "The absence of a functioning risk register and governance artefacts may allow an emerging delivery or quality issue to develop undetected until it reaches a point where it becomes a client-visible incident.",
+            "consequence": "Without documented mitigations or escalation paths, the team would be unable to respond in a structured way, increasing the likelihood of client dissatisfaction, unplanned rework, and schedule disruption."
+          },
+          "category": "Governance/Process",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct bi-weekly risk review sessions with delivery manager and client stakeholders, populate risk register with minimum five active risks per session, and define escalation matrix with clear ownership and response timelines by end of January.",
+          "contingencyCorrectiveAction": "Should a client-visible incident occur without documented risk or mitigation, immediately convene post-incident review within twenty-four hours, document root cause and corrective actions in risk register, and present remediation plan to client within forty-eight hours.",
+          "owner": "Girish Deshi S (EM)",
+          "targetDate": "31-Jan-2025",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Reporting Reliability",
+          "riskDescription": {
+            "context": "The overall project RAG has remained Green across all dimensions throughout the year, including Quality and CSAT, while the Engineering Quotient has fluctuated between Red and Amber across twenty-two of twenty-four sprints and reached Red twice (EMS - RAG, EMS - EQ). No reason for the Green RAG status has been documented, and no Go-Green plan exists despite the persistent EQ gap (EMS - RAG). The CSAT dimension is rated Green with no supporting customer feedback, SLA, or KPI data in the system (EMS - KPI, EMS - SLA).",
+            "condition": "The misalignment between the Green RAG and the underlying Amber and Red EQ signals may persist, causing leadership and governance reviewers to assess the project as healthy when quality and process risks are actively present.",
+            "consequence": "Decisions on resource allocation, escalation thresholds, and client engagement would be based on an inaccurate health picture, delaying intervention until risks materialise as incidents."
+          },
+          "category": "Reporting/Monitoring",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Align RAG calculation methodology with EQ scoring criteria, document RAG reason and Go-Green plan in monthly governance reports, and establish quarterly RAG calibration reviews with delivery leadership to validate health signals.",
+          "contingencyCorrectiveAction": "If EQ drops to Red while RAG remains Green, trigger immediate governance escalation to delivery manager and client stakeholder, conduct health assessment workshop within one week, and publish corrected RAG with remediation roadmap.",
+          "owner": "Girish Deshi S (EM)",
+          "targetDate": "15-Feb-2025",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Contract Coverage",
+          "riskDescription": {
+            "context": "The SOW end date is recorded as December 2025, while the project remains active with sprints running through December 2026, a gap of approximately twelve months beyond the contractual period (EMS - Milestone, EMS - Project Details). No financial data is available in the system because the finance table lacks the project identifier needed to retrieve it, and the Cost RAG is rated Green without any supporting budget, actual spend, or margin data (EMS - Finance, EMS - RAG). No assumptions or dependencies related to contract extension or renewal are documented (EMS - Assumption).",
+            "condition": "The absence of financial tracking data and the gap between the SOW end date and the project's active delivery period may conceal cost overruns, billing misalignments, or uncontracted scope that only become visible at a contract review or renewal discussion.",
+            "consequence": "Discovery of financial discrepancies or uncontracted work at a contract review could trigger renegotiation, scope reduction, or a billing dispute that disrupts the engagement."
+          },
+          "category": "Contractual",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate SOW coverage with commercial team by mid-January, reconcile active delivery period against contractual end date, and initiate contract extension or amendment process with client procurement before February sprint planning.",
+          "contingencyCorrectiveAction": "Upon discovery of SOW-project period mismatch during contract review, immediately freeze non-critical scope additions, engage commercial lead to negotiate retroactive coverage or amendment, and present cost reconciliation with mitigation options to client within five business days.",
+          "owner": "Girish Deshi S (EM)",
+          "targetDate": "15-Jan-2025",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Client Relationship and Compliance",
+          "riskDescription": {
+            "context": "This risk follows from the quality failure scenario described in the first risk. The project operates in the Healthcare and Life Sciences vertical, and the application handles provider and member data for a health plan (EMS - Project Details, EMS - EQ). Zero production defects have been recorded to date, but unit test coverage has been absent in the vast majority of sprints and the code quality index is zero, meaning latent defects may exist undetected (EMS - EQ).",
+            "condition": "Should a quality failure occur in client UAT or production as a result of the accumulated unit testing gap, the client may escalate the matter beyond the delivery team, triggering a formal relationship review or compliance inquiry given the HCLS context.",
+            "consequence": "A formal escalation in a healthcare delivery context could affect contract continuity, require external audit or remediation, and damage the client relationship in a way that is difficult to recover quickly."
+          },
+          "category": "Customer/Stakeholder",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct monthly quality assurance reviews with client stakeholders documenting test coverage metrics, defect trends, and remediation plans, and establish joint quality governance board with HCLS compliance representation by end of January.",
+          "contingencyCorrectiveAction": "If client escalates quality concern to executive level, activate crisis response team within four hours, conduct immediate impact assessment on affected data, engage legal and compliance advisors, and present remediation roadmap with external audit option to client within forty-eight hours.",
+          "owner": "Girish Deshi S (EM)",
+          "targetDate": "31-Jan-2025",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Service Commitments",
+          "riskDescription": {
+            "context": "No SLA or KPI data has been captured in the project system, and no customer feedback records exist (EMS - SLA, EMS - KPI). The CSAT dimension of the overall RAG is rated Green, but this rating is not supported by any measurement, score, or client-reported data (EMS - RAG). The client reviews and governance feedback query also failed, indicating that MBR and QBR records are not accessible (EMS - Warnings).",
+            "condition": "The absence of SLA targets, KPI actuals, and client feedback may leave the team unaware of emerging client dissatisfaction, allowing concerns to build without any internal signal until the client raises them directly.",
+            "consequence": "An undetected decline in client satisfaction could surface as a formal complaint, a request for service review, or a decision not to extend the engagement beyond the current period."
+          },
+          "category": "Reporting/Monitoring",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Define minimum five SLA and KPI metrics with client stakeholders covering delivery timeliness, defect resolution, and satisfaction scoring, implement monthly measurement and review cadence starting February sprint.",
+          "contingencyCorrectiveAction": "If client raises dissatisfaction concern without prior internal signal, conduct immediate stakeholder feedback session within three business days, document concerns in service improvement plan, and establish weekly check-ins with client delivery lead until satisfaction trend improves.",
+          "owner": "Girish Deshi S (EM)",
+          "targetDate": "15-Feb-2025",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Knowledge Continuity",
+          "riskDescription": {
+            "context": "No lessons learned or best practices have been documented at any point in the project lifecycle, and a closed observation confirms that all previously offboarded resources departed without knowledge capture, case studies, or repository artefacts (EMS - Observation). The active team consists of two to three members, and the previously fully-owned team was deactivated without documented transition rationale (EMS - Resource). No skill matrix or gap analysis has been maintained (EMS - Observation).",
+            "condition": "The absence of documented knowledge and the small active team size may leave the project without adequate continuity if one or more team members become unavailable, as there is no repository of decisions, practices, or institutional knowledge to draw on.",
+            "consequence": "Loss of a team member would create a knowledge gap that cannot be filled from project documentation, causing delays in onboarding a replacement, increased risk of rework, and potential disruption to sprint delivery."
+          },
+          "category": "Knowledge Continuity",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct sprint retrospectives with documented lessons learned and architectural decision records stored in project repository, complete skill matrix for all active team members, and establish monthly knowledge-sharing sessions with recorded walkthroughs by end of February.",
+          "contingencyCorrectiveAction": "Should a team member depart with less than two weeks notice, immediately engage backup resource from bench or adjacent project, conduct knowledge transfer sessions with remaining team members, and extend sprint duration by one week to accommodate onboarding ramp-up.",
+          "owner": "Girish Deshi S (EM)",
+          "targetDate": "28-Feb-2025",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Contract Coverage",
+          "riskDescription": {
+            "context": "This risk follows from the financial visibility gap described in the sixth risk. The SOW end date has passed and the project is operating beyond the contracted period with no financial data available to confirm billing alignment (EMS - Milestone, EMS - Finance). No change request, contract extension, or renewal documentation is referenced in the project system (EMS - Assumption).",
+            "condition": "If a cost overrun or billing misalignment is discovered during a contract review or renewal discussion, the client may seek to renegotiate terms, reduce scope, or recover uncontracted costs.",
+            "consequence": "A renegotiation triggered by financial discrepancies could result in scope reduction, margin compression, or early termination of the engagement, affecting both delivery continuity and commercial outcomes."
+          },
+          "category": "Contractual",
+          "probability": "Unlikely",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Reconcile financial actuals against SOW budget with commercial team by mid-January, document any variance or uncontracted scope, and secure written client acknowledgement of extended delivery period before February billing cycle.",
+          "contingencyCorrectiveAction": "If financial discrepancy surfaces during contract review, immediately engage commercial lead and legal counsel, prepare cost reconciliation with supporting documentation, offer scope adjustment or credit options, and negotiate amendment with client procurement within ten business days.",
+          "owner": "Girish Deshi S (EM)",
+          "targetDate": "15-Jan-2025",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Delivery Efficiency",
+          "riskDescription": {
+            "context": "Platform adoption has been recorded at zero percent across all twenty-four sprints, and AI tools are marked as not used in every sprint submission (EMS - EQ). The team currently meets its velocity targets through manual effort, but the integration stage and microservices architecture introduce growing complexity that manual approaches may not scale to address efficiently (EMS - EQ, EMS - Project Details).",
+            "condition": "The continued absence of platform and AI tool adoption may limit the team's ability to absorb increased complexity or scope growth without a proportional increase in manual effort.",
+            "consequence": "Delivery throughput could plateau or decline relative to growing demand, requiring additional headcount or extended timelines to maintain current output levels."
+          },
+          "category": "Delivery Practices",
+          "probability": "Possible",
+          "impact": "Low",
+          "rag": "Green",
+          "mitigationPreventiveAction": "Evaluate platform and AI tooling options with AVA team by end of January, pilot one code generation or test automation tool in February sprint, and measure productivity impact against baseline velocity.",
+          "contingencyCorrectiveAction": "If sprint velocity drops below baseline by fifteen percent for two consecutive sprints due to complexity growth, allocate additional developer capacity from bench pool and defer non-critical feature work until velocity stabilizes.",
+          "owner": "Girish Deshi S (EM)",
+          "targetDate": "31-Jan-2025",
+          "status": "Open",
+          "reasoning": ""
+        }
+      ]
+    }
+  ]
+}
