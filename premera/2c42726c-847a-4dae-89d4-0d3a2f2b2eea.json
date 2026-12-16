@@ -1,0 +1,459 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT",
+        "Project Artifacts"
+      ],
+      "sourcesNotAvailable": [],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R-001",
+          "subjectArea": "Mass Producer Onboarding",
+          "riskDescription": {
+            "context": "The application and supporting infrastructure have been fully deployed to production, and a big-bang rollout approach was chosen to onboard over 2,500 producers simultaneously. End-to-end registration was validated with a small pilot group of 11 users prior to the mass send, and the outcome of the mass onboarding was still awaited at the time of the last status report.",
+            "condition": "",
+            "consequence": "If issues such as authentication failures, integration errors, or registration processing failures emerge during or after the mass onboarding event, producers would lose access to the portal, disrupting their ability to manage their book of business, damaging client confidence in the solution, and requiring an unplanned remediation cycle that could extend the engagement beyond its current contractual term."
+          },
+          "category": "Operational/Support",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement real-time monitoring of registration processing rates, authentication success rates, and integration response times during rollout to detect anomalies immediately.",
+          "contingencyCorrectiveAction": "Upon detection of registration failure rate exceeding 5%, halt the mass send immediately, engage the incident response team, isolate the root cause, deploy a hotfix or rollback to the last stable build, and communicate revised onboarding timeline to affected producers within 24 hours.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "22-Oct-2026",
+          "status": "Open",
+          "reasoning": "The ALT deck explicitly names rollback as the risk if issues arise during mass onboarding, and the scale difference between the eleven-user pilot and the full production population makes failure plausible. A similar-project pattern of integrated release deployment challenges corroborates the elevated likelihood, and no phased fallback strategy is documented."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R-002",
+          "subjectArea": "Scope Governance",
+          "riskDescription": {
+            "context": "The project has absorbed approximately 14 scope changes equivalent to nearly a full sprint of additional effort, and the work assignment defines a formal change control process requiring a written amendment for approved changes. No formal change orders have been executed to date despite the volume of absorbed changes, and the mitigation plan for the open scope risk has not yet been finalized.",
+            "condition": "",
+            "consequence": "Further scope additions, including the dual-role requirement currently under discussion and ongoing data mapping adjustments, may continue to be absorbed informally without a formal change order, creating disputed obligations, exposing the engagement to contractual ambiguity, and reducing the team's capacity to deliver the committed baseline, potentially affecting the client relationship if expectations diverge from what is contractually covered."
+          },
+          "category": "Scope/Change Control",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish formal change request procedure requiring written approval and impact assessment for all scope additions, and present absorbed changes log to governance for retrospective formalization.",
+          "contingencyCorrectiveAction": "If further scope additions are requested without formal approval, escalate to joint leadership governance immediately, freeze acceptance of new scope items, and rebaseline the delivery plan with the customer to prioritize critical-path functionality and defer non-essential features to protect the production rollout.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "31-Jul-2026",
+          "status": "Open",
+          "reasoning": "The pattern of absorbing scope informally is already established and the open risk has no finalized mitigation, making continuation likely. A similar-project pattern of scope absorbed without approved change orders is a well-documented recurring risk, and the dual-role requirement and data mapping discussions represent active triggers for further additions."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R-003",
+          "subjectArea": "Security Remediation",
+          "riskDescription": {
+            "context": "Security scans have identified 86 CVEs (4 Critical, 82 High) on the container base image and 190 code smells (2 Critical, 80 Major), all currently in-progress remediation. The penetration test has not yet been conducted, and the approach for it remains an open decision pending approval.",
+            "condition": "",
+            "consequence": "If the critical and high-severity vulnerabilities are not fully remediated and the penetration test is not completed and cleared before production release, unresolved security weaknesses could expose the client to regulatory and compliance risk, data loss, and reputational damage, and may block the client's own security team from approving the production deployment."
+          },
+          "category": "Security/Compliance",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Prioritize remediation of all Critical and High CVEs by upgrading base image and dependencies, and schedule penetration test immediately post-ACPT deployment with two-week buffer before UAT sign-off.",
+          "contingencyCorrectiveAction": "If Critical CVEs cannot be remediated before UAT sign-off, engage client InfoSec team to assess risk acceptance for known vulnerabilities, implement compensating controls such as network segmentation and enhanced monitoring, and defer production deployment until remediation is complete or formal risk acceptance is documented.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "Critical and high CVEs are confirmed open in the current build and the penetration test approach is still undecided, making it likely that at least some findings will remain unresolved as the production window approaches. A similar-project pattern of security vulnerabilities rated as severe and likely corroborates the high impact in a regulated healthcare context."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R-004",
+          "subjectArea": "Client-Side Integration Dependency",
+          "riskDescription": {
+            "context": "Several client-side dependencies remain open, including the delivery of 4 additional data fields from the upstream data platform (ETA 30 July), the federated authentication integration with the client's identity provider, and the upstream data setup required for integration and end-to-end test scenarios. These are on the critical path for UAT readiness.",
+            "condition": "",
+            "consequence": "If the client-side teams responsible for these deliverables do not provide the required data fields, authentication configuration, or test data within the expected windows, the team may be unable to complete integration testing and prepare for UAT on schedule, compressing or blocking the UAT window, reducing the time available for defect resolution before the planned production deployment, and forcing a renegotiation of the go-live approach with the client."
+          },
+          "category": "Dependency",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct daily collaboration calls with Data Hub and Edge teams to track upstream data setup progress, and escalate to joint leadership if 30 July delivery date is at risk.",
+          "contingencyCorrectiveAction": "If Data Hub 4 premium fields are not delivered by 30 July, rebaseline UAT scope to test all other scenarios first, defer premium field validation to a separate test cycle post-5 August, and communicate revised UAT sign-off date to stakeholders immediately to protect the production deployment window.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "30-Jul-2026",
+          "status": "Open",
+          "reasoning": "Multiple client-side dependencies are simultaneously open and on the critical path, with near-term ETAs that leave no buffer. A similar-project pattern of external team deliverables arriving late and blocking downstream integration activities supports the elevated likelihood."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R-005",
+          "subjectArea": "Contractual Coverage Gap",
+          "riskDescription": {
+            "context": "The work assignment has an original term ending 31 August 2026, while the project end date recorded in the project management system extends to 31 December 2026, and the hypercare period is defined as four weeks post go-live. No formal amendment extending the work assignment term has been documented in the available artifacts.",
+            "condition": "",
+            "consequence": "If the rollout, hypercare, or any remediation activity extends beyond the current work assignment term without a signed amendment, the team may be delivering work outside the agreed contractual period, creating disputed obligations regarding payment, scope, and liability, and affecting the client relationship if the engagement terms are challenged at close-out."
+          },
+          "category": "Contractual",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Initiate formal work assignment amendment process immediately to extend term through 31 December 2026, covering hypercare period and any post-rollout stabilization activities.",
+          "contingencyCorrectiveAction": "If formal amendment cannot be executed before 31 August, obtain email approval from client signatory to proceed under Notice to Mobilize for the extended period, and establish interim contractual arrangement documenting scope, payment terms, and liability coverage for work performed beyond the original term.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "15-Aug-2026",
+          "status": "Open",
+          "reasoning": "The gap between the work assignment end date and the project end date is a documented structural mismatch, and the big-bang rollout risk increases the probability that remediation activity will extend into the uncovered period. A similar-project pattern of engagements operating without a signed SOW or amendment is a recurring contractual risk."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R-006",
+          "subjectArea": "UAT Readiness",
+          "riskDescription": {
+            "context": "UAT has not yet commenced and is at zero percent completion as of the last status report, with the sign-off target of 14 August 2026 approaching. The availability of UAT test cases from the client has been flagged as a support requirement, and UAT stakeholder nomination and availability have not yet been confirmed.",
+            "condition": "",
+            "consequence": "If the client does not provide UAT test cases early and does not confirm the availability of business stakeholders for UAT execution, the UAT phase may start late or proceed with insufficient business coverage, increasing the risk that business-critical defects reach production, and a delayed UAT sign-off would push the production deployment and rollout, compressing the hypercare window."
+          },
+          "category": "Customer/Stakeholder",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Escalate UAT test case and stakeholder availability request to client Product Owner and business leadership immediately, and propose draft test scenarios based on requirements for early review.",
+          "contingencyCorrectiveAction": "If UAT test cases are not provided by 1 August, proceed with UAT using team-developed test scenarios covering critical user journeys, obtain client approval for the test approach, and schedule a post-UAT validation cycle with business stakeholders to confirm acceptance before production deployment.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "UAT is at zero percent with the sign-off target close, client test case availability is an open support request, and stakeholder availability is unconfirmed, making a compressed or delayed UAT cycle likely. A similar-project pattern of UAT sign-off blocking deployment and no dedicated UAT team being identified corroborates the high impact."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R-007",
+          "subjectArea": "AAVA Agent Integration",
+          "riskDescription": {
+            "context": "Integration of the proprietary agent framework with the client's tools (SharePoint, Azure Blob, ADO) is a prerequisite for full agent development, and this integration was not complete at the time of the last status report, requiring the team to use atomic agents and plan refactoring once tools become available. The agent framework license is limited to the work assignment term, after which deliverables must function independently.",
+            "condition": "",
+            "consequence": "If the tool integration with the client's platforms is not completed in time to allow full agent development and refactoring before the end of the engagement, the delivered agents may not meet the expected automation capabilities or may require significant rework post-handover, reducing the automation efficiencies the client expects from the solution, increasing manual effort during hypercare and beyond, and triggering disputes about whether the agreed deliverables have been met."
+          },
+          "category": "Third-Party",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Prioritize common tool integration points with client infrastructure team, track progress via weekly governance, and document AAVA limitations per task-type with prompt-engineering workarounds to maintain productivity.",
+          "contingencyCorrectiveAction": "If AAVA tool integration remains unavailable by 1 September, use external tools in place of AAVA agents for remaining automation tasks, assess licensing costs and resource upskilling requirements, and communicate revised agent capability expectations to client leadership to manage expectations on automation efficiencies.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "31-Aug-2026",
+          "status": "Open",
+          "reasoning": "The tool integration dependency has been open since early in the engagement and has already forced a workaround approach, making it likely that refactoring will be needed within a compressed remaining timeline. A similar-project pattern of agent platform non-functionality causing delivery delays corroborates the risk."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R-008",
+          "subjectArea": "Production Deployment Approval",
+          "riskDescription": {
+            "context": "The planned dark deployment to production requires approval from the client's engineering team, and this approval was pending as of the last status report. The production deployment is on the critical path for the rollout.",
+            "condition": "",
+            "consequence": "If the client's engineering team delays or conditions its approval for the production deployment, the team may be unable to proceed with the planned deployment approach on the agreed date, pushing the production deployment and the subsequent rollout, compressing the hypercare window and potentially requiring a renegotiation of the go-live approach and timeline with the client."
+          },
+          "category": "Customer/Stakeholder",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Align with client engineering team by 10 July to confirm release calendar, required approvals, deployment sequence, and all prerequisites for production release during the planned window.",
+          "contingencyCorrectiveAction": "If production deployment approval is delayed beyond 20 August, re-baseline the cutover and go-live plan immediately, identify the earliest available release window, communicate revised rollout date to all stakeholders, and adjust hypercare period accordingly to protect the four-week support commitment.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "10-Jul-2026",
+          "status": "Open",
+          "reasoning": "The approval is a single client-side gate with no confirmed timeline, and similar-project patterns show that deployment window constraints and approval cycles can cause slippage. The impact is high because the entire rollout sequence depends on this approval."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R-009",
+          "subjectArea": "Data Mapping and Design Stability",
+          "riskDescription": {
+            "context": "Data mapping values for several fields are still under discussion with the client and upstream data teams, and the project team has noted that if these discussions lead back to design-level changes such as entity stitching, there could be a time impact. The dual-role requirement is also under active discussion with no decision recorded.",
+            "condition": "",
+            "consequence": "If the data mapping discussions or the dual-role requirement result in design-level changes after integration testing has progressed, the team may need to rework integration logic, update test cases, and re-execute affected test scenarios, expanding the testing scope, consuming sprint capacity that is already committed to UAT preparation, and introducing new defects into components that have already been validated, reducing confidence in the release."
+          },
+          "category": "Scope/Change Control",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish weekly handshake with business and Data Hub teams on data mappings and field values, and escalate any discrepancies requiring design changes to governance immediately for impact assessment.",
+          "contingencyCorrectiveAction": "If design-level changes are required post-integration testing, rebaseline the impacted scope and delivery plan with the customer, prioritize critical-path functionality, defer the dual-role requirement and affected data mapping changes to a post-production release, and agree on phased delivery to protect the overall production rollout.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "15-Jul-2026",
+          "status": "Open",
+          "reasoning": "Both the data mapping discussion and the dual-role requirement are explicitly flagged as open items with potential design impact, and a similar-project pattern of schema and design gaps surfacing late in the cycle causing significant rework supports the high impact rating."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R-010",
+          "subjectArea": "Agent Hardening and Production Behavior",
+          "riskDescription": {
+            "context": "Inadequate agent hardening has been identified as an open issue, with the risk that agents may exhibit inconsistent behavior in production. The single available language model may underperform on specific tasks and prevents the use of an automated reviewer agent, requiring manual review checkpoints.",
+            "condition": "",
+            "consequence": "If agent hardening is not completed and validated before the portal goes live, agents integrated into the portal's workflows may produce inconsistent or incorrect outputs in production scenarios that were not covered during testing, requiring manual intervention to correct outputs, increasing support effort during hypercare, and undermining client confidence in the AI-assisted capabilities of the portal."
+          },
+          "category": "Technical/Architecture",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Define agent hardening checklist covering scenario testing, fallback logic, and output validation, and implement human review checkpoint for all agent-generated outputs before production release.",
+          "contingencyCorrectiveAction": "If agent inconsistencies are detected in production, increase the frequency and rigor of manual review of agent outputs, implement human-in-the-loop validation for critical decisions, establish fallback to rule-based systems for high-stakes operations, and maintain audit logs of all outputs for post-incident analysis.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "10-Aug-2026",
+          "status": "Open",
+          "reasoning": "Agent hardening is an explicitly open issue with no confirmed resolution, and the single-model constraint limits the automated review capability that would normally catch inconsistencies. A similar-project pattern of multi-agent orchestration and production hardening gaps supports the high impact in a live production context."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R-011",
+          "subjectArea": "Environment Readiness",
+          "riskDescription": {
+            "context": "The ACPT environment has been deployed but Azure Front Door and DNS configuration completion is still a planned sprint goal, and the UAT environment has not yet been provisioned. No dedicated infrastructure or DevOps resource is assigned to the project; the supporting engineer is engaged on an as-needed basis only.",
+            "condition": "",
+            "consequence": "If the ACPT environment configuration is not completed and the UAT environment is not provisioned in time, the team may be unable to execute integration and UAT testing in a stable, production-representative environment, and testing conducted in an incomplete or misconfigured environment may not surface environment-specific defects, leading to issues that only appear in production, and could delay UAT sign-off if the environment is not ready when business stakeholders are available."
+          },
+          "category": "Environment/Infrastructure",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Communicate environment requirements early to infrastructure team, submit UAT environment provisioning request immediately with regular follow-ups, and create plan and timeline for ACPT Azure Front Door and DNS completion by Sprint 3 end.",
+          "contingencyCorrectiveAction": "If UAT environment is not provisioned by 1 August, execute UAT in ACPT environment with documented configuration differences, obtain client approval for the approach, and schedule a post-UAT validation cycle in production-equivalent environment before go-live to confirm acceptance.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "ACPT configuration is incomplete and UAT environment provisioning has not started, with the UAT window approaching and no dedicated infrastructure resource to accelerate the work. A similar-project pattern of environment setup delays blocking testing activities corroborates the risk."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R-012",
+          "subjectArea": "Knowledge Continuity",
+          "riskDescription": {
+            "context": "The automation testing resource who held expertise in the original test automation framework was rolled off the project following a technology stack change, and no formal knowledge transfer or documentation of the transition is noted in the available artifacts. The project relies on a small team with concentrated domain knowledge across integration, agent development, and infrastructure.",
+            "condition": "",
+            "consequence": "If one or more of the remaining engineers with concentrated domain knowledge in integration, agent orchestration, or infrastructure were to leave the project before hypercare is complete, the knowledge required to support and stabilize the portal may not be adequately documented or transferred, reducing the team's ability to diagnose and resolve production issues during hypercare, increasing the risk of unresolved incidents, and affecting the client's confidence in the support model post-handover."
+          },
+          "category": "Knowledge Continuity",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Document critical tasks, processes, architecture, workflows, and credentials owned by key team members, and conduct technical walkthroughs for backup resources to capture knowledge in centralized repository.",
+          "contingencyCorrectiveAction": "Upon notification of key engineer departure, leverage notice period to execute detailed transition plan including knowledge handovers, task delegation, and workload redistribution, secure customer agreement for transitioning team member to provide support to new team member during initial hypercare phase, and engage practice team for training support as needed.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "15-Aug-2026",
+          "status": "Open",
+          "reasoning": "The prior resource transition without documented knowledge transfer establishes a pattern, and the project is in a critical phase where domain knowledge is most needed. A similar-project pattern of key engineer attrition causing knowledge gaps and delivery dependency is a well-documented recurring risk."
+        },
+        {
+          "sNo": 13,
+          "riskId": "R-013",
+          "subjectArea": "Citrix Environment Stability",
+          "riskDescription": {
+            "context": "The client-provided Citrix environment is experiencing ongoing slowness and timeouts that are impacting the team's ability to work effectively, and this has been flagged as an open challenge in the most recent status report. Network connectivity and Citrix access are assumed to be provided and maintained by the client as a project assumption.",
+            "condition": "",
+            "consequence": "If the Citrix performance issues persist or worsen as the team moves into the intensive UAT and pre-production phases, team members may be unable to access the systems needed to execute testing, resolve defects, or support the production deployment, reducing effective working hours across the team, compressing the time available for UAT execution and defect resolution, and delaying the production deployment if critical activities cannot be completed on time."
+          },
+          "category": "Environment/Infrastructure",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Escalate Citrix slowness and timeout issues to client IT support immediately, request Windows license version update and network optimization, and track resolution progress via daily status reports.",
+          "contingencyCorrectiveAction": "If Citrix instability persists beyond 31 July, implement VDI support coverage during offshore hours to ensure continuous support and minimize downtime, adjust sprint planning to prioritize tasks that can be completed during stable connectivity windows, and communicate productivity impact to client leadership with revised timeline if necessary.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "31-Jul-2026",
+          "status": "Open",
+          "reasoning": "The Citrix issue is confirmed open and ongoing with no resolution noted, and a similar-project pattern of VDI slowness causing several hours of daily productivity loss per team member supports the medium impact rating given the approaching high-intensity delivery phases."
+        },
+        {
+          "sNo": 14,
+          "riskId": "R-014",
+          "subjectArea": "Hypercare and Support Transition",
+          "riskDescription": {
+            "context": "The work assignment defines a four-week hypercare period post go-live, after which the engagement is expected to conclude. The project end date in the project management system extends beyond the work assignment term, and no post-hypercare support model or handover plan is documented in the available artifacts.",
+            "condition": "",
+            "consequence": "If the client's internal teams are not prepared to take over support of the portal at the end of hypercare, or if the knowledge transfer and documentation required for a smooth handover are not completed during the engagement, the client may request continued support beyond the agreed term, creating work outside contractual coverage, and an unprepared client support team could lead to unresolved production incidents that damage the client relationship."
+          },
+          "category": "Operational/Support",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Develop detailed transition plan including knowledge handovers, task delegation, and project handover activities, and conduct transition training and handoff procedures with client support team during hypercare period.",
+          "contingencyCorrectiveAction": "If client support team is not ready to assume full support at end of hypercare, negotiate interim support extension with defined scope and payment terms, provide VDI support coverage during offshore hours to ensure continuous support, and minimize disruption during the transition phase by maintaining backup resources until client team is fully operational.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "15-Sep-2026",
+          "status": "Open",
+          "reasoning": "The gap between the work assignment term and the project end date, combined with the absence of a documented handover plan, makes it plausible that the transition will not be fully prepared. A similar-project pattern of knowledge transfer gaps at project close causing operational readiness issues supports this risk."
+        },
+        {
+          "sNo": 15,
+          "riskId": "R-015",
+          "subjectArea": "LLM Platform Constraint",
+          "riskDescription": {
+            "context": "Only a single language model is available within the agent development platform, which may underperform on specific task types and prevents the use of an automated reviewer agent, requiring manual review checkpoints to compensate. Agent learning is also flagged as an open issue, noting that limited training datasets may delay agent maturity and expected productivity gains.",
+            "condition": "",
+            "consequence": "If the single available language model continues to underperform on specific tasks and no additional model access is obtained, the team may need to sustain manual review effort throughout the remaining development and testing phases, consuming engineering capacity that is needed for defect resolution and UAT support, and agents that do not meet expected productivity benchmarks could reduce the perceived value of the solution to the client at handover."
+          },
+          "category": "Product/Platform Limitation",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Document LLM limitations per task-type, use prompt-engineering workarounds to improve output quality, and build human review checkpoint for all agent-generated outputs to maintain quality standards.",
+          "contingencyCorrectiveAction": "If LLM underperformance blocks agent productivity gains, increase the frequency and rigor of manual review of agent outputs, revisit estimates and timelines for agent-assisted features, and communicate revised agent capability expectations to client leadership to manage expectations on automation efficiencies.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "15-Aug-2026",
+          "status": "Open",
+          "reasoning": "The single-model constraint is a confirmed open issue with a documented workaround that adds manual effort, and the agent learning risk is also open with no confirmed resolution. A similar-project pattern of AI framework uncertainty causing delays and decreased efficiency supports the medium impact."
+        },
+        {
+          "sNo": 16,
+          "riskId": "R-016",
+          "subjectArea": "Client Template and Output Alignment",
+          "riskDescription": {
+            "context": "An open issue notes that unavailability or late discovery of client-specific output formats may lead to agent outputs not meeting expected formats, requiring rework and delivery delays. Data mapping values are still being discussed, and possible design changes may impact timelines.",
+            "condition": "",
+            "consequence": "If the client's expected output formats and reporting standards for agent-generated content are not confirmed and validated before the agents are finalized, the delivered outputs may not align with the client's operational templates and workflows, requiring rework of agent prompts, output schemas, and associated test cases, consuming capacity during the UAT and hypercare phases and potentially delaying the client's acceptance of the agent-assisted features."
+          },
+          "category": "Customer/Stakeholder",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Request sample templates and reporting formats from client during early discovery, define output format standards for agents, and validate sample agent outputs with SMEs before scale development.",
+          "contingencyCorrectiveAction": "If client-specific output formats are discovered late, prepare revised delivery plan for client review and approval, prioritize rework of critical agent outputs, defer non-essential format adjustments to post-production release, and communicate timeline impact to stakeholders immediately.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "31-Jul-2026",
+          "status": "Open",
+          "reasoning": "The client template alignment issue is an explicitly open risk with no confirmed resolution, and the ongoing data mapping discussions indicate that output format requirements are still being clarified. A similar-project pattern of late discovery of client-specific formats causing rework corroborates the risk."
+        },
+        {
+          "sNo": 17,
+          "riskId": "R-017",
+          "subjectArea": "DevOps Resource Continuity",
+          "riskDescription": {
+            "context": "No dedicated infrastructure or DevOps resource is assigned to the project; the supporting engineer is engaged on an as-needed basis from another team. The ACPT environment configuration and production deployment pipeline are still being completed.",
+            "condition": "",
+            "consequence": "If the on-need infrastructure engineer becomes unavailable due to competing priorities on their primary team, the project may lack the expertise needed to complete environment configuration, resolve pipeline issues, or support the production deployment, and infrastructure gaps during the production deployment window could delay the go-live, force the team to operate with incomplete environment configurations, or result in deployment errors that require rollback and remediation."
+          },
+          "category": "Resource/Talent",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Develop transition plan for backup infrastructure resource, communicate environment requirements early to infrastructure team, and submit provisioning requests proactively with regular follow-ups to minimize dependency on single resource.",
+          "contingencyCorrectiveAction": "If on-need infrastructure engineer becomes unavailable during production deployment window, engage practice team for infrastructure support, escalate to client infrastructure team for direct support, and adjust deployment timeline if necessary to protect release quality and stability.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "20-Aug-2026",
+          "status": "Open",
+          "reasoning": "The reliance on a shared resource with no dedicated commitment creates a single-point dependency that is vulnerable to competing priorities, particularly as the project enters its most infrastructure-intensive phase. A similar-project pattern of no dedicated DevOps resource causing environment delays supports this risk."
+        },
+        {
+          "sNo": 18,
+          "riskId": "R-018",
+          "subjectArea": "AAVA License Continuity",
+          "riskDescription": {
+            "context": "The proprietary agent framework used in the solution is licensed only for the duration of the work assignment, and the work assignment specifies that deliverables must function without the framework after the term ends. The framework integration with client tools is still incomplete, and refactoring is planned once integration is available.",
+            "condition": "",
+            "consequence": "If the refactoring required to make the deliverables function independently of the agent framework is not completed and validated before the work assignment term ends, the portal's agent-assisted features may cease to function correctly after the engagement closes, creating a support and operational gap for the client, potentially requiring an unplanned extension of the engagement or a separate remediation effort to restore functionality."
+          },
+          "category": "Contractual",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Prioritize AAVA refactoring to remove framework dependency by 31 August, validate that deliverables function without AAVA post-term, and document all agent capabilities and limitations in handover documentation.",
+          "contingencyCorrectiveAction": "If AAVA refactoring cannot be completed before work assignment term ends, negotiate interim license extension with AAVA platform team, assess licensing costs and operational impact, and communicate revised agent capability expectations to client leadership to manage expectations on post-term functionality.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "31-Aug-2026",
+          "status": "Open",
+          "reasoning": "The license limitation is a contractual constraint explicitly documented in the work assignment, and the incomplete tool integration means the refactoring needed to remove the dependency has not yet started. The risk is plausible but rated possible because the work assignment term provides a defined window to complete the refactoring."
+        },
+        {
+          "sNo": 19,
+          "riskId": "R-019",
+          "subjectArea": "Governance Communication",
+          "riskDescription": {
+            "context": "The work assignment defines a governance structure including quarterly business reviews, monthly program progress reviews, and sprint reviews, but no QBR or monthly review artifacts are included in the available project documentation. The project is on the ALT watchlist, indicating elevated visibility at the delivery excellence level.",
+            "condition": "",
+            "consequence": "If the formal governance cadence defined in the work assignment is not consistently executed, particularly the monthly program progress reviews, stakeholders may not receive timely visibility into open risks, scope changes, and dependency status, allowing open risks and scope additions to accumulate without senior stakeholder awareness, reducing the client's ability to make informed decisions about the rollout approach and increasing the likelihood of escalation if issues surface unexpectedly."
+          },
+          "category": "Governance/Process",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish governance plan with customer and leadership within first two weeks of project, share weekly reports on knowledge transfer and risk progress, and demonstrate progress against agreed improvement actions.",
+          "contingencyCorrectiveAction": "If formal governance cadence cannot be established, increase frequency of governance meetings with client when issues arise to monitor perception and address concerns promptly, escalate open risks and scope changes to joint leadership governance immediately, and communicate timeline adjustments early to manage expectations.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "31-Jul-2026",
+          "status": "Open",
+          "reasoning": "The absence of QBR and monthly review artifacts in the project record, combined with the watchlist status, suggests that formal governance cadence may not be fully established. A similar-project pattern of missing or unclear status updates leading to client communication and relationship risk supports this assessment."
+        },
+        {
+          "sNo": 20,
+          "riskId": "R-020",
+          "subjectArea": "Tool and API Invocation Reliability",
+          "riskDescription": {
+            "context": "An open issue identifies that agent dependency on external tools may result in execution failures impacting automation continuity, and the mitigation plan includes retry logic, timeout handling, and graceful degradation paths. The portal integrates with multiple external systems including the upstream data platform, identity provider, and event messaging services.",
+            "condition": "",
+            "consequence": "If external tool or API invocations fail intermittently in production due to network issues, rate limits, or upstream service instability, the agents embedded in the portal may produce incomplete or failed outputs without adequate fallback handling, requiring manual intervention to complete affected workflows, increasing support burden during hypercare, and affecting producer experience if failures occur during the onboarding or book-of-business access flows."
+          },
+          "category": "Technical/Architecture",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement retry logic and timeout handling for all external API invocations, monitor tool reliability via Application Insights, and design graceful degradation paths for agent workflows to maintain continuity.",
+          "contingencyCorrectiveAction": "If external tool or API invocations fail in production, increase the frequency and rigor of manual intervention to complete affected workflows, implement fallback to manual processing for critical operations, escalate to upstream service teams for resolution, and maintain audit logs of all failures for post-incident analysis.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "10-Aug-2026",
+          "status": "Open",
+          "reasoning": "The tool and API invocation failure risk is an explicitly open issue, and the portal's reliance on multiple external integration points in production makes intermittent failures plausible. The impact is medium because the mitigation plan includes fallback logic, which, if implemented, limits the blast radius."
+        },
+        {
+          "sNo": 21,
+          "riskId": "R-021",
+          "subjectArea": "Disaster Recovery Readiness",
+          "riskDescription": {
+            "context": "A multi-region deployment and Azure Front Door configuration for disaster recovery has been logged as a pending scope change with small-to-medium effort, and no decision on its inclusion has been recorded in the available artifacts. The portal is intended to serve all lines of business for the client's producer population.",
+            "condition": "",
+            "consequence": "If the disaster recovery strategy is not agreed upon and implemented before the portal goes live, the production environment may lack the resilience required to recover from a regional outage or infrastructure failure within an acceptable timeframe, leaving all producers unable to access the portal, disrupting business operations across all lines of business and potentially triggering contractual obligations related to availability and service continuity."
+          },
+          "category": "Environment/Infrastructure",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish comprehensive backup plan including regular backups, offsite storage, and formal disaster recovery plan, and obtain client decision on multi-region deployment scope by 31 July.",
+          "contingencyCorrectiveAction": "If disaster recovery strategy is not implemented before go-live, implement enhanced monitoring and alerting for production environment, establish escalation path to Azure support for regional outage response, document recovery procedures for infrastructure failure scenarios, and communicate availability limitations to client leadership to manage expectations on service continuity.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "31-Jul-2026",
+          "status": "Open",
+          "reasoning": "The DR strategy is an open pending scope item with no decision, and the portal's broad user base makes the consequence of an unrecoverable outage significant. The likelihood is possible because the item may be deferred or descoped, but the absence of a decision creates a gap that could persist to go-live."
+        },
+        {
+          "sNo": 22,
+          "riskId": "R-022",
+          "subjectArea": "Engagement Wind-Down",
+          "riskDescription": {
+            "context": "The work assignment includes a termination clause allowing the client to terminate with five business days' written notice, with a commitment to use reasonable efforts to facilitate an orderly wind-down and transition. The project is on the ALT watchlist during a critical rollout phase.",
+            "condition": "",
+            "consequence": "If the client exercises the termination clause during or immediately after the rollout phase, particularly if the mass onboarding encounters issues, the team may have insufficient time to complete knowledge transfer, documentation, and transition activities, leaving the client without adequate documentation and transition support, increasing the risk of operational failures post-handover and creating reputational risk for the delivery organization."
+          },
+          "category": "Contractual",
+          "probability": "Unlikely",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Develop detailed transition plan for outgoing resources including knowledge handovers, task delegation, and project handover activities, and maintain current documentation of critical tasks, processes, and credentials throughout engagement.",
+          "contingencyCorrectiveAction": "Upon receipt of termination notice, leverage five-day notice period to execute knowledge transfer of critical elements, document tasks and processes owned by departing members, conduct project transition and handover activities, and minimize disruption during the transition phase by providing backup resources until client team is fully operational.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "31-Aug-2026",
+          "status": "Open",
+          "reasoning": "Client sentiment has been positive and no escalations are documented, making termination unlikely, but the short notice period in the contract and the watchlist status during a high-risk rollout phase make the consequence severe enough to warrant monitoring. The impact is high because a five-day wind-down window is insufficient for an orderly transition."
+        }
+      ]
+    }
+  ]
+}
