@@ -1,0 +1,140 @@
+{
+  "clientName": "SCAN Group",
+  "projects": [
+    {
+      "projectId": "11300",
+      "projectName": "SCAN Group - SOW 9 - Microservices for DSO Application",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS"
+      ],
+      "sourcesNotAvailable": [
+        "ALT",
+        "Project Artifacts"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Quality Assurance Control",
+          "riskDescription": {
+            "context": "EQ remains Amber in most reported sprints, with zero unit test coverage in almost all periods and low automation typically reported, while overall delivery status stays Green and recent delivery is defect-free in production (EMS - EQ) (EMS - RAG). Earlier quality and testing observations were closed, but the same control gaps still appear in current metrics (EMS - OBS).",
+            "condition": "Regression-prone changes may pass through development without early detection because unit-test and automation controls could remain weak in upcoming work.",
+            "consequence": "More defects could surface later in QE or UAT, increasing rework and weakening confidence in delivery readiness."
+          },
+          "category": "Delivery Practices",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish mandatory unit test coverage gates at 80% minimum for all new code commits through Azure DevOps pipeline enforcement.",
+          "contingencyCorrectiveAction": "Upon detection of regression defects in QE, activate immediate code freeze and conduct root-cause analysis within 24 hours to identify untested paths.",
+          "owner": "Girish Deshi S (EM)",
+          "targetDate": "17-01-2027",
+          "status": "Open",
+          "reasoning": "The driver is persistent, current, and repeated across EQ trends and observation history. Production defects are currently absent, which moderates impact, but the control weakness is longstanding and only briefly improved."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Code Health Visibility",
+          "riskDescription": {
+            "context": "Static code quality measures such as code quality index, vulnerabilities, code smells, hotspots and similar indicators are not being reported in current EQ data, and earlier security and code-quality observations were already raised in project reviews (EMS - EQ) (EMS - OBS). Current narrative cites secure coding and reviews, but measurable code-health evidence is not present in the received data (EMS - EQ).",
+            "condition": "Undetected code-quality or security weaknesses may accumulate because code-health issues could remain invisible until later testing, audit review, or production support.",
+            "consequence": "The team may face avoidable remediation effort, technical debt growth, or compliance concern once hidden issues are discovered."
+          },
+          "category": "Reporting/Monitoring",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Integrate SonarQube static analysis into CI pipeline with weekly vulnerability scan reports published to EQ metrics dashboard.",
+          "contingencyCorrectiveAction": "Should critical vulnerabilities surface during audit or production, engage security team immediately and deploy emergency patch within 48 hours while documenting remediation.",
+          "owner": "Girish Deshi S (EM)",
+          "targetDate": "31-01-2027",
+          "status": "Open",
+          "reasoning": "There is a clear monitoring gap supported by current EQ fields and prior observations. Because no active failure is shown, likelihood stays at Possible, but impact is High due to potential security and broader delivery consequences."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Transition and Closure Planning",
+          "riskDescription": {
+            "context": "The latest milestone set shows completed sprints through the end of the reported cycle, while no further sprint planning is visible beyond that point even though the project remains active and a parent milestone is still in progress (EMS - Milestone) (EMS - Project Details). No explicit closure or continuation plan is present in the received report (EMS - Milestone).",
+            "condition": "The engagement may reach its next delivery boundary without an agreed continuation or closure plan.",
+            "consequence": "Work could end in an unstructured way, causing rushed handover, missed transition tasks, or uncertainty for stakeholders about remaining commitments."
+          },
+          "category": "Planning/Estimation",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct stakeholder alignment meeting by mid-January to confirm project continuation or define formal closure checklist with knowledge transfer milestones.",
+          "contingencyCorrectiveAction": "If project end is confirmed without extension, activate transition protocol including documentation handover, lessons learned session, and client sign-off within 2 weeks.",
+          "owner": "Girish Deshi S (EM)",
+          "targetDate": "15-01-2027",
+          "status": "Open",
+          "reasoning": "The driver is an evidence-backed planning gap rather than a confirmed issue. Impact is Medium because it would mainly disrupt orderly closure or continuation, but the absence of visible forward planning makes the risk credible."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Client-Dependent Delivery Flow",
+          "riskDescription": {
+            "context": "The delivery model places key roles such as scrum management, business analysis, and testing with the client side, while the report also notes there is no formal dependency tracking in the available project data (EMS - Resource) (EMS - Dependency). The report identifies this as a visibility and governance gap under the co-engineering model (EMS - Resource).",
+            "condition": "Client-owned decisions, clarifications, or test support may become unavailable or delayed because these dependencies could continue without formal tracking or ownership control.",
+            "consequence": "Sprint work may slip, approvals may bunch up late, and the team may lose time waiting on external inputs."
+          },
+          "category": "Client Dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish dependency log in Azure DevOps tracking all client-owned deliverables with named owners and weekly review cadence during sprint planning.",
+          "contingencyCorrectiveAction": "When client dependency blocks sprint progress beyond 3 days, escalate to Delivery Manager and reprioritize backlog to focus on unblocked work items.",
+          "owner": "Girish Deshi S (EM)",
+          "targetDate": "10-01-2027",
+          "status": "Open",
+          "reasoning": "The dependency structure is explicit and the absence of tracking increases exposure. There is no current delay signal, so likelihood is not above Possible, but the driver is real and operationally meaningful."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Team Continuity",
+          "riskDescription": {
+            "context": "The active setup is a small team with architecture and development concentrated within a limited number of people, and the report highlights a single-architect continuity concern with no documented backup plan (EMS - Resource). The project also depends on lean capacity to maintain current delivery rhythm (EMS - EQ) (EMS - Resource).",
+            "condition": "Delivery continuity may be disrupted if a key technical contributor becomes unavailable and knowledge transfer or backup ownership is not already in place.",
+            "consequence": "Design decisions, change turnaround, and issue resolution could slow, creating avoidable schedule pressure and rework."
+          },
+          "category": "Knowledge Continuity",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Designate backup architect from practice team and conduct bi-weekly architecture review sessions to ensure knowledge sharing across design decisions.",
+          "contingencyCorrectiveAction": "If primary architect becomes unavailable, engage backup architect within 24 hours and conduct emergency knowledge transfer session using documented architecture artifacts.",
+          "owner": "Girish Deshi S (EM)",
+          "targetDate": "20-01-2027",
+          "status": "Open",
+          "reasoning": "This is a credible vulnerability supported by team structure and concentration of responsibility. It remains a future-event risk rather than an active issue, so Possible and Medium are appropriate."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Audit Readiness",
+          "riskDescription": {
+            "context": "This risk follows from the earlier risk on weak quality-assurance controls. The report shows multiple past observations on testing traceability, documentation, review evidence, and governance reporting, with current metrics still reflecting gaps in unit testing and measurable code-quality controls (EMS - OBS) (EMS - EQ).",
+            "condition": "A future internal review or governance check may find that earlier control weaknesses were not sustainedly resolved.",
+            "consequence": "The project could face renewed corrective actions, management scrutiny, and extra non-delivery effort to rebuild evidence and compliance confidence."
+          },
+          "category": "Governance/Process",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct monthly compliance self-assessment against closed observation checklist and publish audit-ready evidence repository in shared project documentation.",
+          "contingencyCorrectiveAction": "Upon notification of governance review, assemble audit response team within 48 hours and prepare evidence package including EQ trends and corrective action logs.",
+          "owner": "Girish Deshi S (EM)",
+          "targetDate": "31-01-2027",
+          "status": "Open",
+          "reasoning": "The cascade is supported by the report's direct link between closed observations and persistent metric gaps. Its likelihood is kept no higher than the parent quality-control risk and reflects a plausible follow-on rather than a current audit event."
+        }
+      ]
+    }
+  ]
+}
