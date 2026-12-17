@@ -1,0 +1,260 @@
+{
+  "clientName": "Vivli",
+  "projects": [
+    {
+      "projectId": "12077",
+      "projectName": "Vivli - Researcher Experience Modernization & Workflow Automation",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [
+        "Project artifacts"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R-001",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "The SOW end date is 2026-10-31 while the project end date is 2026-12-18, a 49-day gap; regression testing and extended PAT were added after project initiation and are not covered in the original SOW (EMS - Project Details, EMS - Risk). The team has already requested additional support until end of October or early November, with no contract extension documented (ALT - Project Detail).",
+            "condition": "If work continues beyond the SOW end date of 2026-10-31 without a formal contract extension or change order, the team operates outside contractual coverage for up to 49 days.",
+            "consequence": "Unplanned effort delivered post-SOW may not be billable, potentially eroding project margin and creating contractual ambiguity for the extended delivery period through December 2026."
+          },
+          "category": "SOW coverage gap",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Execute formal change order covering regression testing and extended PAT before October 31 SOW end date.",
+          "contingencyCorrectiveAction": "Upon SOW expiry without change order, halt all post-SOW work immediately and escalate to commercial leadership within 24 hours for contract resolution.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "28-10-2026",
+          "status": "Open",
+          "reasoning": "The 49-day gap between SOW end and project end is a structural fact confirmed by both EMS and ALT; the team has explicitly requested support beyond the SOW end date with no contract extension referenced in any source, making commercial exposure likely and material."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R-002",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "Platform adoption has scored 0.0% across all six sprints from Sprint 1 (June 2026) through UAT Support (October 2026), despite consistent Claude usage being reported in every sprint (EMS - EQ). No corrective action or metric reconfiguration has been documented across the project lifecycle.",
+            "condition": "If the platform adoption metric remains unscored or misconfigured throughout the remaining project phases, EQ scores will continue to be understated against the 60% baseline.",
+            "consequence": "The EQ score may remain artificially suppressed, misrepresenting engineering performance and reducing the reliability of EQ RAG as a governance signal for executive dashboards and delivery forums."
+          },
+          "category": "Metric misconfiguration",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Reconfigure EQ platform adoption metric to capture Claude usage percentage and validate scoring logic with baseline data.",
+          "contingencyCorrectiveAction": "If platform adoption remains unscored, document Claude contribution separately in EQ commentary and communicate adjusted EQ baseline to governance forums.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "04-11-2026",
+          "status": "Open",
+          "reasoning": "Zero platform adoption scoring has persisted across all six sprints with no corrective action observed; while delivery is not directly blocked, the distortion of EQ RAG reduces governance confidence and understates the project's AI-native engineering contribution."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R-003",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Automated regression test case count is zero across all six sprints from Sprint 1 (June 2026) through UAT Support (October 2026), and regression testing is listed as client-owned with no automated coverage in place (EMS - EQ, EMS - Resource). No regression automation plan is referenced in any source.",
+            "condition": "If regression testing continues without automation as the project moves into post-UAT and production support phases, each new fix or change will require manual regression validation.",
+            "consequence": "Manual regression cycles could increase testing effort and cycle time, raising the risk of defect escape into production and potentially delaying the December 2026 go-live."
+          },
+          "category": "Regression coverage gap",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement automated regression test suite covering critical form validation and chat workflows before production deployment phase.",
+          "contingencyCorrectiveAction": "Upon detection of regression defect in production, activate emergency rollback procedure and deploy hotfix team within 4 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "25-11-2026",
+          "status": "Open",
+          "reasoning": "Zero regression automation has persisted as an unmitigated gap across the entire project history; with 10 critical and 15 high-severity defects already identified in UAT, the absence of automated regression safety nets makes defect escape into production a likely and high-impact outcome."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R-004",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Sprint 1 slipped by one week in June 2026 due to broader scope and client cloud environment dependencies, and a separate DevOps Azure Portal setup failure caused significant delays in client testing during October 2026 (EMS - Risk, ALT - Project Detail). No formal dependency management process is documented for the production deployment phase.",
+            "condition": "If client cloud or infrastructure dependencies are not proactively managed ahead of production deployment, a similar environment-readiness blocker may recur.",
+            "consequence": "A recurrence of environment dependency delays during production deployment could push the go-live date beyond the December 2026 project end date."
+          },
+          "category": "External dependency delay",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish client infrastructure readiness checklist and conduct pre-deployment validation two weeks before production go-live.",
+          "contingencyCorrectiveAction": "If client environment is not ready by deployment date, deploy to staging environment and communicate revised go-live timeline to stakeholders.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "18-11-2026",
+          "status": "Open",
+          "reasoning": "Two separate environment-related incidents have occurred and been resolved, but the absence of a documented dependency management process for production deployment makes recurrence possible; the impact would be high given the limited schedule buffer before December 2026."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R-005",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "Regression testing and extended PAT duration were added after project initiation and are not part of the original SOW; the recorded mitigation plan states only 'Identified part of PMR, mitigation needs to be arrived' with no due date or change order referenced (EMS - Risk). These activities are actively being executed as of October 2026.",
+            "condition": "If a formal change order or SOW amendment is not executed to cover regression testing and extended PAT, these activities will continue as uncontracted scope.",
+            "consequence": "Uncontracted regression and PAT effort may not be recoverable commercially, eroding project margin and creating contractual ambiguity that could affect client billing and relationship."
+          },
+          "category": "Scope creep",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Secure client sign-off on change order covering regression testing and extended PAT effort before October 31.",
+          "contingencyCorrectiveAction": "If change order is not executed by October 31, suspend regression and PAT activities and escalate to commercial and delivery leadership within 24 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "28-10-2026",
+          "status": "Open",
+          "reasoning": "The scope addition is confirmed by EMS and the structural project timeline; the mitigation is explicitly incomplete with no change order documented in any source, and the activities are actively ongoing, making commercial exposure likely and high-impact."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R-006",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "DevOps process automation dropped from 75% in Sprints 1–3 to 25% in Sprints 4–5 before recovering to 100% in UAT Support; the UAT Support productivity comment notes 'DevOps which extended over 6 weeks which delayed the project' (EMS - EQ). The DevOps resource was replaced to resolve the Azure Portal issue, but no structural process fix is documented.",
+            "condition": "If the CI/CD pipeline experiences a similar regression during production deployment preparation, deployment readiness will be delayed.",
+            "consequence": "A DevOps automation regression during production deployment could delay the go-live date and increase manual deployment effort, compressing the already limited post-UAT window before December 2026."
+          },
+          "category": "DevOps process fragility",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct CI/CD pipeline stress test and document rollback procedures before production deployment preparation begins.",
+          "contingencyCorrectiveAction": "If CI/CD pipeline fails during production deployment, switch to manual deployment checklist and notify stakeholders of extended deployment window.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "18-11-2026",
+          "status": "Open",
+          "reasoning": "DevOps recovered to 100% in UAT Support and a new resource joined, but the prior 6-week delay and automation volatility pattern indicate the process has not been structurally stabilised; a recurrence during production deployment would have high schedule impact given the tight December 2026 deadline."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R-007",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "The Sprint 00 Foundation and Onboarding milestone was scheduled to end on 2026-09-23 but remains in 'In Progress' status with no actual end date recorded as of the latest source date (EMS - Milestone). No closure action or updated end date is documented.",
+            "condition": "If the Sprint 00 milestone is not formally closed, it will remain open as an unresolved baseline milestone while the project has already progressed to UAT completion.",
+            "consequence": "An unclosed foundational milestone may indicate incomplete onboarding or foundation activities, creating a governance gap that could mask unresolved setup dependencies affecting production readiness."
+          },
+          "category": "Overdue milestone",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Review Sprint 00 completion criteria, document any pending items, and formally close milestone in project tracking system.",
+          "contingencyCorrectiveAction": "If foundation items remain incomplete, document open items as separate risks and communicate baseline completion status to governance forums.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "04-11-2026",
+          "status": "Open",
+          "reasoning": "The milestone is past its scheduled end by over a month with no closure date or action plan documented; while UAT has progressed, the open status of a foundational milestone reduces governance confidence and may indicate incomplete baseline activities."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R-008",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "UAT Support (October 2026) recorded 105 total defects — 50 QE and 55 UAT — including 10 critical and 15 high-severity defects, with the EQ quality score collapsing from 87.5% in August 2026 to 23.8% in October 2026 (EMS - EQ). Approximately 5% of defects remain open as of October 23, with Stream 2 Agentic Chat carrying 11 bugs still in progress (ALT - Project Detail).",
+            "condition": "If the remaining critical and high-severity defects are not resolved and signed off by the client before the SOW end date of October 31, UAT sign-off will be delayed.",
+            "consequence": "Delayed UAT sign-off could push production deployment beyond the December 2026 project end date and may intensify the existing client escalation on delivery delays."
+          },
+          "category": "Defect leakage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Prioritize resolution of 10 critical and 15 high-severity defects with daily triage and client validation before October 30.",
+          "contingencyCorrectiveAction": "If critical defects remain unresolved by October 30, invoke extended UAT support with additional resources and escalate to client executive sponsor within 24 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "29-10-2026",
+          "status": "In Progress",
+          "reasoning": "The defect volume is large with 10 critical defects, the quality score has collapsed to 23.8%, the sign-off deadline is October 30–31, and the client has already escalated on delivery delays; the combination of high defect severity, tight timeline, and active escalation makes this a high-likelihood, high-impact risk."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R-009",
+          "subjectArea": "Customer and Relationship",
+          "riskDescription": {
+            "context": "The project carries a risk score of 50 (R2-Red) as of October 16, 2026, down from 70 on October 2, and is listed under the 'Escalated / Potential to Escalate' program grouping on the ALT Executive Dashboard (ALT - Executive Dashboard, ALT - Risk Score Trend). The R2-Red classification is defined as 'High Risk: Significant deviation in scope/budget or critical resource gaps. Path to recovery is unclear without intervention.'",
+            "condition": "If the remaining defects and UAT sign-off are not resolved by the SOW end date of October 31, the project may remain in escalated status with no clear recovery path documented.",
+            "consequence": "Continued escalation status could damage the client relationship, increase governance scrutiny, and reduce the likelihood of contract extension or future engagement with Vivli."
+          },
+          "category": "Escalation",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Achieve UAT sign-off on both streams by October 30 and document recovery actions to support de-escalation request.",
+          "contingencyCorrectiveAction": "If sign-off is not achieved by October 31, prepare formal recovery plan with revised timeline and communicate to client executive and governance forums.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "30-10-2026",
+          "status": "In Progress",
+          "reasoning": "The risk score improved from 70 to 50 between October 9 and October 16, indicating some progress, but the project remains R2-Red with sign-off still pending; if sign-off is achieved by October 31, escalation may be resolved, making this possible rather than likely."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R-010",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "The client raised a concern that the team tested with synthetic data instead of the historical data provided by the client; this was marked as mitigated in the ALT deck as of October 23, 2026, but no re-testing confirmation or client acceptance of synthetic data results is documented (ALT - Project Detail).",
+            "condition": "If the client requires re-testing of form validation or agentic chat functionality using historical data before granting UAT sign-off, additional testing cycles will be needed.",
+            "consequence": "Additional re-testing effort using historical data could extend the UAT phase beyond October 31, adding unplanned effort and further delaying UAT sign-off and production deployment."
+          },
+          "category": "Test adequacy",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Obtain client confirmation that synthetic data test results are acceptable or conduct re-testing with historical data before October 30.",
+          "contingencyCorrectiveAction": "If client requires re-testing with historical data, allocate additional testing resources and communicate revised UAT completion date to stakeholders.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "29-10-2026",
+          "status": "Open",
+          "reasoning": "The concern is marked mitigated but without documented client acceptance of synthetic data test results; in an AI/ML application where model accuracy depends on data fidelity, the risk of required re-testing remains possible and would have high schedule impact given the October 31 deadline."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R-011",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "As of October 23, 2026, Stream 2 Agentic Chat has 11 bugs remaining with testing in progress, and the team has requested additional support until end of October or early November to achieve sign-off (ALT - Project Detail). The UAT sign-off deadline is October 30.",
+            "condition": "If the 11 remaining bugs in Stream 2 are not resolved and signed off by the client by October 30, the Agentic Chat stream will miss the UAT sign-off deadline.",
+            "consequence": "Incomplete sign-off on Stream 2 by October 30 may delay the overall project sign-off, extend the engagement into November without contractual coverage, and increase the risk of client dissatisfaction."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Resolve remaining 11 Stream 2 Agentic Chat bugs with dedicated resources and obtain client sign-off by October 30.",
+          "contingencyCorrectiveAction": "If Stream 2 bugs are not resolved by October 30, escalate to delivery leadership for additional support and communicate sign-off delay to commercial team within 24 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "29-10-2026",
+          "status": "In Progress",
+          "reasoning": "Only seven days remain between October 23 and October 30 with 11 bugs still open and testing in progress; the team's own request for support beyond October 30 implies the deadline is at risk, and missing it directly triggers post-SOW commercial exposure and client dissatisfaction."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R-012",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "No overall or dimensional RAG status has been recorded in EMS for this project, and the Go-Green Plan contains only the incomplete entry 'Code Fixes,' with no owner, ETA, or success criteria documented (EMS - RAG). The project is simultaneously listed as R2-Red and escalated per ALT, creating a disconnect between EMS governance records and actual project status.",
+            "condition": "If overall RAG and a structured Go-Green Plan are not established, governance forums and executive dashboards will lack the visibility needed to track recovery progress.",
+            "consequence": "Without a documented Go-Green Plan, recovery actions may remain uncoordinated and unaccountable, increasing the likelihood that the project remains in escalated status beyond the SOW end date."
+          },
+          "category": "Overdue mitigation",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish overall and dimensional RAG status and complete Go-Green Plan with owner, ETA, and success criteria.",
+          "contingencyCorrectiveAction": "If Go-Green Plan is not established, document recovery actions in weekly status reports and communicate progress to governance forums.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "04-11-2026",
+          "status": "Open",
+          "reasoning": "The RAG gap and incomplete Go-Green Plan have persisted throughout the project with no corrective action documented; with the project already in R2-Red escalated status per ALT, the absence of a structured recovery plan increases the risk of continued escalation and reduces stakeholder confidence."
+        }
+      ]
+    }
+  ]
+}
