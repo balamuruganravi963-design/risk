@@ -1,0 +1,419 @@
+{
+  "clientName": "Premera",
+  "projects": [
+    {
+      "projectId": "11987",
+      "projectName": "Premera Blue Cross - Producer Portal Development - Phase 1",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT",
+        "Project Artifacts"
+      ],
+      "sourcesNotAvailable": [],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Mass Producer Onboarding",
+          "riskDescription": {
+            "context": "The application has been deployed to production and the client is planning a big-bang rollout to over two thousand producers (ALT - Key Triggers). The ALT deck explicitly flags that if an issue is encountered during mass onboarding, the rollout may need to be rolled back and remediated (ALT - Key Triggers). Integration testing and UAT were at zero percent completion as of the last status report (ART - WSR), and upstream test data for integration and end-to-end scenarios was only partially available (ART - WSR).",
+            "condition": "During the mass producer registration event, a systemic failure in the registration flow, identity provisioning, or data entitlement logic may occur, affecting a large proportion of invited producers simultaneously.",
+            "consequence": "The rollout may need to be halted and rolled back, leaving producers unable to access the portal at launch, damaging the client's confidence in the solution and requiring emergency remediation effort that extends beyond the planned hypercare window."
+          },
+          "category": "Operational/Support",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish phased producer onboarding with pilot cohorts before mass rollout to validate registration flow and identity provisioning.",
+          "contingencyCorrectiveAction": "Upon systemic registration failure affecting over 10% of invited producers, activate immediate rollback to previous authentication state, engage backup vendor for identity provisioning support, and escalate to project board within 4 hours with revised onboarding timeline.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "15-Aug-2026",
+          "status": "Open",
+          "reasoning": "The ALT deck explicitly names this as an active risk at the watchlist-high-concern level, and the project's integration and end-to-end testing were incomplete at the time of the last status report, meaning the registration flow has not been fully validated at scale. A similar-project pattern of UAT gaps leading to production defect leakage corroborates the high impact rating."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Data Hub Field Dependency",
+          "riskDescription": {
+            "context": "Four additional total premium fields required for the book-of-business view are pending delivery from the upstream data platform team, with an estimated availability date of 30 July (ART - WSR). The open risk register notes that if these fields are made available on that date, the corresponding changes can only be completed by 5 August, leaving very little buffer before the UAT sign-off target (ART - WSR). A separate dependency for search-by-NPN on the producer entity also carries the same estimated date (ART - WSR).",
+            "condition": "The upstream data platform team may not deliver the four premium fields and the NPN search capability by the committed date, or may deliver them with schema differences that require additional integration work.",
+            "consequence": "The book-of-business feature would be incomplete or untested when UAT begins, potentially causing the client to withhold UAT sign-off and blocking the production deployment approval, which in turn compresses or eliminates the penetration testing window."
+          },
+          "category": "Dependency",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct daily handshake meetings with Data Hub team to track four premium field delivery and NPN search capability progress.",
+          "contingencyCorrectiveAction": "If Data Hub fields are not delivered by 30 July, implement feature toggle to disable incomplete book-of-business calculations, notify client by 1 August, and defer affected functionality to post-go-live release with revised UAT scope agreement.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "30-Jul-2026",
+          "status": "Open",
+          "reasoning": "The dependency is open in the risk register with a tight buffer between the ETA and the UAT sign-off target, and the schedule RAG is already Amber due to this dependency (ART - WSR). The pattern of external API delivery delays causing downstream testing gaps is corroborated by a similar-project pattern in the knowledge base."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Scope Governance",
+          "riskDescription": {
+            "context": "The project has absorbed approximately fourteen scope changes equivalent to nearly a full sprint of additional effort, and the scope RAG is currently Amber due to an ongoing dual-role requirement discussion that carries medium effort and remains unresolved (ART - WSR). The open risk register flags that further scope additions may impact delivery (EMS - Risk). The change control process requires a formal Work Assignment amendment for material changes, but no change orders have been issued to date despite the absorbed changes (ART - SOW Terms).",
+            "condition": "Additional scope items, including the dual-role requirement and any further mid-cycle additions, may continue to be absorbed into the team's capacity without a formal change order being raised or a Work Assignment amendment being executed.",
+            "consequence": "The team's capacity for integration testing, UAT support, and penetration testing remediation may be eroded by uncontrolled scope, and the client may later dispute what was agreed under the fixed-price contract, creating ambiguity about deliverable obligations."
+          },
+          "category": "Scope/Change Control",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement formal change control gate requiring written client approval and impact assessment before accepting any scope addition beyond current baseline.",
+          "contingencyCorrectiveAction": "Should dual-role requirement or additional scope items exceed 0.5 sprint effort, invoke change management process immediately, suspend affected work, and escalate to Delivery Manager and client Product Owner for Work Assignment amendment approval within 5 business days.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "25-Jul-2026",
+          "status": "Open",
+          "reasoning": "The risk is already open in EMS and the scope RAG is Amber with an active unresolved discussion; the pattern of informal scope absorption without change orders is well-established on this project and is corroborated by a similar-project pattern in the knowledge base as a recurring risk in fixed-price engagements."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Authentication Environment Readiness",
+          "riskDescription": {
+            "context": "The ACPT environment deployment is blocked because the identity provider database connection configuration must be updated by the client's team, who hold the only access to the ACPT tenant (ART - WSR). This dependency was flagged as critical in the open risk register with a target resolution date that has already passed (ART - WSR). The ACPT Azure Front Door and DNS setup is also still in progress (ART - WSR).",
+            "condition": "The client's team may continue to be unavailable to update the identity provider configuration, leaving the ACPT environment unable to serve as a validated pre-production environment for integration and end-to-end testing.",
+            "consequence": "Integration and end-to-end testing would proceed against an incompletely configured environment, increasing the risk that defects related to authentication flows are not discovered until UAT or production, and delaying the prerequisites for penetration testing to commence."
+          },
+          "category": "Environment/Infrastructure",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Escalate Auth0 ACPT database connection configuration update to client stakeholder Ganesh and Drew with daily status tracking until resolved.",
+          "contingencyCorrectiveAction": "If Auth0 configuration is not updated by 10 July, redirect integration testing to Dev environment with synthetic identity data, document environment gap in UAT entry criteria, and escalate to client engineering leadership for expedited ACPT tenant access approval.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "10-Jul-2026",
+          "status": "Open",
+          "reasoning": "The dependency is open and critical in the risk register, the target date has passed without resolution, and ACPT readiness is a prerequisite for multiple downstream testing phases. A similar-project pattern of client-side configuration delays blocking environment promotion is corroborated in the knowledge base."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Security Scan Findings",
+          "riskDescription": {
+            "context": "Static composition analysis scans have detected eighty-six vulnerabilities including four critical and eighty-two high severity findings, all attributed to the base container image in use (ART - WSR). The penetration test has not yet started and its timing is pending approval from the client's security team (ART - WSR). Production deployment approval from the client's engineering team is also outstanding (ART - WSR).",
+            "condition": "The critical and high vulnerability findings may not be fully remediated before the penetration test or production deployment approval gates, either because the base image upgrade is delayed or because the client's security team raises additional findings during the penetration test.",
+            "consequence": "The client's security team may withhold production deployment approval pending remediation, or vulnerabilities may reach production in an unresolved state, exposing the portal and its healthcare data to exploitation and creating compliance and reputational risk for the client."
+          },
+          "category": "Security/Compliance",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Upgrade Alpine base container image to latest patched version and re-run SCA scans to eliminate critical and high CVEs before penetration test.",
+          "contingencyCorrectiveAction": "Upon client security team withholding production approval due to unresolved CVEs, activate parallel remediation track with dedicated resource, engage JFrog support for false-positive analysis, and present risk acceptance request to client CISO for non-exploitable findings within 48 hours.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "05-Aug-2026",
+          "status": "Open",
+          "reasoning": "Open critical and high CVEs are documented in the last sprint metrics, the penetration test has not started, and production approval is pending; a similar-project pattern of unresolved security findings blocking deployment is corroborated in the knowledge base with a high severity rating."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Contract Coverage for Hypercare",
+          "riskDescription": {
+            "context": "The Work Assignment term ends on 31 August 2026, while the planned go-live is 2 September 2026 and the hypercare period extends for four weeks post-go-live, running through approximately 30 September 2026 (ART - SOW Terms). The SOW defines hypercare as a deliverable with its own milestone payment, but the contract term expires before go-live even begins (ART - SOW Terms). No Work Assignment amendment has been executed to extend the term (ART - WSR).",
+            "condition": "If the contract term is not formally extended before 31 August, the team may be performing go-live support and hypercare activities outside the agreed contractual period, with no signed coverage for that work.",
+            "consequence": "Obligations, liabilities, and payment entitlements for the go-live and hypercare milestones may become disputed, and the team may lack contractual protection for incident response and stabilization activities during the most critical post-launch period."
+          },
+          "category": "Contractual",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Initiate Work Assignment amendment approval process immediately to extend contract term through 30 September 2026 covering go-live and hypercare milestones.",
+          "contingencyCorrectiveAction": "If Work Assignment amendment is not executed by 20 August, secure written email approval from client authorizing work continuation under existing terms, escalate to Ascendion legal and commercial teams, and invoke notice-to-mobilize clause to protect team from contractual gap during hypercare period.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "The SOW term end date precedes the planned go-live date by two days and the hypercare period by a full month; no amendment has been executed, making this a near-certain contractual gap unless action is taken. The pattern of work continuing beyond SOW term without formal extension is corroborated in the knowledge base as a recurring contractual risk."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Knowledge Transfer and Documentation",
+          "riskDescription": {
+            "context": "The ALT deck classifies the project as watchlist high-concern and explicitly identifies knowledge gaps as a primary risk during the current phase, with documentation inventory creation, missing standard operating procedure identification, and knowledge transfer recording capture all still in progress (ALT - Key Triggers). The project uses a proprietary agent framework under a term-based license that expires with the Work Assignment, and the SOW notes that deliverables must function without it post-term (ART - SOW Terms).",
+            "condition": "If the documentation inventory, standard operating procedures, and knowledge transfer recordings are not completed before the hypercare period ends, the client's operational team may take over support of the portal without adequate knowledge of the system's architecture, agent logic, and operational runbooks.",
+            "consequence": "Post-hypercare incidents may take significantly longer to diagnose and resolve, the client may raise escalations about inadequate handover, and the proprietary agent framework dependency may create a support gap if the license is not renewed or the framework is not replaced."
+          },
+          "category": "Knowledge Continuity",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Complete documentation inventory, standard operating procedures, and knowledge transfer recordings by 20 August with client operational team sign-off checkpoint.",
+          "contingencyCorrectiveAction": "Should documentation and KT activities remain incomplete by hypercare end, deploy extended transition support resource for 4 weeks post-hypercare, record all incident resolution sessions, and escalate AAVA license renewal decision to client IT leadership within 72 hours of first post-hypercare support request.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "20-Aug-2026",
+          "status": "Open",
+          "reasoning": "The ALT deck explicitly flags knowledge gaps as an active watchlist-high-concern issue, and the documentation and KT activities are still in progress with no completion date confirmed. A similar-project pattern of knowledge transfer gaps during transition phases is rated severe and very likely in the knowledge base."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "UAT Readiness",
+          "riskDescription": {
+            "context": "UAT has not yet started and is targeted for sign-off by 14 August 2026 (ART - WSR). The project team has explicitly requested early availability of UAT test cases from the client as a support item, and this dependency remains open with no confirmed ETA (ART - WSR). The SOW assumption states that the client will nominate UAT stakeholders and ensure their reasonable availability, but no confirmation of UAT stakeholder nomination has been documented (ART - SOW Terms).",
+            "condition": "The client may not provide UAT test cases early enough for the team to prepare the environment and data, or may not make UAT stakeholders available at the pace required to complete sign-off by the target date.",
+            "consequence": "UAT execution may be compressed or delayed, reducing the time available to remediate defects before the production deployment date, and the client's sign-off gate may not be met, which is a prerequisite for the go-live milestone payment."
+          },
+          "category": "Customer/Stakeholder",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Request client to provide UAT test cases and nominate UAT stakeholders by 25 July with confirmed availability schedule for UAT execution window.",
+          "contingencyCorrectiveAction": "If UAT test cases or stakeholder availability are not confirmed by 1 August, propose compressed UAT scope focusing on critical registration and book-of-business flows, escalate to client Product Owner for sign-off deferral approval, and revise production deployment date to 5 September with governance board notification.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "25-Jul-2026",
+          "status": "Open",
+          "reasoning": "UAT is at zero percent with a tight window to the sign-off target, the test case dependency is open with no ETA, and UAT stakeholder nomination is unconfirmed; the combination of client-side readiness gaps and a compressed timeline makes delay highly plausible."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Data Mapping and Integration Integrity",
+          "riskDescription": {
+            "context": "The team is proceeding with data mappings as provided, and the open risk register notes that if issues with field values lead back to design changes in entity stitching, there may be a time impact (ART - WSR). Possible values for several data fields are still being discussed, and the company field mapping for the book-of-business view is pending confirmation from the upstream data platform team (ART - WSR). Development was conducted against synthetic data based on contract schemas, with live integration completed only recently (ART - WSR).",
+            "condition": "During end-to-end testing or UAT, discrepancies between the agreed data mappings and the actual values returned by the live upstream APIs may surface, requiring changes to the entity stitching logic or the portal's data model.",
+            "consequence": "Rework to the wrapper service or frontend data rendering logic would consume capacity planned for UAT support and defect remediation, potentially causing the team to enter UAT with unresolved integration issues that the client discovers during acceptance testing."
+          },
+          "category": "Technical/Architecture",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct daily data reconciliation reviews with Data Hub and business teams to validate field mappings against live API responses before UAT.",
+          "contingencyCorrectiveAction": "Once data mapping discrepancies are detected during end-to-end testing, freeze affected entity stitching logic, escalate to Data Hub team for schema clarification within 24 hours, and implement temporary data transformation layer in wrapper service to maintain UAT schedule.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "05-Aug-2026",
+          "status": "Open",
+          "reasoning": "The risk is open in the register with a near-term ETA, several field mappings remain unconfirmed, and the development-against-synthetic-data approach is explicitly acknowledged as carrying integration risk; a similar-project pattern of data mapping discrepancies discovered during E2E testing is corroborated in the knowledge base."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Pending Governance Decisions",
+          "riskDescription": {
+            "context": "Several architectural and requirement decisions remain in pending status as of the last status report, including the super-user Entra federation feasibility, the admin dashboard real-time data aggregation design approach, the disaster recovery strategy, and the production dark deploy approval from the client's engineering team (ART - WSR). These decisions gate specific development and infrastructure activities that must be completed before UAT and production deployment.",
+            "condition": "One or more of these pending decisions may remain unresolved as the project moves into the UAT and deployment phase, forcing the team to either proceed with an unvalidated design or defer the affected functionality.",
+            "consequence": "Deferred decisions may result in incomplete features entering UAT, requiring scope negotiation with the client, or may require last-minute architectural changes that introduce instability into an otherwise tested system."
+          },
+          "category": "Governance/Process",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Escalate pending governance decisions to client Product Owner and Engineering leadership with decision deadline of 25 July for UAT scope finalization.",
+          "contingencyCorrectiveAction": "Should governance decisions remain unresolved by 1 August, defer affected features (super-user federation, admin dashboard real-time aggregation, multi-region DR) to post-go-live release, document scope reduction in UAT entry criteria, and obtain client sign-off on revised deliverable scope within 3 business days.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "25-Jul-2026",
+          "status": "Open",
+          "reasoning": "Multiple decisions are explicitly flagged as pending in the decision log with no agreed-by party or target date, and they gate infrastructure and feature work that must be completed before UAT; the pattern of unresolved governance decisions causing late-stage rework is a well-known recurring risk in agile delivery projects."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Penetration Test Scheduling",
+          "riskDescription": {
+            "context": "The penetration test has not started and its commencement requires all application components within the approved trust boundary to be deployed to ACPT and UAT testing to be completed (ART - WSR). The timing and scope of the penetration test are pending approval from the client's security team, with no confirmed date (ART - WSR). The ACPT environment is not yet fully configured due to the outstanding identity provider dependency (ART - WSR).",
+            "condition": "If ACPT environment readiness and UAT completion are delayed, the penetration test may be pushed to a point where there is insufficient time to remediate findings before the production deployment date.",
+            "consequence": "The portal may be deployed to production with unresolved penetration test findings, or the production deployment may be held pending remediation, extending the project beyond the planned hypercare window and creating a security compliance gap for the client."
+          },
+          "category": "Security/Compliance",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Secure penetration test approval from client security team by 1 August with confirmed start date immediately following UAT sign-off on 14 August.",
+          "contingencyCorrectiveAction": "If penetration test cannot commence by 18 August due to ACPT or UAT delays, propose split-phase approach with initial pen test on deployed components before Data Hub integration and final E2E pen test post-integration, escalate to client CISO for compressed remediation timeline approval, and defer non-critical findings to post-go-live patch release.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "The penetration test is a hard prerequisite for production deployment, its prerequisites are not yet met, and the timeline is already compressed; the dependency chain from ACPT readiness through UAT to pen test to production approval leaves very little slack."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R - 012",
+          "subjectArea": "Offshore Team Infrastructure",
+          "riskDescription": {
+            "context": "Citrix server slowness and timeouts are actively impacting the offshore team's productivity and are listed as a current challenge in the status report (ART - WSR). The offshore team relies on Citrix for access to the development and testing environments, and no resolution timeline has been provided by the client's IT team (ART - WSR).",
+            "condition": "The Citrix performance issues may persist or worsen during the intensive integration testing and UAT support phase, when the offshore team's throughput is most critical.",
+            "consequence": "Reduced offshore team throughput during the final testing phases may cause defect resolution and test execution to fall behind the compressed schedule, increasing the risk that the UAT sign-off target is missed."
+          },
+          "category": "Environment/Infrastructure",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Log Citrix performance issues in shared tracker with client IT team and request priority resolution with daily status updates through UAT period.",
+          "contingencyCorrectiveAction": "Should Citrix performance degrade below 50% productivity threshold during integration or UAT phases, request client laptops for critical offshore team members, reallocate time-sensitive tasks to onshore team during US business hours, and extend offshore working hours by 2 hours daily to compensate for lost productivity.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "30-Jul-2026",
+          "status": "Open",
+          "reasoning": "The issue is actively documented as a current challenge with no resolution ETA, and the offshore team's contribution is essential during the upcoming high-intensity testing phases; a similar-project pattern of VDI and remote access infrastructure issues causing productivity loss is rated major and likely in the knowledge base."
+        },
+        {
+          "sNo": 13,
+          "riskId": "R - 013",
+          "subjectArea": "Agent Tool Integration",
+          "riskDescription": {
+            "context": "The project's agent framework was developed using atomic agents as a workaround because enterprise tool integrations were not available at the time of development (ART - WSR). The open risk register notes that when tool integrations become available, further refactoring will be needed to establish tool connections, and that this may limit agent development and cause delays in downstream tasks (EMS - Risk). Access to the client's specific tools for agent integration remains an open critical dependency (ART - WSR).",
+            "condition": "The enterprise tool integrations required to connect the agent framework to the client's platforms may not become available before the end of the project term, or may arrive late and require significant refactoring effort that competes with UAT support and defect remediation.",
+            "consequence": "The agent-assisted capabilities delivered to the client may function only in their atomic form without full tool connectivity, reducing the operational value of the portal's automation features and potentially requiring a scope negotiation about what constitutes a complete deliverable."
+          },
+          "category": "Technical/Architecture",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Document atomic agent functionality as baseline deliverable and obtain client acceptance that tool integration refactoring is post-go-live enhancement scope.",
+          "contingencyCorrectiveAction": "If client disputes atomic agent delivery as incomplete, engage AAVA platform team to provide tool integration feasibility assessment within 5 business days, propose phased delivery with tool connectivity as Phase 2 scope under separate Work Assignment, and escalate to client Product Owner for acceptance criteria clarification.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "10-Aug-2026",
+          "status": "Open",
+          "reasoning": "The tool integration dependency is open and critical in the dependency log, the workaround approach is explicitly acknowledged as requiring future refactoring, and the project term is short; however, the client has agreed to the atomic agent approach, which moderates the likelihood."
+        },
+        {
+          "sNo": 14,
+          "riskId": "R - 014",
+          "subjectArea": "DevOps Resource Coverage",
+          "riskDescription": {
+            "context": "No dedicated DevOps resource is planned for the project; infrastructure and pipeline support is provided on an as-needed basis by a resource from a separate team (ART - WSR). The ACPT environment has connectivity and service integration issues being resolved, the Azure Front Door and DNS setup is in progress, and the production dark deploy requires approvals and pipeline work that has not yet been completed (ART - WSR).",
+            "condition": "The shared DevOps resource may not be available at the pace required during the concurrent ACPT stabilization, production pipeline preparation, and penetration test remediation phases.",
+            "consequence": "Infrastructure and deployment pipeline work may become a bottleneck, delaying environment readiness for testing phases and production deployment, and leaving the team without dedicated support for critical infrastructure incidents during go-live."
+          },
+          "category": "Resource/Talent",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Secure committed availability schedule from shared DevOps resource David for ACPT stabilization, production pipeline preparation, and go-live support windows through 5 September.",
+          "contingencyCorrectiveAction": "Should shared DevOps resource become unavailable during critical deployment phases, engage Ascendion practice DevOps team for emergency support, escalate to client engineering leadership for expedited Azure resource and pipeline approvals, and defer non-critical infrastructure tasks (multi-region DR, Azure Front Door optimization) to post-go-live release.",
+          "owner": "Bhomit Bhandari (Delivery Manager)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "The absence of a dedicated DevOps resource is a documented decision with acknowledged risk, and multiple concurrent infrastructure activities are pending; the on-need arrangement may be insufficient when several environment and deployment tasks converge in the same window."
+        },
+        {
+          "sNo": 15,
+          "riskId": "R - 015",
+          "subjectArea": "Agent Hardening and Production Behavior",
+          "riskDescription": {
+            "context": "The open risk register flags that inadequate agent hardening may cause inconsistent behavior in production, and that limited training datasets may delay agent maturity and expected productivity gains (EMS - Risk). The project uses a proprietary agent framework, and agent outputs are monitored for accuracy and reliability as part of the delivery approach (ART - SOW Terms). Poor coordination between multiple agents is also flagged as a risk that may cause workflow delays or incorrect task sequencing (EMS - Risk).",
+            "condition": "The agents deployed as part of the portal may exhibit inconsistent or incorrect behavior under production load conditions or with real producer data, particularly in orchestration scenarios involving multiple agents.",
+            "consequence": "Producers or administrators may receive incorrect data or experience workflow failures in the portal, requiring emergency patches during hypercare and eroding the client's confidence in the agent-assisted features of the solution."
+          },
+          "category": "Technical/Architecture",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement agent output validation checkpoints with fallback to manual processing paths for critical workflows before UAT and monitor agent accuracy metrics weekly.",
+          "contingencyCorrectiveAction": "Upon agent behavior inconsistency detected in production affecting over 5% of transactions, activate manual fallback workflow immediately, disable affected agent orchestration, escalate to AAVA platform team for root cause analysis within 24 hours, and deploy hotfix with enhanced error handling within 48 hours.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "10-Aug-2026",
+          "status": "Open",
+          "reasoning": "Multiple agent-related risks are open in the register from early in the project and have not been closed, and the production environment with real data will be the first true test of agent behavior at scale; the mitigation plans are defined but their effectiveness has not yet been validated."
+        },
+        {
+          "sNo": 16,
+          "riskId": "R - 016",
+          "subjectArea": "Disaster Recovery Architecture",
+          "riskDescription": {
+            "context": "The disaster recovery strategy for the portal is pending a decision, with multi-region deployment and Azure Front Door being explored as options (ART - WSR). The decision remains in pending status with no agreed-by party or target date (ART - WSR). The portal is intended to serve as the primary digital experience for the client's producers across all lines of business, making availability a critical requirement.",
+            "condition": "The disaster recovery architecture may not be finalized and implemented before the production deployment, leaving the portal without a validated failover capability at go-live.",
+            "consequence": "A production infrastructure failure after go-live could result in extended portal unavailability for producers, with no tested recovery path, damaging the client's operational continuity and the reputation of the solution."
+          },
+          "category": "Environment/Infrastructure",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Define disaster recovery strategy with client by 1 August specifying RTO and RPO targets and document single-region backup and restore procedures as baseline.",
+          "contingencyCorrectiveAction": "Should production infrastructure failure occur without multi-region DR in place, activate Azure backup restore to secondary region within 4 hours, redirect DNS to failover environment, notify producers via email and support portal of temporary service interruption, and escalate to client IT leadership for emergency multi-region deployment approval.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "The DR decision is explicitly pending with no owner or date, and the compressed timeline to go-live makes it unlikely that a multi-region architecture can be fully designed, implemented, and tested before production deployment; the risk is plausible given the stage and the open decision."
+        },
+        {
+          "sNo": 17,
+          "riskId": "R - 017",
+          "subjectArea": "Super User Authentication Design",
+          "riskDescription": {
+            "context": "The super user login design requires federated access via the client's enterprise identity platform, and a feasibility study on the federation approach is still pending with no agreed-by party (ART - WSR). The current implementation uses a separate identity provider for standard users, and the super user scenario introduces a different authentication path that has not yet been validated (ART - WSR).",
+            "condition": "The federated access feasibility study may reveal technical constraints or configuration requirements that cannot be resolved within the remaining project timeline, leaving super users without a validated authentication path at go-live.",
+            "consequence": "Super users, who include administrative and business roles, may be unable to access the portal at launch, requiring a manual workaround or a post-go-live fix that extends the hypercare scope and creates an operational gap for the client."
+          },
+          "category": "Technical/Architecture",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Complete Entra federation feasibility study by 25 July and obtain client decision on super user authentication approach before UAT scope finalization.",
+          "contingencyCorrectiveAction": "If Entra federation is not feasible by UAT start, implement super user authentication via Auth0 with manual role assignment as interim solution, document federation as post-go-live enhancement, and obtain client Product Owner acceptance of revised super user access approach within 3 business days.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "25-Jul-2026",
+          "status": "Open",
+          "reasoning": "The decision is pending with no owner or date, the federation approach is described as an exploration, and the compressed timeline to go-live leaves limited room for a feasibility study followed by implementation and testing; the risk is plausible but moderated by the fact that super users are a smaller population."
+        },
+        {
+          "sNo": 18,
+          "riskId": "R - 018",
+          "subjectArea": "Upstream Test Data Availability",
+          "riskDescription": {
+            "context": "The team requires upstream data setup for integration and end-to-end testing scenarios, and daily calls have been enabled to support this, but the dependency remains open with only partial data available (ART - WSR). The integration testing workstream is at zero percent completion and depends on adequate test data covering all scenario types, including agent, agency, producer, and book-of-business entities (ART - WSR).",
+            "condition": "The upstream data platform and edge teams may not provide sufficient test data covering all required entity types and scenarios before integration testing must begin, forcing the team to test against incomplete data sets.",
+            "consequence": "Integration and end-to-end test coverage may be incomplete, leaving certain data flows and role-based entitlement scenarios untested before UAT, increasing the risk that the client discovers data accuracy or access control issues during acceptance testing."
+          },
+          "category": "Data Readiness",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Maintain daily coordination calls with Data Hub, Edge, and business teams to prioritize test data creation for critical integration and E2E scenarios by entity type.",
+          "contingencyCorrectiveAction": "Should upstream test data remain incomplete by integration testing start, generate synthetic test data for missing entity types using production data patterns, document test coverage gaps in UAT entry criteria, and defer untested scenarios to production validation during hypercare with client sign-off.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "05-Aug-2026",
+          "status": "Open",
+          "reasoning": "The dependency is open with only partial data available and daily escalation calls in place, indicating active effort but unresolved status; the risk is plausible given the number of entity types required and the tight timeline, but daily collaboration moderates the likelihood."
+        },
+        {
+          "sNo": 19,
+          "riskId": "R - 019",
+          "subjectArea": "Admin Dashboard Performance Design",
+          "riskDescription": {
+            "context": "The design approach for the admin dashboard, which involves real-time data aggregation across a large dataset, is pending a decision on whether local caching is feasible while maintaining data integrity (ART - WSR). The concern is that real-time data fetch and aggregation may degrade performance for admin users, and the decision remains pending with no agreed-by party (ART - WSR).",
+            "condition": "If the caching design decision is not resolved before the admin dashboard is finalized and tested, the dashboard may be deployed with a real-time aggregation approach that does not meet the portal's non-functional performance requirements under production load.",
+            "consequence": "Admin users may experience slow or unresponsive dashboard views in production, requiring a post-go-live architectural change to introduce caching, which would extend the hypercare scope and require additional client-side approvals."
+          },
+          "category": "Technical/Architecture",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct admin dashboard performance testing with production-scale data volumes by 5 August and obtain client decision on caching strategy before UAT.",
+          "contingencyCorrectiveAction": "Once admin dashboard response time exceeds 3 seconds during performance testing, implement Redis caching layer for aggregated metrics with 5-minute TTL, notify client of architectural change, and validate caching approach with client IT architecture team within 48 hours before UAT deployment.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "05-Aug-2026",
+          "status": "Open",
+          "reasoning": "The design decision is explicitly pending with a documented concern about performance degradation, and the portal's non-functional requirements include performance thresholds; the risk is plausible but moderated by the fact that the team has identified the issue and is evaluating options."
+        },
+        {
+          "sNo": 20,
+          "riskId": "R - 020",
+          "subjectArea": "Third-Party Link and Content Dependencies",
+          "riskDescription": {
+            "context": "The portal includes links to several third-party systems including a benefits platform, a reporting tool, and a commissions platform, as well as learning center and contact support page content that is pending provision by the client (ART - WSR). The learning center and contact support link content dependency was listed as needed by an early July date with the same date as ETA, indicating it may not yet be confirmed as closed (ART - WSR).",
+            "condition": "The client may not provide the learning center content, contact support links, or confirm the third-party system integration parameters before UAT begins, leaving these portal sections incomplete or untested.",
+            "consequence": "Producers accessing the portal after go-live may encounter broken links or empty content sections, reducing the portal's utility and prompting support requests that the client's team is not prepared to handle during hypercare."
+          },
+          "category": "Third-Party",
+          "probability": "Possible",
+          "impact": "Low",
+          "rag": "Green",
+          "mitigationPreventiveAction": "Validate all third-party system links and obtain learning center and contact support content from client by 1 August with UAT checkpoint.",
+          "contingencyCorrectiveAction": "Should third-party links or content remain unavailable at go-live, display placeholder messages with client support contact information, notify producers via launch communication of temporary content unavailability, and deploy content updates within 5 business days post-go-live once client provides materials.",
+          "owner": "Saitej Ballav (Engineering Manager)",
+          "targetDate": "01-Aug-2026",
+          "status": "Open",
+          "reasoning": "The dependency was listed with a same-day ETA suggesting it may be close to resolution, and the affected features are supplementary navigation links rather than core portal functionality; however, the risk remains plausible as no confirmed closure is documented."
+        }
+      ]
+    }
+  ]
+}
