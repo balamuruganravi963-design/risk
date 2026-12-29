@@ -1,0 +1,460 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11413",
+      "projectName": "Zenith Platform Rebuild",
+      "projectStatus": "At Risk",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "ALT"
+      ],
+      "sourcesNotAvailable": [
+        "EMS",
+        "Project artifacts"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "27 CISO security bugs remain open with fixes in progress, out of an original 40 identified issues, as of 23 October 2026. (source: ALT – Project Detail, Slide 10)",
+            "condition": "If the remaining CISO bugs are not resolved before the December 5th production release",
+            "consequence": "the application may fail security sign-off, delaying the production go-live and exposing the project to compliance and audit escalation."
+          },
+          "category": "Compliance gap",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish daily CISO bug triage with dedicated security team to prioritize and resolve all remaining issues before November 20.",
+          "contingencyCorrectiveAction": "Upon security sign-off failure, escalate to executive sponsor within 24 hours and activate backup release window in mid-December.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "20-Nov-2026",
+          "status": "Open",
+          "reasoning": "13 out of 40 bugs fixed indicates progress, but 27 remaining with no stated ETA and production release 6 weeks away creates high likelihood of incomplete remediation. Security sign-off is a gate for production; failure is a material blocker."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "712 UAT bugs remain open or work-in-progress, with some fixes deferred to the next code drop due to dependencies on other work items, as of 23 October 2026. (source: ALT – Project Detail, Slide 10)",
+            "condition": "If the volume of open UAT bugs is not reduced significantly before the December 5th production release",
+            "consequence": "the quality stabilization buffer will be consumed, increasing the risk of defect leakage into production and potential client escalation."
+          },
+          "category": "Defect leakage",
+          "probability": "Very likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement daily bug burn-down reviews with QA and development teams to close critical and high-priority defects by November 15.",
+          "contingencyCorrectiveAction": "If bug count exceeds 100 by November 25, escalate to client and invoke additional QA support with extended stabilization period.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "712 open bugs 6 weeks before go-live, combined with client concerns about code quality and constant delays, indicates a high likelihood of insufficient stabilization time. The client has already escalated code quality issues, raising the impact to High."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "20 bugs exhibit circular dependencies, where resolution of one bug depends on the resolution of another, as of 23 October 2026. (source: ALT – Executive Dashboard, Slide 2)",
+            "condition": "If the circular dependency chain is not broken through prioritized resolution or architectural refactoring",
+            "consequence": "bug resolution will be delayed, extending the testing cycle and jeopardizing the December 5th production release timeline."
+          },
+          "category": "Defect resolution delay",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct dependency mapping workshop with development leads to identify and break circular chains by prioritized refactoring by November 1.",
+          "contingencyCorrectiveAction": "Should dependency resolution exceed two weeks, isolate affected modules and defer non-critical fixes to post-production hotfix cycle.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "Circular dependencies are a known complexity that typically requires additional analysis and coordination to resolve. With 20 bugs affected and no stated mitigation plan, the likelihood is Likely. Impact is Medium as it affects schedule but may be absorbed if other bugs are resolved in parallel."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Customer and Relationship",
+          "riskDescription": {
+            "context": "The client has raised continued concerns about code quality not meeting UAT or production standards, citing code breakage and constant delays, as of 23 October 2026. (source: ALT – Project Detail, Slide 10)",
+            "condition": "If code quality does not improve demonstrably in the next delivery cycles",
+            "consequence": "the client may escalate further, potentially withholding production sign-off or invoking contractual remedies, damaging the relationship and delaying go-live."
+          },
+          "category": "Escalation",
+          "probability": "Very likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement mandatory code review checkpoints with Axos Catalyst team and strengthen unit testing coverage to 80% before November 10.",
+          "contingencyCorrectiveAction": "Upon further client escalation, activate executive engagement plan and present recovery roadmap with committed quality gates within 48 hours.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "10-Nov-2026",
+          "status": "Open",
+          "reasoning": "Client concerns are already documented and ongoing, indicating a pattern rather than an isolated incident. The project is internally Red on cost and the client has flagged quality and delays, making further escalation very likely. Impact is High due to potential contractual and relationship consequences."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Too many regression bugs are being identified, leading to shortened QA time and reduced quality stabilization buffer before the December 5th go-live, as of 23 October 2026. (source: ALT – Project Detail, Slide 10)",
+            "condition": "If regression bugs continue to emerge at the current rate through the remaining development cycles",
+            "consequence": "the QA team will not have sufficient time to validate fixes and perform end-to-end regression, increasing the risk of production defects and go-live delay."
+          },
+          "category": "Defect leakage",
+          "probability": "Very likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Automate regression test suite and enforce end-to-end workflow validation for every code change before QA handoff by November 5.",
+          "contingencyCorrectiveAction": "If regression defects exceed 50 after November 20, escalate to client and extend stabilization phase by two weeks with backup release.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "05-Nov-2026",
+          "status": "Open",
+          "reasoning": "The source explicitly states that regression bugs are shortening the stabilization buffer, and the client has raised code quality concerns. With 6 weeks to go-live and 712 UAT bugs open, the likelihood of continued regression is very high. Impact is High as it directly threatens production readiness."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Finance and Commercial",
+          "riskDescription": {
+            "context": "The project is internally classified as Red due to cost implications, though the client's recent WSR shows status as Amber on the time aspect, as of 23 October 2026. (source: ALT – Executive Dashboard, Slide 2)",
+            "condition": "If cost overruns continue without recovery actions or scope adjustments",
+            "consequence": "the project margin will erode further, potentially resulting in financial loss and impacting the business unit's profitability."
+          },
+          "category": "Margin erosion",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct cost recovery analysis with finance and present scope reduction or change request options to client by November 8.",
+          "contingencyCorrectiveAction": "Upon continued margin erosion beyond 15%, escalate to business unit leadership and invoke contract renegotiation or scope freeze within one week.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "08-Nov-2026",
+          "status": "Open",
+          "reasoning": "The project is already internally Red on cost, indicating that margin erosion is occurring. With no stated recovery plan or cost mitigation in the sources, the likelihood of continued erosion is Likely. Impact is High as it affects financial performance and may trigger executive intervention."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "14 customer-reported bugs are still being worked on, as of 23 October 2026. (source: ALT – Executive Dashboard, Slide 2)",
+            "condition": "If customer bugs are not resolved before the December 5th production release",
+            "consequence": "the client may withhold production sign-off, delaying go-live and escalating concerns about delivery quality."
+          },
+          "category": "Defect leakage",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Prioritize all customer-reported bugs in sprint backlog and assign dedicated resources to close them by November 15.",
+          "contingencyCorrectiveAction": "Should customer bugs remain unresolved by November 20, communicate revised closure plan to client and defer non-critical fixes to post-production.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "14 customer bugs with 6 weeks to go-live is a manageable volume, but the client has already raised quality concerns. Likelihood is Likely given the overall defect volume (712 UAT bugs). Impact is Medium as customer bugs are typically prioritized and may be resolved in time, but failure to do so would escalate client concerns."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Design adherence and unit testing implementation continue to be identified as key areas requiring improvement, as of 23 October 2026. (source: ALT – Project Detail, Slide 10)",
+            "condition": "If design adherence and unit testing practices are not strengthened in the remaining development cycles",
+            "consequence": "the project will continue to experience code quality issues and regression bugs, delaying stabilization and jeopardizing the December 5th production release."
+          },
+          "category": "Quality process gap",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Enforce design review and unit test coverage checkpoints in pull request process with mandatory 80% threshold by November 1.",
+          "contingencyCorrectiveAction": "Once code quality issues breach acceptable threshold, communicate to client and introduce additional code review cycle with extended timeline.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The source identifies these as ongoing areas for improvement, and the client has raised code quality concerns. Mitigations are in place (PR process strengthened, shift left strategy), but the likelihood of continued issues is Likely given the current defect volume. Impact is Medium as it is a contributing factor to the broader quality challenges."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "File upload and file preview functionality is experiencing intermittent failures across UAT and STG environments, impacting development, QA, and UAT progress, and is not working in STG (unstable), as of 23 October 2026. The issue has been escalated to the highest level. (source: ALT – Project Detail, Slide 10)",
+            "condition": "If the file upload and preview issue is not resolved before the next major testing cycle",
+            "consequence": "testing progress will be blocked, delaying QA sign-off and jeopardizing the December 5th production release timeline."
+          },
+          "category": "Technical blocker",
+          "probability": "Very likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Deploy shortlisted file upload solution to STG environment and validate stability with client approval by November 3.",
+          "contingencyCorrectiveAction": "Upon continued file upload failure, activate backup file processing workaround and escalate to Marc for emergency infrastructure support within 24 hours.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "03-Nov-2026",
+          "status": "Open",
+          "reasoning": "The issue is intermittent and has been escalated to the highest level, indicating it is a known blocker. A solution has been shortlisted but not finalized, and the issue is actively impacting Dev, QA, and UAT. With 6 weeks to go-live, the likelihood of continued impact is very high. Impact is High as it blocks critical testing activities."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "File upload functionality remains inconsistent and requires constant monitoring and reporting to AXOS, as of 23 October 2026. (source: ALT – Executive Dashboard, Slide 2)",
+            "condition": "If the file upload inconsistency is not resolved before the December 5th production release",
+            "consequence": "the application may fail production readiness validation, delaying go-live and requiring additional stabilization cycles."
+          },
+          "category": "Technical blocker",
+          "probability": "Very likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement continuous monitoring dashboard for file upload and establish automated alerts with root cause analysis by November 3.",
+          "contingencyCorrectiveAction": "If file upload fails production validation, escalate to infrastructure team and deploy rollback plan with manual upload workaround within 48 hours.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "03-Nov-2026",
+          "status": "Open",
+          "reasoning": "This is a related item to R-009, but listed separately in the source. The inconsistency is ongoing and requires constant monitoring, indicating it is not yet resolved. Likelihood is very high given the intermittent nature and lack of a finalized solution. Impact is High as it affects production readiness."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "A temporary manual approach using current balance journal entries will be used as a stopgap for a limited customer migration targeted for January 1st (AXOS), until the full Data Migration tool including MVP2/MVP3 transaction migration capabilities is fully ready, as of 23 October 2026. This decision is approved by Marc (Decision Id – D037). (source: ALT – Project Detail, Slide 10)",
+            "condition": "If the interim manual approach encounters data integrity issues or operational errors during the January 1st migration",
+            "consequence": "the client migration may fail or require rollback, delaying the go-live and escalating client concerns about delivery capability."
+          },
+          "category": "Scope workaround risk",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate manual migration process with dry-run on test data and document rollback procedures by December 15.",
+          "contingencyCorrectiveAction": "Should manual migration fail validation, communicate to client immediately and defer go-live by two weeks with full DM tool readiness.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "15-Dec-2026",
+          "status": "Open",
+          "reasoning": "The interim manual approach is a known workaround approved by the client, reducing likelihood. However, manual processes carry inherent risk of error, and the full DM tool is not ready. Likelihood is Possible given the temporary nature and limited scope (one customer). Impact is High as failure would delay the Jan 1 go-live and escalate client concerns."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R - 012",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "UAT time for module-level client feedback is limited to 4-5 days for heavy modules such as Bank Transfer and Fund Transfer, as of 23 October 2026. (source: ALT – Project Detail, Slide 10)",
+            "condition": "If the 4-5 day UAT window proves insufficient for the client to validate heavy modules",
+            "consequence": "critical issues may be discovered late, requiring additional testing cycles and delaying R1 production sign-off."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct pre-UAT walkthrough sessions with client for heavy modules and provide test scripts to accelerate validation by November 5.",
+          "contingencyCorrectiveAction": "Once critical issues are discovered in UAT, communicate revised timeline to client and extend UAT window by one week with prioritized fixes.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "05-Nov-2026",
+          "status": "Open",
+          "reasoning": "The source explicitly states that 4-5 days may be insufficient for heavy modules, indicating a known concern. With the client already raising quality concerns, the likelihood of late issue discovery is Likely. Impact is Medium as it may delay sign-off but is recoverable with additional cycles."
+        },
+        {
+          "sNo": 13,
+          "riskId": "R - 013",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Adoption of AAVA and Agentic AI remains low, with no formal adoption plan currently in place, as of 23 October 2026. (source: ALT – Project Detail, Slide 10)",
+            "condition": "If AAVA and Agentic AI adoption does not increase before the December 5th production release",
+            "consequence": "the project may miss opportunities for productivity gains and quality improvements, prolonging stabilization and increasing the risk of defect leakage."
+          },
+          "category": "Quality process gap",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Define AAVA adoption roadmap with pilot use cases and training sessions for development team by November 10.",
+          "contingencyCorrectiveAction": "Should AAVA adoption remain low, monitor productivity metrics and communicate impact to leadership for future project planning.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "10-Nov-2026",
+          "status": "Open",
+          "reasoning": "Low adoption is a current state, but the consequence is indirect (missed productivity gains) rather than a direct blocker. Likelihood is Possible as adoption may increase with a formal plan, but no plan is stated. Impact is Medium as it affects efficiency but is not a critical path item."
+        },
+        {
+          "sNo": 14,
+          "riskId": "R - 014",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "Low team morale, team burn-out, resignations, and increased sick leaves are becoming noticeable, as of 23 October 2026. (source: ALT – Project Detail, Slide 10)",
+            "condition": "If team morale and burn-out are not addressed through workload management or support interventions",
+            "consequence": "productivity will decline further, increasing the risk of missed deliverables and jeopardizing the December 5th production release."
+          },
+          "category": "Attrition and morale",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement workload balancing and wellness initiatives with HR support and conduct team engagement sessions by November 1.",
+          "contingencyCorrectiveAction": "Upon further resignations or productivity decline, escalate to leadership and activate backup resource pool with knowledge transfer within one week.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The source states that morale issues, burn-out, resignations, and sick leaves are becoming noticeable, indicating a trend. With no stated mitigation plan and 6 weeks to go-live, the likelihood of continued impact is Likely. Impact is High as it affects productivity and delivery capability."
+        },
+        {
+          "sNo": 15,
+          "riskId": "R - 015",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "MVP3 (Transactional Data) timelines are still being assessed and have not been finalized, posing a risk to the January go-live, as of 23 October 2026. (source: ALT – Project Detail, Slide 10)",
+            "condition": "If MVP3 timelines are not finalized and communicated within the next two weeks",
+            "consequence": "the January go-live planning will lack clarity, increasing the risk of scope misalignment and delayed client migration."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Finalize MVP3 timeline assessment with data migration team and communicate revised plan to client by November 8.",
+          "contingencyCorrectiveAction": "Should MVP3 timeline remain unclear, communicate interim manual approach to client and defer full DM tool readiness to post-January release.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "08-Nov-2026",
+          "status": "Open",
+          "reasoning": "The source states that MVP3 timelines are still being assessed with no ETA for finalization. With the January go-live ~10 weeks away, the likelihood of planning delays is Likely. Impact is Medium as the interim manual approach (R-011) provides a workaround, but lack of clarity increases risk."
+        },
+        {
+          "sNo": 16,
+          "riskId": "R - 016",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "MVP3 (Transactional Data) timeline risk remains due to data complexity, unresolved data unknowns, and limited source documentation, as of 23 October 2026. A decision was made to migrate only Journal-type transactions for the January release, with other transaction types (Payables, Payments, Deposits, Transfers, Credit Card transactions) out of scope. ETA for MVP3 completion is to be finalized. (source: ALT – Executive Dashboard, Slide 2)",
+            "condition": "If the data complexity and unknowns for MVP3 are not resolved before the January go-live",
+            "consequence": "the full Data Migration tool will not be ready, requiring continued reliance on the interim manual approach and delaying the complete migration capability."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct data discovery workshops with source system SMEs to resolve unknowns and document migration requirements by November 15.",
+          "contingencyCorrectiveAction": "Once data complexity exceeds resolution capacity, communicate to client and phase MVP3 delivery with extended timeline for full capability.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "The source explicitly identifies MVP3 as at risk due to data complexity and unknowns, with no finalized ETA. The decision to scope out non-Journal transactions reduces immediate impact, but the underlying risk remains. Likelihood is Likely given the complexity. Impact is Medium as the interim approach mitigates the January go-live risk, but full capability is delayed."
+        },
+        {
+          "sNo": 17,
+          "riskId": "R - 017",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Notification functionality is targeted for completion by the end of October 2026, as of 23 October 2026. (source: ALT – Executive Dashboard, Slide 2)",
+            "condition": "If Notification completion is delayed beyond the end of October",
+            "consequence": "testing of dependent workflows will be delayed, compressing the QA schedule and increasing the risk of missed defects before the December 5th production release."
+          },
+          "category": "Milestone slippage",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Monitor Notification development progress daily and allocate additional resources to ensure completion by October 31.",
+          "contingencyCorrectiveAction": "Should Notification miss October 31 target, communicate revised QA schedule to client and prioritize critical notification paths for early testing.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "31-Oct-2026",
+          "status": "Open",
+          "reasoning": "The source states that any delay would lead to testing delays, indicating a known dependency. With the target ~1 week away and no stated blocker, likelihood is Possible. Impact is Medium as it compresses the QA schedule but is recoverable if the delay is short."
+        },
+        {
+          "sNo": 18,
+          "riskId": "R - 018",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Performance of the NexLedgr application (a few APIs) is outside the SLAs defined for 100+ concurrent users, though it works fine for fewer than 5 users, as of 23 October 2026. Performance tuning and other measures are being explored. (source: ALT – Project Detail, Slide 10)",
+            "condition": "If performance tuning does not bring the APIs within SLA before the December 5th production release",
+            "consequence": "the application may fail production readiness validation, delaying go-live and requiring additional performance optimization cycles."
+          },
+          "category": "SLA breach",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct performance profiling and implement optimization for critical APIs to meet SLA by November 20.",
+          "contingencyCorrectiveAction": "Upon SLA validation failure, escalate to architecture team and deploy caching or load balancing solution with extended go-live timeline within one week.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "20-Nov-2026",
+          "status": "Open",
+          "reasoning": "The source states that performance is outside SLA for 100+ users, which is the production target. Tuning is being explored but no ETA or confirmed solution is stated. With 6 weeks to go-live, the likelihood of unresolved performance issues is Likely. Impact is High as SLA breach is a production readiness gate."
+        },
+        {
+          "sNo": 19,
+          "riskId": "R - 019",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Approximately 100+ QA and internal UAT bugs are still being worked on, as of 23 October 2026. (source: ALT – Executive Dashboard, Slide 2)",
+            "condition": "If the volume of QA and internal UAT bugs is not reduced significantly before the December 5th production release",
+            "consequence": "the quality stabilization buffer will be consumed, increasing the risk of defect leakage into production and potential client escalation."
+          },
+          "category": "Defect leakage",
+          "probability": "Very likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Prioritize QA and internal UAT bugs in daily triage and assign dedicated resources to close them by November 15.",
+          "contingencyCorrectiveAction": "If QA bug count exceeds 50 by November 25, escalate to client and invoke additional QA support with extended stabilization period.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "100+ QA/internal UAT bugs, combined with 712 UAT bugs and 14 customer bugs, indicate a high overall defect volume. With 6 weeks to go-live and client concerns about code quality, the likelihood of insufficient stabilization is very high. Impact is High as it directly threatens production readiness."
+        },
+        {
+          "sNo": 20,
+          "riskId": "R - 020",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "R1 remaining functionality includes approximately 51 functional requirements (~350 story points) and 3 big change requests (~320 story points) that are work-in-progress at various stages, with tentative completion on October 30, 2026. Development is expected to be completed as planned; however, the potential defect volume based on QA coverage to date cannot be assessed. Any further scope creep or large volume of bugs from this functionality will impact R1 release dates. (source: ALT – Executive Dashboard, Slide 2)",
+            "condition": "If scope creep occurs or a large volume of bugs emerges from the R1 remaining functionality after October 30",
+            "consequence": "the December 5th production release will be delayed, requiring additional development and testing cycles and escalating client concerns."
+          },
+          "category": "Scope creep",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement scope freeze for R1 functionality and conduct impact analysis for any new requests by October 28.",
+          "contingencyCorrectiveAction": "Upon scope creep or high defect volume, escalate to client and invoke change control process with revised timeline within 48 hours.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "28-Oct-2026",
+          "status": "Open",
+          "reasoning": "The source explicitly states that further scope creep or large bug volume will impact R1 release dates, and the defect volume cannot be assessed. With ~670 story points of work completing on October 30 and only 5 weeks to go-live, the likelihood of scope or defect impact is Likely. Impact is High as it directly threatens the production release."
+        },
+        {
+          "sNo": 21,
+          "riskId": "R - 021",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "Recurring network issues, environment downtimes, VPN and tool access issues, and license expiries continue to impact team productivity, as of 23 October 2026. (source: ALT – Project Detail, Slide 10)",
+            "condition": "If recurring infrastructure and access issues are not resolved through proactive monitoring and support",
+            "consequence": "team productivity will continue to be disrupted, increasing the risk of missed deliverables and jeopardizing the December 5th production release."
+          },
+          "category": "Infrastructure dependency",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish proactive monitoring for network and environment stability with IT support and resolve license renewals by November 1.",
+          "contingencyCorrectiveAction": "Once infrastructure downtime exceeds four hours, communicate to client and activate backup work plan with offline development capability.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The source states that these issues are recurring and continue to impact productivity, indicating an ongoing pattern. With no stated mitigation plan, the likelihood of continued impact is Likely. Impact is Medium as it affects productivity but is not a single critical blocker."
+        },
+        {
+          "sNo": 22,
+          "riskId": "R - 022",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The revised production live dates of December 5th to 11th fall during the year-end vacation period, as of 23 October 2026. (source: ALT – Project Detail, Slide 10)",
+            "condition": "If key team members (Axos and Ascendion) are unavailable during the December 5-11 go-live window due to year-end vacations",
+            "consequence": "pre-production, production, and post-production activities (including hot fixes and testing) may be delayed or inadequately supported, increasing the risk of go-live failure or rollback."
+          },
+          "category": "Resource availability",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Define on-call roster for Axos and Ascendion teams during December 5-11 go-live window by November 15.",
+          "contingencyCorrectiveAction": "Upon team unavailability during go-live, escalate to leadership and activate backup support team with 24-hour response commitment.",
+          "owner": "Ramakrishna, Gorty (EM)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "Year-end vacation period is a known constraint, and the source explicitly identifies this as a risk. With no stated mitigation plan (e.g., on-call roster, vacation freeze), the likelihood of team unavailability is Likely. Impact is High as go-live support is critical and failure could delay or derail the release."
+        }
+      ]
+    }
+  ]
+}
