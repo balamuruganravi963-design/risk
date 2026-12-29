@@ -1,0 +1,160 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11827",
+      "projectName": "Pearson Education, Inc. - AVAA Driven Telerik Control Refactor",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS"
+      ],
+      "sourcesNotAvailable": [
+        "Project artifacts",
+        "ALT"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "One ascender departed between Sprint 3.1 (Jun 2026) and Sprint 3.2 (Jul 2026), reducing the ascender count from 10 to 9 and decreasing total team capacity from 116.67 story points to 105.0 story points, representing a 10% reduction in senior contributor capacity. No hiring plan, resource gap documentation, or departure reason has been recorded, and the gap persists through Nov 2026 (5 months). (EMS - EQ)",
+            "condition": "If the remaining team continues to absorb the 10% capacity loss without additional hiring or workload rebalancing, and if project scope expands or complexity increases beyond current levels",
+            "consequence": "The team may experience burnout, increased attrition, or velocity decline as the unsustainable pace becomes untenable. The 11% velocity increase observed simultaneously with the capacity decrease suggests the remaining team is compensating through increased effort, which is not sustainable long-term and may lead to quality degradation or technical debt accumulation in future sprints. (EMS - EQ)"
+          },
+          "category": "Key-person dependency",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct resource capacity assessment with delivery manager to identify hiring needs and redistribute workload across remaining nine ascenders.",
+          "contingencyCorrectiveAction": "If velocity drops below 10.0 story points or team member raises burnout concern, escalate to delivery manager within 48 hours.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "20-Dec-2026",
+          "status": "Open",
+          "reasoning": "The 10% capacity gap has persisted for 5 months without resolution, and the counterintuitive velocity increase (11%) despite capacity loss suggests workload absorption rather than efficiency gain. The likelihood is Likely because the gap is ongoing and unaddressed. The impact is Medium because while current velocity is sustained, the lack of buffer creates vulnerability to scope changes or further attrition. The combination yields Amber per the RAG matrix."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Unit test automation coverage is 45.2% (70 automated tests / 155 total unit tests), lagging behind functional test automation coverage of 48.4% (75 automated / 155 total functional tests) across all sprints from Jun-Nov 2026. Unit testing, which should provide the fastest feedback and be easiest to automate, has lower automation coverage than functional testing, suggesting TDD/BDD practices are not fully adopted. (EMS - EQ)",
+            "condition": "If the codebase continues to grow and unit test creation remains manual-first rather than automation-first, and if the team does not implement TDD mandates or retrofit automation for high-churn unit tests",
+            "consequence": "The manual unit test maintenance burden will become unsustainable as the codebase expands, increasing regression testing time and slowing defect detection. This could lead to quality degradation, longer sprint cycles, or increased defect leakage to UAT and production environments, breaking the current zero-defect escape record. (EMS - EQ)"
+          },
+          "category": "Test coverage gap",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement TDD mandate for new code and retrofit automation for high-churn unit tests to reach 70% coverage by quarter end.",
+          "contingencyCorrectiveAction": "If unit test automation drops below 40% or regression time exceeds two days, allocate dedicated QE resource to automation backlog.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "31-Dec-2026",
+          "status": "Open",
+          "reasoning": "Unit test automation has remained stable at 45.2% for 6 months (Jun-Nov 2026) without improvement, indicating the gap is not self-correcting. The likelihood is Possible because the current zero-defect escape rate suggests quality gates are functioning, but the manual burden creates future risk as scope grows. The impact is Medium because unit test lag increases regression testing time and creates scale constraints. The combination yields Amber per the RAG matrix."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "The overall automation score has plateaued at 57% for 5 of 10 sprints (Jun Sprint 2.6, Aug, Oct-Nov 2026), below industry leaders (70-80% for mature teams). The 43% manual testing effort (unit, functional, regression combined) creates a linear scale constraint: as scope grows, manual testing effort must grow proportionally. DevOps process automation oscillates between 25% and 50% across 10 sprints without clear progression, with DevOps maturity practices varying inconsistently (CI, CT, CD, CI+CD, CI+CT, CD+CT) and no monotonic improvement pattern. (EMS - EQ)",
+            "condition": "If project scope expands, team size grows, or release frequency increases, and if automation coverage remains at the current 57% ceiling without breakthrough improvements in test automation or DevOps process stability",
+            "consequence": "The 43% manual testing burden will become a bottleneck, forcing a choice between slower velocity, quality compromise, or QE team expansion. The team has reached maximum efficiency within current automation coverage, and velocity cannot grow without proportional QE headcount increase or automation breakthrough. The DevOps automation oscillation creates deployment and testing process instability, increasing the risk of deployment failures or quality escapes during low-automation periods. (EMS - EQ)"
+          },
+          "category": "Automation ceiling",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct automation gap analysis and establish DevOps maturity roadmap to stabilize CI/CD practices and target 70% automation by Q2 2027.",
+          "contingencyCorrectiveAction": "If automation falls below 50% or deployment failure occurs, activate backup manual testing protocol and add QE capacity within one sprint.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "15-Dec-2026",
+          "status": "Open",
+          "reasoning": "The automation plateau has persisted for 4 consecutive months (Aug-Nov 2026, excluding Sep) despite 100% platform adoption and 50% DevOps automation, indicating the team has reached a ceiling within current tooling and practices. The DevOps automation oscillation (25% ↔ 50%) across 10 sprints demonstrates instability without self-correction. The likelihood is Likely because the plateau and oscillation are sustained trends. The impact is Medium because the constraint limits future velocity growth and creates deployment risk. The combination yields Amber per the RAG matrix."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Sprint 3.7 (Oct 27-Nov 13, 2026) duration was extended to 18 days, representing a 50% increase compared to the standard 12-day sprint duration observed in 9 of 10 other sprints. No documented reason for the extension appears in milestone comments, risk register, or EQ remarks. The sprint was marked \"Completed\" with 100% work completion (100 story points completed / 100 story points planned), but the duration extension suggests scope creep, resource constraint, or external dependency caused the delay. (EMS - Milestone, EQ)",
+            "condition": "If the root cause of the Sprint 3.7 extension (scope creep, resource constraint, or external dependency) is recurring rather than one-time, and if no mitigation is implemented to prevent recurrence in future sprints",
+            "consequence": "Future sprints may experience similar duration extensions, compressing the 34-day buffer between the last sprint (Sprint 3.8 ended Nov 27, 2026) and project end (Dec 31, 2026). If multiple sprints extend by 50%, the project could miss the Dec 31, 2026 deadline, triggering SOW breach since SOW end date aligns with project end date (zero buffer). (EMS - Milestone, Project Details)"
+          },
+          "category": "Milestone slippage",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Document Sprint 3.7 extension root cause in retrospective and establish sprint scope freeze three days before sprint end to prevent recurrence.",
+          "contingencyCorrectiveAction": "If next sprint extends beyond 14 days, escalate to delivery manager and reduce scope to maintain 12-day cadence and project deadline.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "10-Dec-2026",
+          "status": "Open",
+          "reasoning": "The Sprint 3.7 extension is a single occurrence across 10 sprints, and the subsequent Sprint 3.8 returned to standard 12-day duration, suggesting the cause may be one-time rather than systemic. However, the lack of documented root cause prevents assessment of recurrence likelihood. The likelihood is Possible because the extension occurred once without clear explanation. The impact is Medium because a 50% extension in future sprints would consume the 34-day buffer and risk project deadline miss. The combination yields Amber per the RAG matrix."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "Sprint velocity increased 11% from 10.0 story points (Jun 2026) to 11.1 story points (Jul-Nov 2026) at the same time that total team capacity decreased 10% from 116.67 story points to 105.0 story points due to one ascender departure. This counterintuitive inverse relationship (velocity up, capacity down) suggests the remaining 9 ascenders and 22 total team members absorbed the workload through increased individual effort or hours rather than genuine efficiency gain. Productivity remained at 100% across all sprints, indicating no visible strain in the metrics. (EMS - EQ)",
+            "condition": "If the velocity increase is sustained through increased individual effort rather than efficiency improvement, and if the team continues to operate at this pace without workload rebalancing, additional hiring, or scope reduction",
+            "consequence": "The team may experience burnout, leading to increased attrition, velocity decline, or quality degradation in future sprints. The hidden technical debt or quality compromise may not be visible in current metrics (which show 100% productivity and zero defect escapes) but could materialize as the unsustainable pace becomes untenable. The risk is amplified because no resource gap documentation or hiring plan exists to address the 10% capacity loss. (EMS - EQ)"
+          },
+          "category": "Burnout risk",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Monitor team workload indicators weekly and conduct burnout assessment with ascenders to validate sustainable pace and identify early warning signs.",
+          "contingencyCorrectiveAction": "If team member reports burnout or velocity drops below 10.0 story points, reduce sprint scope by 20% and escalate hiring request.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "13-Dec-2026",
+          "status": "Open",
+          "reasoning": "The velocity increase despite capacity decrease has been sustained for 5 months (Jul-Nov 2026) without visible degradation in productivity or quality metrics, suggesting the team is successfully absorbing the workload in the short term. However, the lack of resource gap documentation or hiring activity indicates the capacity loss is not being addressed structurally. The likelihood is Possible because burnout typically manifests over 3-6 months, and the team is approaching that threshold. The impact is Medium because burnout could trigger attrition or velocity decline. The combination yields Amber per the RAG matrix."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The latest completed milestone is Sprint 3.8, which ended on Nov 27, 2026, leaving a 34-day buffer between the last sprint and the project end date of Dec 31, 2026. The SOW end date also aligns with the project end date (Dec 31, 2026), providing zero buffer for SOW overrun. No future milestones are documented beyond Sprint 3.8, and the project is classified as \"Planning\" stage in Project Details despite operating in \"Steady State\" per EQ records. (EMS - Milestone, Project Details, EQ)",
+            "condition": "If additional sprints, deployment activities, customer acceptance testing, or documentation tasks are required between Nov 27, 2026 and Dec 31, 2026, and if any of these activities encounter delays or require rework",
+            "consequence": "The 34-day buffer may be insufficient to absorb delays, leading to project deadline miss on Dec 31, 2026. Since the SOW end date aligns with the project end date (zero buffer), any project overrun would trigger SOW breach, potentially resulting in contractual penalties, customer dissatisfaction, or scope reduction to meet the deadline. The Go-Green Plan references \"Delays in project release\" without quantification, suggesting delays may already exist in unmeasured activities. (EMS - Milestone, Project Details, RAG)"
+          },
+          "category": "Schedule buffer constraint",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Define remaining activities between Sprint 3.8 and project end with clear milestones and validate 34-day buffer sufficiency with delivery manager.",
+          "contingencyCorrectiveAction": "If buffer falls below 14 days or critical activity delays, escalate to client for scope reduction or SOW extension negotiation.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "06-Dec-2026",
+          "status": "Open",
+          "reasoning": "The 34-day buffer represents 2.8 standard sprints (34 days / 12 days per sprint), which is moderate but not generous given the Go-Green Plan's reference to release delays. The likelihood is Possible because no future milestones are documented, making it unclear whether additional work is planned within the buffer period. The impact is Medium because SOW breach would have contractual and customer relationship consequences. The combination yields Amber per the RAG matrix."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The Go-Green Plan states \"Delays in project release ,\" but provides no quantification (how many days/sprints delayed), root cause analysis, mitigation actions, ownership assignment, or target resolution date. This conflicts with milestone data showing all 10 sprints (Jun-Nov 2026) marked \"Completed\" and EQ data showing 100% sprint completion rates (100 story points completed / 100 story points planned) across all sprints. The disconnect suggests either (1) delays predate the Jun 2026 observation window, (2) delays exist in unmeasured release activities (deployment, customer acceptance, documentation) not tracked at sprint level, or (3) the Go-Green Plan is stale and not updated to reflect current execution reality. (EMS - RAG, Milestone, EQ)",
+            "condition": "If the referenced release delays are ongoing and affect unmeasured activities (deployment, customer acceptance, business readiness) that are not captured in sprint completion metrics, and if no mitigation plan is implemented to address the delays",
+            "consequence": "The project may miss the Dec 31, 2026 deadline despite all sprints showing \"Completed\" status, because release activities beyond sprint completion (deployment, customer UAT, documentation, training) may be delayed. The lack of quantification and mitigation plan prevents assessment of delay severity or likelihood of resolution, creating a governance blind spot that could result in late detection of schedule risk and insufficient time for corrective action. (EMS - RAG, Milestone, Project Details)"
+          },
+          "category": "Schedule ambiguity",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Quantify Go-Green Plan delays with specific days and root cause, then establish mitigation actions with ownership and target resolution date.",
+          "contingencyCorrectiveAction": "If release delays exceed seven days or deployment fails, activate rollback procedure and escalate to delivery manager and client immediately.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "05-Dec-2026",
+          "status": "Open",
+          "reasoning": "The Go-Green Plan's reference to delays is explicit, but the lack of supporting evidence in milestone or EQ data creates ambiguity about whether delays are current or historical. The likelihood is Possible because the delays may exist in unmeasured activities not visible in sprint-level metrics. The impact is Medium because unquantified delays could consume the 34-day buffer and risk project deadline miss. The combination yields Amber per the RAG matrix."
+        }
+      ]
+    }
+  ]
+}
