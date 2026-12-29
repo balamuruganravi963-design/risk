@@ -1,0 +1,160 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11827",
+      "projectName": "Pearson Education, Inc. - AVAA Driven Telerik Control Refactor",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS"
+      ],
+      "sourcesNotAvailable": [
+        "ALT",
+        "Project artifacts"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "The project is recorded as 'Planning' stage at the project level while all ten EQ sprint records from Jun–Nov 2026 classify the project as 'Steady State,' indicating a persistent and unresolved data inconsistency spanning at least six months (EMS - Project Details, EQ).",
+            "condition": "If the project stage discrepancy is not corrected, program-level reporting and lifecycle governance decisions continue to be made on an inaccurate project classification.",
+            "consequence": "Governance oversight may be misaligned with actual delivery phase, causing lifecycle-specific controls, escalation thresholds, and reporting obligations applicable to Steady State delivery to be bypassed or incorrectly applied."
+          },
+          "category": "Governance data inconsistency",
+          "probability": "Very likely",
+          "impact": "Medium",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish weekly project stage reconciliation between project-level status and EQ delivery phase with escalation to Delivery Manager.",
+          "contingencyCorrectiveAction": "If stage discrepancy persists beyond two reconciliation cycles, escalate to governance board for manual override and audit of all lifecycle-dependent controls.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "15-Dec-2026",
+          "status": "Open",
+          "reasoning": "The discrepancy has persisted across all ten sprint records (Jun–Nov 2026) with no correction visible in the data, making continuation very likely; the impact is medium as the delivery team operates effectively but program-level governance decisions are made on inaccurate classification, creating a recoverable but material oversight gap."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "The automation score has plateaued at 54.5–57% across all ten sprints from Jun–Nov 2026, with test case counts static at 75 automated regression, 75 automated functional, and 70 automated unit test cases — no incremental automation investment is recorded over six months (EMS - EQ).",
+            "condition": "If automation coverage remains at the current ceiling without expansion as the project approaches its December 2026 end date and remaining releases close, regression validation relies disproportionately on the existing static test suite.",
+            "consequence": "Defect leakage risk during final release cycles may increase, as the static automated suite may not cover new or modified components introduced in later sprints, potentially affecting release quality."
+          },
+          "category": "Automation coverage plateau",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement monthly automation coverage review with target to add 10 test cases per sprint across regression and unit suites.",
+          "contingencyCorrectiveAction": "If automation coverage remains below 60% through final sprint, allocate additional QE capacity for manual regression validation and communicate extended test cycle time to client.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "20-Dec-2026",
+          "status": "Open",
+          "reasoning": "The six-month plateau in automation metrics is a stable but non-improving trend with no mitigation or investment signal in the data; impact is medium as current quality scores are Green and zero production defects are recorded, but the static suite creates a latent gap if scope or complexity increases in final sprints."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Unit test coverage has remained at 75% across all ten sprints from Jun–Nov 2026, below the industry best practice threshold of 80%, with no upward trend recorded (EMS - EQ).",
+            "condition": "If unit test coverage remains below 80% through the final sprint cycles and release closures, code paths not covered by unit tests are validated only through functional and regression testing.",
+            "consequence": "Defects in uncovered code paths may escape to UAT or production during final release packaging, potentially increasing the valid QE defect count above the current stable rate of two per sprint."
+          },
+          "category": "Test coverage gap",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct code coverage gap analysis and mandate 80% unit test coverage for all new code commits via PR review gates.",
+          "contingencyCorrectiveAction": "If unit test coverage drops below 70% or critical path code remains uncovered, redirect functional test cases to validate uncovered paths and document coverage gaps in release notes for client review.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "15-Dec-2026",
+          "status": "Open",
+          "reasoning": "The 75% coverage level is a persistent, stable gap with no improvement trend over six months and no mitigation action recorded; impact is medium as current defect leakage is zero at UAT and production, but the gap represents a latent quality risk that could surface during final release validation."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "DevOps process automation fluctuates between 25% and 50% across sprints from Jun–Nov 2026, and DevOps maturity labels vary inconsistently sprint-to-sprint (e.g., Continuous Deployment present in Jun and Aug but absent in Jul and Sep) without a clear progression pattern (EMS - EQ).",
+            "condition": "If DevOps process automation and maturity classification remain inconsistent without standardization, the reported DevOps maturity level does not reliably reflect the team's actual automation capability.",
+            "consequence": "Governance reporting on DevOps maturity may overstate or understate actual process automation levels, reducing the reliability of EQ scores as a performance indicator and potentially masking process regression."
+          },
+          "category": "Process reporting inconsistency",
+          "probability": "Likely",
+          "impact": "Low",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Define standardized DevOps maturity criteria and automate process automation metric collection to eliminate manual classification variance.",
+          "contingencyCorrectiveAction": "If maturity label inconsistency continues beyond two EQ submission cycles, revert to baseline maturity classification and flag variance in EQ submission comments for governance review.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "20-Dec-2026",
+          "status": "Open",
+          "reasoning": "The inconsistency is observable across six months of data with no correction trend, making continuation likely; impact is low as delivery outcomes (productivity, defects) remain strong, but the unreliable maturity labeling weakens the governance signal value of EQ reporting."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Three of five release milestones — Sprint 3.2 & 3.3 (scheduled end 2026-07-31), SPRINT 3.5 & 3.6 (scheduled end 2026-10-26), and Sprint 3.7 (scheduled end 2026-11-27) — remain 'In Progress' despite all their child sprints being marked 'Completed,' and the Go-Green Plan acknowledges 'Delays in project release' without owner, ETA, or mitigation detail (EMS - Milestone, Go-Green Plan).",
+            "condition": "If the three open releases are not formally closed before the project end date of 2026-12-31, delivered sprint work remains undeployed or unaccepted at contract close.",
+            "consequence": "The project may fail to achieve contractual delivery closure by December 2026, with up to three release cycles of completed work pending acceptance, which could delay client value realization and trigger contractual or billing consequences."
+          },
+          "category": "Release closure bottleneck",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish release closure war room with client stakeholders to resolve acceptance blockers and define go-live criteria for each open release.",
+          "contingencyCorrectiveAction": "If any release remains unclosed seven days before project end date, escalate to Delivery Manager and client executive sponsor for emergency approval or SOW extension within 48 hours.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "05-Dec-2026",
+          "status": "Open",
+          "reasoning": "The pattern of releases remaining open post-sprint completion is recurring across Jul, Oct, and Nov 2026 with no closure trend and no formal mitigation plan; with the project end date approximately one month from the latest data point (Nov 2026), the likelihood of all three releases closing in time is low, and the impact is high given the contractual delivery deadline."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The project end date is 2026-12-31 with three releases currently 'In Progress' and no ETAs for their closure recorded; the Sprint 3.2 & 3.3 release has been open since its scheduled end of 2026-07-31, representing approximately four months of unresolved release backlog (EMS - Milestone, Project Details).",
+            "condition": "If the accumulated release backlog is not resolved within the remaining project timeline, the project end date of 2026-12-31 is reached with open delivery obligations.",
+            "consequence": "The project may require a timeline extension beyond December 2026 to close outstanding releases, creating a SOW end-date breach risk and potential need for contract amendment or scope renegotiation."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct release backlog assessment with client to prioritize critical deliverables and define revised closure ETAs for each open release.",
+          "contingencyCorrectiveAction": "If release backlog cannot be cleared by Dec 15, 2026, invoke SOW amendment process for timeline extension and escalate to governance board for contract renegotiation within 72 hours.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "05-Dec-2026",
+          "status": "Open",
+          "reasoning": "With three releases open, no ETAs, and approximately one month to project end, the probability of on-time closure is low given the four-month precedent of the oldest open release; the impact is high as a SOW end-date breach has direct contractual and commercial consequences."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "The Go-Green Plan contains only the entry 'Delays in project release ,' with no mitigation steps, no owner, and no target ETA, and all RAG dimensions (overall, scope, cost, timeline, quality, talent, CSAT) are null despite six months of active delivery activity (EMS - RAG, Go-Green Plan).",
+            "condition": "If the Go-Green Plan remains incomplete and RAG status continues to be unrecorded as the project approaches its December 2026 end date, there is no formal recovery roadmap governing the acknowledged release delays.",
+            "consequence": "Delivery drift may go unmanaged at the program level, increasing the probability that release delays escalate to client or executive visibility without a structured response plan in place."
+          },
+          "category": "Overdue mitigation",
+          "probability": "Very likely",
+          "impact": "Medium",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Assign Go-Green Plan ownership to Delivery Manager and complete mitigation steps with ETAs for all acknowledged delays within one week.",
+          "contingencyCorrectiveAction": "If Go-Green Plan remains incomplete beyond one week, escalate to program governance board for mandatory RAG assessment and executive-level recovery plan approval within 48 hours.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "10-Dec-2026",
+          "status": "Open",
+          "reasoning": "The incomplete Go-Green Plan and null RAG status are observable facts with no correction trend across the available data period; with the project end one month away and release delays already acknowledged, the absence of a formal recovery plan is very likely to persist and the impact is medium as escalation risk is real but the delivery team's Green EQ performance provides a partial buffer."
+        }
+      ]
+    }
+  ]
+}
