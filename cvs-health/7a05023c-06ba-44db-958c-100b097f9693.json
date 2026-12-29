@@ -1,0 +1,200 @@
+{
+  "clientName": "CVS Health",
+  "projects": [
+    {
+      "projectId": "11024",
+      "projectName": "CVS Pharmacy Inc. - Retail Analytics Engineering",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [
+        "Project artifacts"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Customer and Relationship",
+          "riskDescription": {
+            "context": "The CSI Index across operational teams has been recorded as either 0 or 100 with no intermediate values since June 2026, indicating that formal customer satisfaction feedback is collected only intermittently rather than on a consistent monthly cadence (EMS - EQ).",
+            "condition": "If customer satisfaction feedback continues to be captured inconsistently, quality gaps such as the persistent 50% procedural accuracy in two teams may go undetected until they escalate.",
+            "consequence": "Undetected quality issues could erode customer confidence and may result in a CSAT decline or formal customer concern, reversing the current Green CSAT status."
+          },
+          "category": "Inconsistent customer feedback collection",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish monthly CSI survey cadence with all four operational teams and track response trends to detect quality gaps early.",
+          "contingencyCorrectiveAction": "Should CSI score drop below 80 for two consecutive months, escalate to Delivery Manager and conduct root cause workshop within five working days.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "15-Dec-2024",
+          "status": "Open",
+          "reasoning": "The pattern has persisted across six months with no corrective cadence established; however, DSAT remains at 0% and customer effectiveness is rated High, limiting immediate impact. The risk is real but recoverable if a feedback cadence is introduced promptly."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "AIPO Phase 2 was deployed in CVS non-prod on July 31, 2026, but issues were observed; subsequently, images were removed from CVS non-prod and prod environments effective September 28, 2026, due to critical and high CVEs, halting Phase 2 feature enablement for ServiceNow and Grafana (ALT - Escalation Triggers).",
+            "condition": "If production deployment of AIPO is not completed and validated, AIPO Phase 2 use case implementation — including ServiceNow and Grafana integration — cannot proceed.",
+            "consequence": "Continued delay in AIPO Phase 2 delivery may result in contracted scope remaining undelivered beyond the committed timeline, putting the project's scope RAG at continued Red and risking customer dissatisfaction with feature availability."
+          },
+          "category": "Scope delivery blockage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Secure committed production deployment date from AAVA product team by November 30 and establish weekly checkpoint meetings with CVS stakeholders.",
+          "contingencyCorrectiveAction": "Once production deployment slips beyond December 15, activate phased rollout to non-prod with known CVEs under controlled risk and escalate to executive sponsor within 24 hours.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "30-Nov-2024",
+          "status": "Open",
+          "reasoning": "Phase 2 has been blocked since July 31, 2026, with production deployment still TBD as of October 23, 2026; the dependency chain has no committed end date, and the scope RAG is already Red, confirming the impact is materialising."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Procedural and technical accuracy scores for RX Growth Ops and Stores Operations Ops have remained at 50% across multiple consecutive months from July through November 2026, consistently below the other two teams which score 75–87.5% (EMS - EQ).",
+            "condition": "If procedural and technical accuracy remains at 50% without targeted remediation, ticket resolution quality will continue to fall short of the standard expected for a production support engagement.",
+            "consequence": "Sustained low procedural accuracy may lead to incorrect or incomplete resolutions being delivered to end users, increasing the risk of ticket reopens or customer-reported quality concerns that could affect the Quality RAG."
+          },
+          "category": "Persistent quality gap",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct targeted SOP training for RX Growth Ops and Stores Operations Ops teams and implement peer review for all P4 resolutions starting December.",
+          "contingencyCorrectiveAction": "If procedural accuracy remains below 60% for three consecutive months, reallocate high-accuracy resources from Supply Chain team and escalate to QA Manager for intervention.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "10-Dec-2024",
+          "status": "Open",
+          "reasoning": "The 50% accuracy score has persisted for at least five consecutive months with no improvement trend and no remediation action noted in either source; while ticket reopen rate remains 0%, the structural gap represents a latent quality risk likely to surface under increased ticket complexity."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Ticket automation across all four operational teams has been at or near 0% since July 2026, with only a brief spike to 5–8.33% in October 2026 that was not sustained into November 2026; AAVA 2.0 readiness is in progress with no ETA confirmed as of October 23, 2026 (EMS - EQ; ALT - Next Steps).",
+            "condition": "If AAVA 2.0 readiness is not achieved and automation adoption is not systematically rolled out, the teams will remain dependent on fully manual ticket resolution.",
+            "consequence": "Continued near-zero automation adoption may limit operational scalability and prevent the project from realising the efficiency gains expected from the AAVA/AIPO investment, stagnating EQ scores and reducing the return on the platform deployment effort."
+          },
+          "category": "Automation adoption stagnation",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Pilot AAVA 2.0 automation use cases with Supply Chain team by December 20 and track weekly adoption metrics with target of 15% by January.",
+          "contingencyCorrectiveAction": "Should automation remain below 10% by January 31, engage alternate automation vendor for pilot and notify customer of platform ROI risk within two weeks.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "20-Dec-2024",
+          "status": "Open",
+          "reasoning": "Automation has been at 0% for the majority of the six-month period with no sustained improvement, and AAVA 2.0 — the enabler for structured adoption — has no committed ETA; the combination of no plan and no ETA makes continued stagnation likely."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "CVS Health requested full CVE remediation by September 30, 2026; images were removed from CVS non-prod and prod environments on September 28, 2026, and as of October 23, 2026, production deployment remains TBD with no committed date (ALT - Escalation Triggers; ALT - Next Steps).",
+            "condition": "If production deployment of the AIPO platform is not completed and a committed date is not established, the project will remain in a Red RAG state with no clear path to closure.",
+            "consequence": "Continued absence of a production deployment date may be treated by CVS Health as a contractual delivery failure, risking formal escalation and potential impact to the overall engagement relationship and scope RAG."
+          },
+          "category": "Overdue customer commitment",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Escalate to AAVA product leadership for committed production deployment ETA by November 25 and establish bi-weekly executive checkpoint with CVS stakeholders.",
+          "contingencyCorrectiveAction": "Once production deployment date is not confirmed by December 1, activate formal change request process to revise contractual timeline and escalate to executive sponsor within 48 hours.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "25-Nov-2024",
+          "status": "Open",
+          "reasoning": "The customer-committed CVE remediation deadline of September 30, 2026 was missed; production deployment has no ETA as of October 23, 2026; the Go-Green plan is entirely dependency-driven with no fallback, making a further delay likely and the contractual impact high."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "The average P4 ticket resolution time for Front Store Ops has increased from 9 hours 48 minutes in August 2026 to 21 hours 3 minutes in November 2026, a 115% increase over three months, while the SLA baseline is 120 hours (EMS - EQ).",
+            "condition": "If the resolution time trend for Front Store Ops continues to increase at the current rate, the team's average resolution time could approach or breach the 120-hour SLA baseline within the next reporting cycle.",
+            "consequence": "A breach of the P4 resolution SLA for Front Store Ops could trigger a formal SLA violation, directly impacting the Quality and CSAT RAG dimensions currently rated Green."
+          },
+          "category": "SLA breach risk",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Analyze Front Store Ops ticket complexity trends by December 10 and redistribute workload or augment capacity if average resolution time exceeds 25 hours.",
+          "contingencyCorrectiveAction": "If resolution time breaches 30 hours in December reporting cycle, reallocate two resources from Stores Operations Ops and notify customer of temporary capacity adjustment within three days.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "10-Dec-2024",
+          "status": "Open",
+          "reasoning": "The resolution time has more than doubled in three months and is now at 21 hours against a 120-hour baseline, providing buffer; however, the consistent upward trend with no identified root cause or mitigation action makes continued deterioration possible, and a breach would have a direct metric impact."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "As of October 23, 2026, the internal process to address vulnerabilities that may be introduced as part of the October 26 AIPO Non-Prod deployment has not yet been defined, as explicitly noted in the ALT Deck (ALT - Key Challenges / Blockers).",
+            "condition": "If the vulnerability management process is not defined before the October 26 Non-Prod deployment proceeds, any new vulnerabilities introduced during deployment will have no defined remediation path or owner.",
+            "consequence": "Unmanaged vulnerabilities post-deployment could require another image removal from CVS environments, repeating the September 28 incident and further delaying production deployment and AIPO Phase 2 delivery."
+          },
+          "category": "Missing governance process",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Define and document internal vulnerability management process with clear owner and escalation path by November 20 before Non-Prod deployment proceeds.",
+          "contingencyCorrectiveAction": "Should new critical CVEs be detected post-deployment without defined process, invoke emergency rollback to pre-deployment state and escalate to Delivery Manager within 12 hours.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "20-Nov-2024",
+          "status": "Open",
+          "reasoning": "The process gap is explicitly identified in the ALT Deck with no mitigation or owner assigned; the October 26 deployment is imminent, and a repeat of the September 28 image removal scenario would have a high impact on the production deployment timeline and customer relationship."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "AAVA 2.0 readiness implementation is in progress with no ETA confirmed as of October 23, 2026; feature enablement for ServiceNow and Grafana has been delayed due to the complexity of CVS infrastructure and associated access provisioning processes (ALT - Escalation Triggers; ALT - Next Steps).",
+            "condition": "If AAVA 2.0 readiness is not achieved with a committed timeline, the AIPO Use Case Implementation and Grafana integration planned for post-production deployment cannot be scheduled or executed.",
+            "consequence": "Absence of a committed AAVA 2.0 ETA may prevent the project from progressing to the use case implementation phase, leaving the AIPO Phase 2 scope undelivered and the project in a prolonged Red state beyond Q4 2026."
+          },
+          "category": "Platform readiness dependency",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Secure committed AAVA 2.0 readiness ETA from product team by November 30 and establish weekly progress tracking with CVS infrastructure team for access provisioning.",
+          "contingencyCorrectiveAction": "Once AAVA 2.0 ETA is not confirmed by December 10, activate scope de-prioritization discussion with customer and escalate to executive sponsor to revise Phase 2 timeline within one week.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "30-Nov-2024",
+          "status": "Open",
+          "reasoning": "AAVA 2.0 readiness has no ETA and is a prerequisite for both AIPO Use Case Implementation and Grafana integration; with production deployment itself still TBD, the downstream dependency chain has no anchor date, making a prolonged delay likely with high scope impact."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "In November 2026, RX Growth Ops created 13 P4 tickets but closed only 10, leaving 3 tickets open at month end; this is the first instance of an incomplete closure in the six-month period reviewed, and no ETA for closure of the remaining tickets is recorded (EMS - EQ).",
+            "condition": "If the ticket closure gap in RX Growth Ops persists into the next reporting period without resolution, an open backlog will begin to accumulate for the first time in this engagement.",
+            "consequence": "A growing open backlog could push resolution times beyond the 120-hour SLA baseline for RX Growth Ops, which already records the highest average resolution times of up to 119 hours, potentially triggering an SLA breach and impacting the Quality RAG."
+          },
+          "category": "Emerging backlog risk",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Investigate root cause of three open tickets in RX Growth Ops by December 5 and establish closure ETA with daily progress monitoring.",
+          "contingencyCorrectiveAction": "If open ticket count exceeds five by December 15 reporting cycle, reallocate capacity from Front Store Ops and notify customer of backlog risk within two working days.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "05-Dec-2024",
+          "status": "Open",
+          "reasoning": "This is a first-occurrence signal with only 3 tickets open; however, RX Growth Ops already operates near the SLA ceiling, so any carryover backlog materially increases breach probability in the next cycle, warranting early monitoring."
+        }
+      ]
+    }
+  ]
+}
