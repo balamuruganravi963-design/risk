@@ -1,0 +1,355 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11024",
+      "projectName": "CVS Pharmacy Inc. - Retail Analytics Engineering",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [
+        "Project artifacts"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "AIPO images were removed from CVS non-prod and production environments effective 28 September after customer-requested vulnerability remediation was not completed by the Sep 30 deadline (EMS - RAG). As of 23 Oct, CVEs fixes are deployed in Ascendion INT and Non-Prod deployment is planned for 26 Oct, but Production deployment remains TBD pending product team fix availability (ALT - Project Detail).",
+            "condition": "If the AAVA/AIPO product team does not deliver vulnerability-fixed images in time for the 26-Oct Non-Prod deployment and subsequent Production promotion, the Production deployment date remains unscheduled.",
+            "consequence": "Continued absence of AIPO in the CVS Production environment may cause the project's Scope RAG to remain Red and delay AIPO use case testing and go-live commitments to CVS Health."
+          },
+          "category": "Deployment blocker",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish weekly deployment readiness reviews with AIPO product team to track vulnerability fix delivery and confirm Production promotion timeline.",
+          "contingencyCorrectiveAction": "Once Non-Prod deployment exceeds two weeks without Production date, escalate to AIPO Foundation leadership and activate manual workaround for critical use cases within 72 hours.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "The deployment has already been blocked for nearly four weeks with Production date still TBD; the fix depends on an external product team with no committed timeline, and the Scope RAG is already Red, indicating the consequence is actively materialising."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "As of 23 Oct, no internal process has been defined to address the vulnerability that will be introduced as part of the 26-Oct AIPO deployment in CVS Non-Prod (ALT - Project Detail). This gap exists while the team is simultaneously preparing for Production deployment.",
+            "condition": "If the 26-Oct Non-Prod deployment proceeds without a defined vulnerability-handling process, newly introduced CVEs may go undetected or unmanaged in the CVS environment.",
+            "consequence": "Unmanaged vulnerabilities post-deployment could trigger a further removal of AIPO images from CVS environments, repeating the Sep 28 incident and extending the Production deployment delay."
+          },
+          "category": "Overdue mitigation",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Define and document vulnerability scanning and remediation process for 26-Oct deployment by 25-Oct with AIPO product team sign-off.",
+          "contingencyCorrectiveAction": "If vulnerability is detected post-deployment, initiate immediate rollback and engage AIPO product team for emergency patch within 48 hours.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "The process gap is confirmed and the deployment is imminent; however, the team is aware and coordinating with the AIPO product team, providing partial mitigation that reduces likelihood from Likely to Possible."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "AAVA 2.0 readiness implementation is in progress with no ETA as of 23 Oct, while the KT transition phase is scheduled to end by 30 Oct and the team is expected to begin supporting three in-scope applications from the first week of November (ALT - Watchlist Report).",
+            "condition": "If AAVA 2.0 readiness is not achieved before the team begins live support of the three applications in November, the team will operate without the intended tooling baseline.",
+            "consequence": "Operating without AAVA 2.0 readiness during the initial live support period may reduce team effectiveness and increase the risk of knowledge gaps translating into support quality issues for CVS Health."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct daily AAVA 2.0 readiness checkpoint with product team and prioritize critical features for Nov 1 go-live baseline.",
+          "contingencyCorrectiveAction": "If AAVA 2.0 is not ready by Nov 1, deploy manual support procedures and notify CVS of reduced automation coverage.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "30-Oct-2026",
+          "status": "Open",
+          "reasoning": "With no ETA on AAVA 2.0 and the Nov 1 support start date fixed, the gap is highly likely to persist into the live support phase; impact is medium as the team can operate manually but with reduced efficiency."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "The KT transition phase is experiencing knowledge gaps, with documentation inventory being created and missing SOPs being identified as of 23 Oct (ALT - Watchlist Report). The team is scheduled to begin supporting three applications from the first week of November.",
+            "condition": "If knowledge gaps and missing SOPs are not resolved before the team takes over live support of the three applications in November, incomplete procedural knowledge will be carried into the support phase.",
+            "consequence": "Incomplete knowledge transfer may lead to incorrect or delayed resolution of support tickets, risking SLA breaches and reduced service quality for CVS Health."
+          },
+          "category": "Knowledge transfer gap",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Complete documentation inventory and prioritize critical SOPs for sign-off by 29-Oct with KPMG handover team validation.",
+          "contingencyCorrectiveAction": "If knowledge gaps surface during live support, activate KPMG shadow support for first two weeks and document all escalations.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "29-Oct-2026",
+          "status": "Open",
+          "reasoning": "KT recordings and documentation are actively being created, providing partial mitigation, but the Oct 30 deadline leaves limited time to close all gaps before the Nov 1 support start; impact is medium given the SLA implications."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Procedural and technical accuracy scores across all four support teams have been consistently below 100% for multiple months, with RX Growth Ops and Stores Operations Ops recording 50% in both October and November 2026 (EMS - EQ Operations, Nov 2026).",
+            "condition": "If procedural and technical accuracy scores continue at current levels without targeted improvement actions, the quality sub-score of the EQ will remain suppressed.",
+            "consequence": "Sustained low procedural and technical accuracy may reduce overall EQ scores below acceptable thresholds and signal systemic process adherence issues to CVS Health."
+          },
+          "category": "Quality score deterioration",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement weekly procedural accuracy audits and refresher training for RX Growth and Stores Ops teams starting Nov 1.",
+          "contingencyCorrectiveAction": "If accuracy scores drop below 40%, conduct root cause analysis and deploy peer review checkpoint for all tickets.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The pattern is consistent across multiple teams and multiple months with no improvement trend visible in the data; no corrective action is referenced in the sources, making continued deterioration likely."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "The RX Growth Ops team recorded a resolution SLA of 0% in both September 2026 (avg resolution 119:52:10 against a 120-hour baseline) and November 2026 (avg resolution 96:39:53 with resolution SLA reported as 0%), with 3 tickets remaining open at end of November (EMS - EQ Operations, Sep and Nov 2026).",
+            "condition": "If the RX Growth Ops team continues to close tickets at or near the 120-hour resolution baseline without improvement, the resolution SLA metric will remain at or near breach.",
+            "consequence": "Persistent near-breach resolution times in RX Growth Ops could result in a formal SLA breach, reducing the team's EQ score and exposing the project to contractual SLA penalty risk with CVS Health."
+          },
+          "category": "SLA near-breach",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement daily ticket aging review for RX Growth Ops and prioritize tickets approaching 96-hour threshold for immediate resolution.",
+          "contingencyCorrectiveAction": "If resolution SLA breaches 120 hours, escalate to delivery manager and allocate additional resource capacity within 24 hours.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The resolution SLA has been at 0% in two non-consecutive months (Sep and Nov) with near-threshold average times, indicating a recurring pattern with no mitigation referenced in the sources."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Automation scores across all four support teams are at or near zero in November 2026, with no automation tickets recorded for Front Store Ops, Stores Operations, Supply Chain/Patient Safety, and RX Growth Ops; the automation score contribution to EQ is 0 for all teams (EMS - EQ Operations, Nov 2026).",
+            "condition": "If ticket automation activity remains at zero across all teams, the automation component of the EQ score will continue to contribute nothing to the overall EQ.",
+            "consequence": "Zero automation contribution caps the achievable EQ score below the maximum and may prevent the project from reaching higher EQ performance bands expected under the AIPO adoption framework."
+          },
+          "category": "EQ score suppression",
+          "probability": "Very Likely",
+          "impact": "Low",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Identify and automate top five repetitive ticket types per team using AIPO workflows by mid-November with monthly tracking.",
+          "contingencyCorrectiveAction": "If automation remains at zero by Dec, document manual workaround justification and communicate EQ ceiling impact to CVS.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "Automation has been at zero for multiple consecutive months across all teams with no improvement trend; the impact is low as EQ scores remain Green overall, but the ceiling effect is a persistent structural constraint."
+        }
+      ]
+    },
+    {
+      "projectId": "11827",
+      "projectName": "Pearson Education, Inc. - AVAA Driven Telerik Control Refactor",
+      "projectStatus": "Watchlist",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "ALT"
+      ],
+      "sourcesNotAvailable": [
+        "EMS",
+        "Project artifacts"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Phase 1 was originally planned for completion by 17 September 2026 but was delayed by four weeks; of the 21 pages targeted for the 15 October release, only 7 pages were confirmed for that date, with 14 pages not meeting the target (ALT - Watchlist Report, 23 Oct 2026).",
+            "condition": "If the 14 remaining Phase 1 pages do not achieve QE sign-off and PR approval in time for the 29 October release, Phase 1 will slip beyond its second revised target.",
+            "consequence": "A further Phase 1 slip past 29 October could delay the overall project completion and compress the Phase 2 delivery window, which is already scheduled to end 31 December 2026."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct daily QE sign-off and PR approval tracking for 14 outstanding pages with Catalyst team escalation path by 25-Oct.",
+          "contingencyCorrectiveAction": "Once 29-Oct target is breached, activate parallel dev-QA fast-track for critical pages and escalate to Pearson leadership within 48 hours.",
+          "owner": "",
+          "targetDate": "28-Oct-2026",
+          "status": "Open",
+          "reasoning": "Phase 1 has already slipped twice; the 14 outstanding pages face multiple concurrent blockers including PR approvals, bugs, new scope, and resource ramp-down, with no single blocker fully resolved, making further slippage likely with high schedule impact."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "PR review and approval delays by the Pearson Catalyst team are identified as a primary cause of the 14 pages not meeting the 15 October target, and are creating downstream schedule risks impacting sprint completion commitments (ALT - Project Detail, 23 Oct 2026).",
+            "condition": "If the Catalyst team's PR approval throughput does not increase sufficiently to clear the backlog of pending PRs before the 29 October release, the release will be delayed.",
+            "consequence": "Continued PR approval delays may cause the 29 October release to slip, further compressing the Phase 2 timeline and increasing the risk of missing the 31 December 2026 project end date."
+          },
+          "category": "External dependency delay",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish daily PR approval checkpoint with Catalyst team and prioritize critical-path PRs for expedited review by 26-Oct.",
+          "contingencyCorrectiveAction": "Once PR backlog exceeds five days, escalate to Pearson program manager and request additional Catalyst reviewer allocation within 24 hours.",
+          "owner": "",
+          "targetDate": "26-Oct-2026",
+          "status": "Open",
+          "reasoning": "PR delays are a confirmed, recurring blocker that has already caused one milestone miss; while Pearson has added Catalyst team members, the throughput improvement has not yet been validated against the pending backlog."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "Pearson has proposed a cap of 12 PRs per sprint regardless of story size or complexity, and last-minute requirements for stored procedures were added to Phase 1 scope after the original plan was set (ALT - Project Detail, 23 Oct 2026).",
+            "condition": "If the 12-PR-per-sprint cap is enforced while Phase 1 and Phase 2 work is running in parallel, the number of completable stories per sprint will be structurally limited irrespective of team capacity.",
+            "consequence": "The PR cap may cause scope spillover across sprints, delaying end-to-end feature completion and making the 29 October and subsequent Phase 2 release targets harder to achieve."
+          },
+          "category": "Scope creep",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Submit Change Request to revise PR cap based on story complexity and negotiate sprint-level flexibility with Pearson by 28-Oct.",
+          "contingencyCorrectiveAction": "If PR cap causes sprint spillover, activate story prioritization matrix and defer low-priority stories to next sprint.",
+          "owner": "",
+          "targetDate": "28-Oct-2026",
+          "status": "Open",
+          "reasoning": "The PR cap is a client-imposed structural constraint that directly limits delivery throughput; combined with the existing PR backlog and parallel phase execution, scope spillover is a likely outcome with medium schedule impact."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Code quality issues and high integration bugs have been identified in Phase 1, with an additional round of testing planned by the development team alongside unit testing to address the integration bug volume (ALT - Project Detail, 23 Oct 2026).",
+            "condition": "If integration bugs continue to surface at a high rate during the additional testing round, the QE sign-off for the 14 remaining Phase 1 pages will be delayed beyond 29 October.",
+            "consequence": "Persistent high integration bug counts could delay QE sign-off for Phase 1 and introduce defect leakage risk into Phase 2, which is already in parallel development."
+          },
+          "category": "Defect leakage",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement mandatory integration testing checkpoint before QE handoff and conduct daily bug triage for Phase 1 pages by 27-Oct.",
+          "contingencyCorrectiveAction": "If integration bugs exceed 10 per page, deploy additional dev-QA pairing and extend testing window by one sprint.",
+          "owner": "",
+          "targetDate": "27-Oct-2026",
+          "status": "Open",
+          "reasoning": "Integration bugs are described as high and have already contributed to the Oct 15 miss; the additional testing round is a reactive measure with no confirmed completion date, sustaining the likelihood of further delays."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "POD4 experienced long absence and attrition, and replacement resources have been onboarded from a .Net project; simultaneously, resources are shared between Phase 1 and Phase 2, and a team ramp-down has contributed to QE bugs and PR approval delays (ALT - Project Detail, 23 Oct 2026).",
+            "condition": "If the replacement resources onboarded for POD4 do not reach full productivity before the 29 October release, the team's effective capacity for Phase 1 completion will remain below plan.",
+            "consequence": "Reduced POD4 capacity during the ramp-up period may further delay QE sign-off and PR submissions for the 14 outstanding Phase 1 pages, increasing the risk of missing the 29 October target."
+          },
+          "category": "Key-person dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct daily POD4 ramp-up checkpoint and assign senior developer mentor to accelerate replacement resource productivity by 28-Oct.",
+          "contingencyCorrectiveAction": "If POD4 capacity remains below plan, reallocate non-critical Phase 2 tasks and prioritize Phase 1 completion resources.",
+          "owner": "",
+          "targetDate": "28-Oct-2026",
+          "status": "Open",
+          "reasoning": "Replacement resources have been onboarded, providing partial mitigation, but ramp-up time is required and the 29 October deadline is imminent; the risk is possible rather than likely given the onboarding has already occurred."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Phase 2 is running in parallel with Phase 1, with resources shared between both phases; the Phase 2 scope of 9 modules and 96 pages is in development, and the Phase 2 timeline runs from September to 31 December 2026 (ALT - Project Detail, 23 Oct 2026).",
+            "condition": "If Phase 1 completion continues to be delayed while Phase 2 development progresses with shared resources, the quality and timeline of Phase 2 deliverables will be adversely affected.",
+            "consequence": "Parallel execution with shared resources may cause Phase 2 to miss its 31 December 2026 completion target, particularly as Phase 1 rework and bug-fixing continue to consume team capacity."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish dedicated Phase 1 and Phase 2 resource allocation plan with weekly capacity review and prioritization checkpoint by 01-Nov.",
+          "contingencyCorrectiveAction": "Once Phase 2 timeline compression exceeds two weeks, escalate to Pearson and activate scope de-prioritization for non-critical Phase 2 modules within 72 hours.",
+          "owner": "",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "Resource sharing between phases is confirmed and Phase 1 is already consuming unplanned capacity; with Phase 2 scope at 96 pages and the end date fixed at 31 December, the compression risk is high and the likelihood of slippage is strong."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "Phase 2 scope finalization is delayed with no ETA from Pearson as of 23 October 2026; scope for 9 modules with 96 pages has been received but the full scope boundary has not been confirmed, affecting estimation and sequencing (ALT - Project Detail, 23 Oct 2026).",
+            "condition": "If Pearson does not finalize the Phase 2 scope before development progresses significantly, the team will be building against an incomplete scope baseline.",
+            "consequence": "Incomplete Phase 2 scope may lead to rework, re-estimation, and sequencing changes that compress the remaining delivery window before the 31 December 2026 deadline."
+          },
+          "category": "Scope creep",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct weekly Phase 2 scope finalization checkpoint with Pearson and freeze current scope baseline for estimation by 05-Nov.",
+          "contingencyCorrectiveAction": "If scope changes after 15-Nov, activate Change Request process and extend Phase 2 timeline or de-scope non-critical modules.",
+          "owner": "",
+          "targetDate": "05-Nov-2026",
+          "status": "Open",
+          "reasoning": "Scope finalization has no ETA from the client, which is a confirmed open dependency; however, development has started on the received scope, providing partial progress that reduces the immediate impact likelihood."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Infrastructure readiness for Forum and LMU modules is dependent on the Cleo team, with no confirmed ETA for this dependency as of 23 October 2026 (ALT - Project Detail, 23 Oct 2026).",
+            "condition": "If the Cleo team does not deliver the required infrastructure readiness before the Forum and LMU modules reach their development or testing gates, those modules will be blocked.",
+            "consequence": "Blocked Forum and LMU modules could delay Phase 1 or Phase 2 completion, adding to the existing schedule pressure against the 29 October and 31 December targets."
+          },
+          "category": "External dependency delay",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish weekly infrastructure readiness checkpoint with Cleo team and confirm Forum and LMU delivery dates by 01-Nov.",
+          "contingencyCorrectiveAction": "If Cleo infrastructure is not ready by mid-Nov, activate mock environment for Forum and LMU testing and defer production deployment.",
+          "owner": "",
+          "targetDate": "01-Nov-2026",
+          "status": "Open",
+          "reasoning": "The dependency has no ETA and is unresolved, but its impact is bounded to specific modules (Forum and LMU) rather than the full scope, making the overall impact medium and likelihood possible."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "AAVA 2.0 is confirmed to be unable to handle multiple file types as of 23 October 2026, limiting the tooling capability available to the team for the Telerik Control Refactor work (ALT - Project Detail, 23 Oct 2026).",
+            "condition": "If AAVA 2.0's file type limitation is not resolved before the team relies on it for multi-file-type processing in Phase 2, the team will need to handle those file types manually or through alternative tooling.",
+            "consequence": "The AAVA 2.0 file type limitation may reduce team productivity and increase manual effort in Phase 2, adding to the delivery risk against the 31 December 2026 deadline."
+          },
+          "category": "Integration complexity",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Identify Phase 2 modules requiring multi-file-type handling and coordinate AAVA 2.0 enhancement roadmap with product team by 10-Nov.",
+          "contingencyCorrectiveAction": "If AAVA 2.0 limitation persists, deploy manual file conversion workflow and allocate additional developer capacity for affected modules.",
+          "owner": "",
+          "targetDate": "10-Nov-2026",
+          "status": "Open",
+          "reasoning": "The limitation is confirmed but its scope of impact depends on how many Phase 2 modules require multi-file-type handling; no fix timeline is provided, keeping the risk open with medium impact."
+        }
+      ]
+    }
+  ]
+}
