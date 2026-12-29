@@ -1,0 +1,220 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "11024",
+      "projectName": "CVS Pharmacy Inc. - Retail Analytics Engineering",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [
+        "Project artifacts"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "The RX Growth Ops team recorded average P4 resolution times of 119 hours 16 minutes in July 2026 and 119 hours 52 minutes in September 2026, against a 120-hour SLA baseline, leaving a margin of under 10 minutes in both periods (EMS - EQ). In November 2026, 3 of 13 tickets created remained unclosed at month end and the resolution SLA score dropped to 0% for the team.",
+            "condition": "If P4 ticket complexity or volume increases for the RX Growth Ops team without a corresponding reduction in resolution time, the 120-hour SLA threshold will be breached.",
+            "consequence": "An SLA breach on P4 resolution time could trigger contractual penalty exposure and damage the CSAT rating, which is currently Green, for the RX Growth Ops workstream."
+          },
+          "category": "SLA near-breach",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct root cause analysis of RX Growth Ops P4 tickets exceeding 100 hours resolution time monthly to identify complexity drivers.",
+          "contingencyCorrectiveAction": "Once resolution time breaches 120 hours, escalate to Delivery Manager within 24 hours and activate backup resource from Front Store Ops.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "31-01-2027",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Procedural and technical accuracy scores for RX Growth Ops and Stores Operations Ops have remained at 50% across multiple months from July through November 2026, well below the 100% documentation and communication effectiveness scores achieved by the same teams (EMS - EQ). The gap is team-specific and has persisted without documented corrective action.",
+            "condition": "If procedural and technical accuracy continues at 50% without corrective intervention, recurring process deviations may accumulate into ticket quality failures.",
+            "consequence": "Sustained low procedural accuracy could result in incorrect resolutions or rework, increasing ticket reopen rates and degrading the EQ quality score component, which currently contributes to the overall Green EQ rating."
+          },
+          "category": "Quality drift",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement weekly procedural accuracy audits for RX Growth Ops and Stores Operations Ops tickets with corrective feedback loops.",
+          "contingencyCorrectiveAction": "If ticket reopen rate exceeds 5% in any month, mandate refresher training and pair all tickets with peer review.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "14-02-2027",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "The AAVA platform upgrade from version 1.0 to 2.0 caused AIPO Phase 2 to be deployed in CVS non-production on 31 July 2026 with observed issues, and images were subsequently removed from CVS non-production and production environments effective 28 September 2026 due to vulnerabilities introduced by the upgrade (ALT - Escalation Triggers). As of 23 October 2026, vulnerability-fixed images from the AAVA product team were still awaited for the 26 October non-production deployment.",
+            "condition": "If the AAVA 2.0 platform upgrade introduces further instability or unresolved vulnerabilities during the 26 October non-production deployment, the production deployment timeline will extend beyond the current TBD status.",
+            "consequence": "Continued platform instability could delay the restoration of AIPO Phase 2 in CVS environments, keeping the overall project RAG at Red and preventing the Go-Green plan from progressing toward production readiness."
+          },
+          "category": "Platform instability",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish weekly AAVA product team sync to track vulnerability remediation progress and validate image stability in Ascendion staging.",
+          "contingencyCorrectiveAction": "Upon detection of critical vulnerabilities in non-production deployment, roll back images immediately and escalate to AAVA product leadership within 12 hours.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "10-01-2027",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Customer and Relationship",
+          "riskDescription": {
+            "context": "CVS Health requested vulnerability remediation by 30 September 2026; images were removed from CVS non-production and production environments on 28 September 2026 due to unresolved vulnerabilities, and the remediation was not completed by the customer-committed date (ALT - Key Challenges / Blockers). As of 23 October 2026, CVE-fixed images were still awaited from the AAVA team for the 26 October non-production deployment.",
+            "condition": "If the missed September 30 remediation deadline is not formally acknowledged and a revised committed timeline is not agreed with CVS Health, the customer may escalate the vulnerability exposure as a compliance or contractual concern.",
+            "consequence": "A formal customer escalation over the missed CVE remediation deadline could damage the client relationship and put the CSAT Green rating at risk, potentially affecting contract renewal discussions for the SOW running through December 2027."
+          },
+          "category": "Customer commitment miss",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct formal CVS Health stakeholder meeting to acknowledge missed September 30 deadline and present revised remediation roadmap with committed milestones.",
+          "contingencyCorrectiveAction": "If CVS Health escalates to executive leadership, activate Delivery Manager and client account team to provide impact assessment and recovery plan within 48 hours.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "20-01-2027",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "Feature enablement for ServiceNow and Grafana integrations has been delayed due to the complexity of CVS infrastructure and associated access provisioning processes, and the Grafana discussion has been explicitly deferred until after production deployment with no ETA provided (ALT - Escalation Triggers / Next Steps). The SNOW Webhook API development in production was completed as of 23 October 2026, but full feature enablement remains pending.",
+            "condition": "If production deployment of AAVA/AIPO continues to be delayed without a committed ETA, the ServiceNow and Grafana feature enablement will remain blocked indefinitely.",
+            "consequence": "Continued deferral of ServiceNow and Grafana integrations could prevent the delivery of AIPO Phase 2 capabilities committed under the engagement scope, creating a scope delivery gap that may affect the project's Red RAG status and customer satisfaction."
+          },
+          "category": "Integration dependency delay",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Secure CVS infrastructure access approvals and initiate ServiceNow integration testing in parallel with AIPO production deployment preparation by mid-January.",
+          "contingencyCorrectiveAction": "Should production deployment slip beyond February 2027, engage CVS Health to descope Grafana integration and prioritize ServiceNow enablement as Phase 2A.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "17-01-2027",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "As of 23 October 2026, the AAVA/AIPO production deployment for CVS Pharmacy is listed as TBD with no committed date, and the Go-Green plan states the team is actively collaborating with AAVA and AIPO Foundation/Product teams to expedite deployment without specifying milestones or ETAs (EMS - RAG / Go-Green Plan; ALT - Next Steps). The project has been at Red overall RAG with the risk score stable at 80 for multiple consecutive periods since August 2026.",
+            "condition": "If no committed production deployment ETA is established and agreed with the AAVA/AIPO product team and CVS Health, the project will remain at Red RAG without a credible Go-Green timeline.",
+            "consequence": "Absence of a production deployment ETA may cause the Red RAG status to persist beyond the current reporting period, increasing governance scrutiny and the risk of formal escalation by CVS Health leadership."
+          },
+          "category": "Go-Green plan without ETA",
+          "probability": "Very likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Secure committed production deployment ETA from AAVA/AIPO product team and CVS Health by mid-January with milestone-based recovery plan.",
+          "contingencyCorrectiveAction": "Upon failure to secure production ETA by January 31, escalate to program governance and activate alternative deployment path using Ascendion staging as interim production.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "15-01-2027",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "As of 23 October 2026, the team identified that no internal process had been defined to address the vulnerability that would be created as part of the 26 October non-production deployment (ALT - Key Challenges / Blockers). The AAVA product team was responsible for providing vulnerability-fixed images, but the internal response process for any new vulnerabilities introduced during deployment had not been established.",
+            "condition": "If the 26 October non-production deployment introduces new vulnerabilities without a defined internal remediation process in place, the team will lack a structured response path to contain and remediate the exposure.",
+            "consequence": "An unmanaged vulnerability introduced during deployment could delay production readiness further and may constitute a compliance gap under CVS Health's security requirements, risking a repeat removal of images from CVS environments as occurred on 28 September 2026."
+          },
+          "category": "Missing governance process",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Define and document internal vulnerability response process with AAVA product team and CVS Health security by end of January.",
+          "contingencyCorrectiveAction": "If new vulnerabilities are detected post-deployment, invoke emergency image rollback protocol and notify CVS Health security within 4 hours.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "31-01-2027",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "AIPO Use Case Implementation and associated testing have been explicitly deferred until AIPO product images are deployed in CVS non-production and production environments, with production deployment listed as TBD as of 23 October 2026 (ALT - Next Steps). No use case implementation progress is possible in the current state, and the automation score has been zero or near-zero across all four teams throughout the July-to-November 2026 reporting period.",
+            "condition": "If AIPO product images are not deployed in CVS production within the current reporting cycle, AIPO Use Case Implementation will remain blocked and no testing or validation of use cases can be completed.",
+            "consequence": "Continued blockage of AIPO Use Case Implementation could prevent the delivery of contracted AIPO capabilities, reducing the engineering value delivered to CVS Health and keeping the automation score at zero, which suppresses the EQ score across all four operational teams."
+          },
+          "category": "Delivery blockage",
+          "probability": "Very likely",
+          "impact": "Medium",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Initiate AIPO use case design and documentation in parallel with production deployment preparation to accelerate implementation once images are deployed.",
+          "contingencyCorrectiveAction": "Once production deployment exceeds February 2027, pivot to manual process optimization and document automation backlog for Phase 3 delivery post-production stabilization.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "24-01-2027",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "The project operates with a single offshore resource supporting four operational teams — Front Store Ops, RX Growth Ops, Stores Operations Ops, and Supply Chain/Patient Safety Ops — handling an average of approximately 85 to 90 tickets per month with no documented backup or cross-trained resource (EMS - Project Details; EMS - EQ). The resource count has remained at one offshore throughout the July-to-November 2026 reporting period.",
+            "condition": "If the single offshore resource becomes unavailable due to attrition, extended leave, or capacity constraint, all four operational teams will lose production support coverage simultaneously.",
+            "consequence": "Loss of the sole resource would immediately halt ticket resolution across all four teams, causing SLA breaches and service availability failures, and could trigger a customer escalation given CVS Health's active dependency on the support function."
+          },
+          "category": "Key-person dependency",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Identify and cross-train backup resource from adjacent project by end of February to provide coverage for all four operational teams.",
+          "contingencyCorrectiveAction": "Upon unplanned absence of primary resource, activate backup resource within 24 hours and notify CVS Health of temporary coverage arrangement.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "28-02-2027",
+          "status": "Open",
+          "reasoning": ""
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Across all four operational teams, the total number of automated tickets was zero in November 2026 and near-zero across the entire July-to-November 2026 period, with only five tickets automated in total despite AIPO platform adoption being recorded for all teams (EMS - EQ). The automation score contributes up to 10 points to the EQ calculation, and all teams are currently scoring zero or near-zero on this component.",
+            "condition": "If no automation use cases are implemented and operationalized within the AIPO platform, the automation score will remain at zero across all teams for the foreseeable reporting periods.",
+            "consequence": "Persistent zero automation adoption will suppress EQ scores across all four teams and prevent the efficiency gains and cost optimization benefits that AIPO adoption was intended to deliver, reducing the demonstrable engineering value of the engagement to CVS Health."
+          },
+          "category": "Automation adoption stagnation",
+          "probability": "Very likely",
+          "impact": "Medium",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Define three automation use cases per team and implement pilot automation for at least one use case per team by end of February.",
+          "contingencyCorrectiveAction": "If automation implementation remains blocked by production deployment beyond February, document manual efficiency improvements and defer automation targets to Phase 3 post-production stabilization.",
+          "owner": "Prabu Manickam (EM)",
+          "targetDate": "28-02-2027",
+          "status": "Open",
+          "reasoning": ""
+        }
+      ]
+    }
+  ]
+}
