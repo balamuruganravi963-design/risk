@@ -1,0 +1,300 @@
+{
+  "clientName": "Pearson",
+  "projects": [
+    {
+      "projectId": "11827",
+      "projectName": "Pearson Education, Inc. - AVAA Driven Telerik Control Refactor",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [
+        "Project Artifacts"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Automation scores have oscillated between 54.5% and 57% across ten consecutive sprints from June to November 2026, with no net improvement despite the project's AAVA-driven refactoring objective (EMS - EQ). The automated functional test case count has remained static at 75 and automated unit test cases at 70 across all sprints.",
+            "condition": "If automation coverage does not increase as the refactoring scope expands into Phase 2 covering 96 pages across 9 modules, the existing test suite may fail to cover new components adequately.",
+            "consequence": "Defect leakage into integration and UAT phases may increase, reducing quality confidence and potentially delaying Phase 2 sign-off."
+          },
+          "category": "Stagnant test automation",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish automated test case expansion targets per sprint aligned to Phase 2 module delivery to prevent coverage gaps.",
+          "contingencyCorrectiveAction": "If defect leakage exceeds baseline during Phase 2 integration, deploy additional manual testing resources and extend regression cycles.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "Six months of static automation metrics despite an AI-assisted delivery model indicates no incremental investment in test coverage; with Phase 2 scope expanding, the gap between automated coverage and deliverable volume is likely to widen, though current sprint-level quality scores remain Green."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Phase 1 of the Telerik Control Refactor, originally targeted for completion on September 17, 2026, slipped by 4 weeks; 14 of the remaining 21 pages did not meet the revised October 15 target and were deferred to October 29, 2026 (ALT - Project Detail, Slide 12). The risk score escalated from 58 to 70 on August 14, 2026, and has remained at 70 through October 16, 2026 (ALT - Risk Score Trend, Slide 16).",
+            "condition": "If the 14 deferred pages do not achieve QE sign-off and PR approval by October 29, 2026, Phase 1 completion will slip beyond the revised target.",
+            "consequence": "Phase 1 delivery will remain incomplete past October 29, 2026, directly compressing the Phase 2 execution window through December 31, 2026 and risking the overall project end date."
+          },
+          "category": "Milestone slippage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct daily QE sign-off checkpoints with Catalyst team PR review coordination to accelerate the 14 deferred pages.",
+          "contingencyCorrectiveAction": "Upon Phase 1 slip past October 29, escalate to program board within 24 hours and activate Phase 2 scope reduction protocol.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "Phase 1 has already slipped twice with multiple concurrent blockers still active including PR approvals, code quality issues, and resource ramp-down; the risk score has been sustained at 70 for nine consecutive periods with no documented recovery trend."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "PR review and approval delays by Pearson's Catalyst team are identified as a primary driver of the Phase 1 schedule slip, with 14 pages held back from the October 15 release specifically due to pending PR approvals (ALT - Watchlist Summary Table, Slide 7; ALT - Project Detail, Slide 12). The Catalyst team's review bandwidth has not scaled to match the output of the three-team delivery structure.",
+            "condition": "If Pearson's Catalyst team does not sustain the additional reviewer capacity added to expedite approvals, PR approval cycles will continue to delay sprint completion and feature release.",
+            "consequence": "Sprint completion commitments may not be met, causing continued milestone slippage and deferral of page deliveries beyond the October 29, 2026 Phase 1 target."
+          },
+          "category": "External dependency delay",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement weekly PR throughput reviews with Catalyst team to track approval velocity and identify bottlenecks proactively.",
+          "contingencyCorrectiveAction": "If PR approval backlog exceeds 10 pending items, escalate to client program sponsor and request dedicated reviewer assignment within 48 hours.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "20-Oct-2026",
+          "status": "Open",
+          "reasoning": "PR approval delays have already caused a confirmed release deferral; the mitigation of adding Catalyst team members is in early coordination and has not yet demonstrated throughput improvement, leaving the dependency unresolved at the time of the ALT Deck."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "Pearson has proposed a cap of 12 PRs per sprint irrespective of story size or complexity, constraining the volume of work that can be reviewed and merged in each two-week cycle (ALT - Project Detail, Slide 12). With three teams generating PRs in parallel across Phase 1 and Phase 2, this cap may be insufficient to clear all completed work.",
+            "condition": "If the 12 PR per sprint cap is enforced while parallel Phase 1 and Phase 2 teams are both generating PRs, completed stories will accumulate without merge approval.",
+            "consequence": "Scope spillover across sprints may occur, preventing end-to-end feature completion and causing delivery commitments to be missed within the December 31, 2026 project end date."
+          },
+          "category": "Scope spillover",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Negotiate revised PR cap with client based on team count and story complexity to prevent throughput constraint.",
+          "contingencyCorrectiveAction": "When PR queue reaches cap mid-sprint, prioritize critical path PRs and defer non-blocking items to next sprint.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "The PR cap is a client-imposed structural constraint that has already contributed to the October 15 release deferral; with Phase 2 now running in parallel, the total PR volume per sprint will increase, making the cap progressively more restrictive."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "Pearson introduced last-minute requirements for stored procedures in Phase 1, which were not part of the original scope and contributed to the deferral of 14 pages from the October 15 release (ALT - Watchlist Summary Table, Slide 7; ALT - Project Detail, Slide 12). A Change Request to formally revise the Phase 1 timeline has been identified but not yet submitted.",
+            "condition": "If additional out-of-scope requirements continue to be introduced by Pearson without a formal Change Request process, the Phase 1 scope boundary will remain undefined.",
+            "consequence": "Uncontrolled scope additions may further extend the Phase 1 completion date beyond October 29, 2026, eroding the buffer available for Phase 2 delivery within the December 31, 2026 SOW end date."
+          },
+          "category": "Scope creep",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish formal scope change control gate requiring client sign-off and impact assessment before accepting new requirements.",
+          "contingencyCorrectiveAction": "If new scope is introduced without CR approval, document as out-of-scope and escalate to delivery governance for timeline adjustment.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "22-Oct-2026",
+          "status": "Open",
+          "reasoning": "A scope addition has already occurred and contributed to a confirmed milestone slip; the absence of a submitted CR means there is no contractual protection against further additions, and the pattern of late requirements increases the likelihood of recurrence."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Integration bugs are reported as high for future releases, with an additional round of testing planned by the development team alongside unit testing (ALT - Project Detail, Slide 12). The EMS EQ data records zero UAT and production defects across all ten sprints, indicating that post-integration defects identified by Pearson's Catalyst team are not captured in the internal quality metrics (EMS - EQ).",
+            "condition": "If the additional integration testing round is not completed before the October 29, 2026 Phase 1 release, integration defects may reach the client environment.",
+            "consequence": "Post-release integration defects could trigger client escalation, require emergency fixes, and delay Phase 1 formal sign-off, compressing the Phase 2 timeline."
+          },
+          "category": "Defect leakage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Mandate integration test execution with Catalyst team validation before each page release to prevent post-deployment defects.",
+          "contingencyCorrectiveAction": "Upon detection of integration defects in client environment, activate emergency fix protocol and deploy hotfix within 24 hours.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "23-Oct-2026",
+          "status": "Open",
+          "reasoning": "Integration bugs are explicitly flagged as high in the ALT Deck with no confirmed resolution; the disconnect between EMS zero-defect records and client-reported quality concerns indicates the internal quality gate is not catching post-integration issues before they reach the client."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Infrastructure readiness for the Forum and LMU modules is dependent on the Cleo team, an external dependency with no confirmed ETA recorded in the ALT Deck (ALT - Project Detail, Slide 12). These modules are part of the Phase 1 scope and their delivery cannot proceed without the required infrastructure.",
+            "condition": "If the Cleo team does not complete infrastructure readiness for Forum and LMU before the October 29, 2026 Phase 1 release target, development and testing of these modules cannot be finalized.",
+            "consequence": "Forum and LMU module deliveries may be deferred beyond October 29, 2026, further reducing Phase 1 completion and adding to the backlog that must be absorbed into Phase 2."
+          },
+          "category": "External dependency delay",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish weekly Cleo team infrastructure readiness checkpoints with escalation path to prevent Forum and LMU delivery blockage.",
+          "contingencyCorrectiveAction": "If Cleo infrastructure is not ready by October 25, defer Forum and LMU to Phase 2 and notify client of scope adjustment.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "18-Oct-2026",
+          "status": "Open",
+          "reasoning": "The dependency has no ETA and no owner escalation is documented; with Phase 1 already at risk of missing October 29, any delay in Cleo infrastructure readiness directly blocks specific module completions with no workaround identified."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "AAVA 2.0 is unable to handle multiple file types, limiting its applicability to refactoring scenarios that involve mixed technology stacks such as .NET, React, and SQL (ALT - Project Detail, Slide 12). The project's delivery model is predicated on AAVA-driven automation to accelerate the refactoring of 165 Phase 1 pages and 96 Phase 2 pages.",
+            "condition": "If AAVA 2.0's multi-file-type limitation is not resolved before Phase 2 development scales up, the team will need to revert to manual development for affected components.",
+            "consequence": "Development velocity for multi-file-type scenarios in Phase 2 may decline, increasing effort and risking the Phase 2 completion target of December 31, 2026."
+          },
+          "category": "Integration complexity",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Coordinate with AAVA platform team to prioritize multi-file-type support enhancement before Phase 2 peak development period.",
+          "contingencyCorrectiveAction": "When multi-file-type components are identified, allocate manual development resources and adjust sprint velocity estimates accordingly.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "10-Nov-2026",
+          "status": "Open",
+          "reasoning": "The limitation is confirmed and active; while AAVA 2.0 is otherwise working as expected, the multi-file-type gap directly undermines the automation-led delivery model for a subset of Phase 2 work, and no fix ETA is provided."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "POD4 experienced long absence and attrition, requiring replacement resources to be onboarded from a .NET project (ALT - Project Detail, Slide 12). The resource ramp-down in POD4 is identified as a contributing factor to QE bugs, delayed fixes, and pending PR approvals that caused 14 pages to miss the October 15 release.",
+            "condition": "If the replacement resources onboarded for POD4 do not reach full productivity before the October 29, 2026 Phase 1 release, the team's QE and PR throughput will remain below the required level.",
+            "consequence": "QE sign-off for the 14 deferred pages may not be achieved by October 29, 2026, further delaying Phase 1 completion and increasing the risk of scope carrying over into Phase 2."
+          },
+          "category": "Key-person dependency",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement structured knowledge transfer sessions for POD4 replacement resources with shadowing on critical QE workflows to accelerate ramp-up.",
+          "contingencyCorrectiveAction": "If replacement resources are not productive by October 25, reallocate experienced QE resources from Phase 2 to complete Phase 1 sign-off.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "20-Oct-2026",
+          "status": "Open",
+          "reasoning": "Replacement resources have been onboarded but ramp-up time is required; the October 29 target is imminent relative to the ALT Deck date of October 23, leaving minimal time for new resources to contribute meaningfully to QE sign-off."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Phase 1 and Phase 2 activities are running in parallel with resources shared between the two phases; this parallel execution contributed to code quality issues, incomplete impact analysis, and regression defects that caused 14 pages to miss the October 15 release (ALT - Watchlist Summary Table, Slide 7; ALT - Project Detail, Slide 12). Phase 2 timeline runs September to December 2026.",
+            "condition": "If resources continue to be split between Phase 1 completion and Phase 2 development without dedicated allocation, quality assurance coverage for both phases will remain insufficient.",
+            "consequence": "Regression defect rates for Phase 2 deliverables may increase, requiring additional testing cycles and risking the Phase 2 completion target of December 31, 2026."
+          },
+          "category": "Defect leakage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Define dedicated resource allocation between Phase 1 and Phase 2 with no cross-phase sharing to prevent quality dilution.",
+          "contingencyCorrectiveAction": "Upon detection of regression defects exceeding baseline, halt Phase 2 development and redirect resources to stabilize Phase 1 deliverables immediately.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "22-Oct-2026",
+          "status": "Open",
+          "reasoning": "Resource sharing between phases has already produced confirmed quality failures in Phase 1; with Phase 2 in active development and Phase 1 still incomplete, the contention is ongoing and no dedicated allocation plan is documented in the ALT Deck."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Phase 2 scope finalization is delayed with no ETA from Pearson; scope has been received for 9 modules covering 96 pages, but estimation and sequencing have not been completed due to the delay in scope confirmation (ALT - Project Detail, Slide 12). Phase 2 is scheduled to run from September 2026 to December 31, 2026.",
+            "condition": "If Pearson does not provide finalized and prioritized Phase 2 scope in time to complete estimation and sequencing, the team cannot establish a reliable delivery plan for the remaining Phase 2 modules.",
+            "consequence": "Phase 2 delivery may not be completable within the December 31, 2026 project end date, risking SOW non-compliance and potential contract extension discussions."
+          },
+          "category": "Milestone slippage",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Escalate Phase 2 scope finalization request to client program sponsor with deadline to enable estimation and sequencing by November.",
+          "contingencyCorrectiveAction": "If scope is not finalized by mid-November, baseline Phase 2 delivery plan on received 96 pages and communicate reduced scope risk.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "05-Nov-2026",
+          "status": "Open",
+          "reasoning": "Phase 2 is already running in parallel with an incomplete Phase 1, and the absence of a finalized scope and sequencing plan means the team cannot accurately forecast completion; with the SOW end date fixed at December 31, 2026, any further delay in scope confirmation directly threatens delivery."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R - 012",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "A Change Request to formally revise the Phase 1 timeline from August to September 2026, driven by Pearson's newly introduced PR review process, has been identified as a required action but has not yet been submitted as of October 23, 2026 (ALT - Project Detail, Slide 12). The Phase 1 timeline has already slipped further to October 29, 2026.",
+            "condition": "If the Change Request is not submitted and approved before Phase 1 is formally closed, the revised timeline and any associated scope additions will not be contractually documented.",
+            "consequence": "The project may be exposed to contractual non-compliance claims or disputes regarding the Phase 1 delivery obligation, and additional effort incurred due to scope additions may not be commercially recoverable."
+          },
+          "category": "Overdue mitigation",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Submit Change Request for Phase 1 timeline revision with documented scope additions and PR review impact to formalize contractual protection.",
+          "contingencyCorrectiveAction": "If CR is not approved before Phase 1 closure, document all out-of-scope effort and escalate to commercial team for recovery negotiation.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "25-Oct-2026",
+          "status": "Open",
+          "reasoning": "The CR has been identified but not submitted despite Phase 1 having already passed its original and first revised targets; the longer the CR remains unsubmitted, the greater the contractual exposure for the unprotected timeline extension."
+        },
+        {
+          "sNo": 13,
+          "riskId": "R - 013",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "The ADO to JIRA migration is listed as a next step in the project's way-forward plan with no ETA provided (ALT - Project Detail, Slide 12). The project is currently in an active delivery phase with Phase 1 completion and Phase 2 development running concurrently.",
+            "condition": "If the ADO to JIRA migration is initiated during the active Phase 1 completion and Phase 2 development period without a defined cutover plan, sprint tracking and backlog management continuity may be disrupted.",
+            "consequence": "Disruption to sprint tracking tooling during a critical delivery window could delay sprint planning, backlog visibility, and progress reporting, compounding existing schedule risks."
+          },
+          "category": "Governance process risk",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Define ADO to JIRA migration cutover plan with sprint boundary alignment to prevent active delivery disruption.",
+          "contingencyCorrectiveAction": "If migration disruption occurs mid-sprint, maintain parallel ADO access for 2 weeks and defer JIRA adoption to next sprint boundary.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "Tool migrations during active delivery phases carry inherent transition risk; the absence of an ETA or cutover plan means the migration could coincide with the October 29 Phase 1 release or Phase 2 peak delivery, amplifying the impact on an already stressed schedule."
+        },
+        {
+          "sNo": 14,
+          "riskId": "R - 014",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "The EMS Go-Green Plan field contains only the fragment 'Delays in project release ,' with no documented recovery actions, ownership assignments, or ETAs, despite the project being on the ALT Watchlist with a risk score of 70 sustained for nine consecutive periods through October 16, 2026 (EMS - RAG; ALT - Risk Score Trend, Slide 16).",
+            "condition": "If a formal Go-Green recovery plan with assigned owners and milestone ETAs is not established, the project will continue without a documented path to risk resolution.",
+            "consequence": "The absence of a recovery plan may prevent timely escalation and intervention, increasing the likelihood that schedule and quality risks persist unmitigated through the December 31, 2026 project end date."
+          },
+          "category": "Overdue mitigation",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish formal Go-Green recovery plan with milestone ETAs and owner assignments to document risk resolution path.",
+          "contingencyCorrectiveAction": "If recovery plan is not established by November, escalate to program governance and request executive intervention for risk clearance.",
+          "owner": "Purnima Pondichery (EM)",
+          "targetDate": "30-Oct-2026",
+          "status": "Open",
+          "reasoning": "The risk score has been sustained at 70 for nine consecutive periods with no documented recovery plan in the EMS; the combination of an acknowledged delay signal and absent mitigation documentation indicates a governance gap that could allow risks to escalate without visibility."
+        }
+      ]
+    }
+  ]
+}
