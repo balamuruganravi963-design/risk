@@ -1,0 +1,140 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "12077",
+      "projectName": "Vivli - Researcher Experience Modernization & Workflow Automation",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS"
+      ],
+      "sourcesNotAvailable": [
+        "ART",
+        "ALT"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R-001",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "EQ % fell from 66.0% to 55.0% and Quality Score fell from 87.5% to 23.8% with 50 Valid QE Defects and 55 Valid UAT Defects in UAT Support (EMS - EQ). 10 Critical and 15 High severity defects remain open (EMS - EQ).",
+            "condition": "If the 25 Critical and High severity defects are not resolved and verified before production deployment,",
+            "consequence": "Client sign-off and production readiness are delayed."
+          },
+          "category": "Defect leakage",
+          "probability": "Very Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Establish daily defect triage with client prioritizing 10 Critical and 15 High severity defects for resolution before production deployment.",
+          "contingencyCorrectiveAction": "If Critical defects remain unresolved by November 15, 2026, roll back production deployment and activate extended UAT support with client escalation.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "10-11-2026",
+          "status": "Open",
+          "reasoning": "EMS shows quality collapse from 87.5% to 23.8% with 105 total defects including 25 Critical/High severity. UAT phase complete but defects unresolved."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R-002",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "UAT Support completed October 30, 2026 and SOW ends October 31, 2026 with zero buffer (EMS - Milestone). 105 defects identified in UAT Support including 10 Critical and 15 High severity (EMS - EQ).",
+            "condition": "If defect resolution extends beyond SOW end date or additional UAT cycles are required,",
+            "consequence": "SOW overrun occurs and production deployment date slips."
+          },
+          "category": "Schedule buffer exhaustion",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct SOW extension negotiation with client by November 5, 2026 securing 15-day buffer for defect resolution and production deployment.",
+          "contingencyCorrectiveAction": "Upon SOW end date breach, activate project closure protocol documenting scope additions and defect resolution timeline for change order processing.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "05-11-2026",
+          "status": "Open",
+          "reasoning": "SOW ends one day after UAT completion with 25 Critical/High defects requiring resolution. Zero schedule buffer for overruns."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R-003",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Automated Regression TCs were 0 in all six iterations and Regression Testing is Client-owned with Regression Testing Available marked No (EMS - EQ; EMS - Resource).",
+            "condition": "If regression testing remains manual and client-dependent for production releases,",
+            "consequence": "Validation cycles slow and regression defects escape to production."
+          },
+          "category": "Test automation gap",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement automated regression test suite covering 50 critical path scenarios by November 20, 2026 with daily execution in CI pipeline.",
+          "contingencyCorrectiveAction": "Should regression defects surface in production, engage client testing resources immediately and allocate two-week hypercare window for manual validation and fixes.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "20-11-2026",
+          "status": "Open",
+          "reasoning": "Zero regression test automation across all sprints despite scope addition. Client dependency creates bottleneck and quality risk."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R-004",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "DevOps Process Automation dropped from 75% to 25% in Sprints 4-5 before recovering to 100% in UAT Support (EMS - EQ). DevOps maturity practices contracted from Continuous Integration, Continuous Deployment, Continuous Testing to Continuous Deployment only in Sprints 4-5 (EMS - EQ).",
+            "condition": "If DevOps automation and maturity practices regress again in production deployment phase,",
+            "consequence": "Quality gates fail and defects progress through the pipeline undetected."
+          },
+          "category": "DevOps maturity regression",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Validate CI/CD/CT pipeline health weekly with automated smoke tests and code quality gates enforcing 100% unit test coverage threshold.",
+          "contingencyCorrectiveAction": "When DevOps automation drops below 75%, halt feature deployments and restore full CI/CD/CT practices within 48 hours with team standup.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "08-11-2026",
+          "status": "Open",
+          "reasoning": "DevOps automation showed 66.7% decline then recovery, indicating process instability. Maturity practice contraction coincided with defect escalation."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R-005",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "Revised Ascenders declined from 7.0 to 4.16 in UAT Support, representing 40.6% reduction (EMS - EQ). Scrum Master and Business Analyst roles marked as NA, QA Manager and Client Manager not assigned (EMS - Resource; EMS - Project Details).",
+            "condition": "If experienced team members are not retained or backfilled during production deployment and hypercare,",
+            "consequence": "Defect resolution slows and fix-induced regressions increase."
+          },
+          "category": "Key-person dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Assign Scrum Master and QA Manager roles by November 7, 2026 and conduct knowledge transfer sessions for 4.16 Ascenders covering defect resolution.",
+          "contingencyCorrectiveAction": "If Ascenders drop below 3.0, engage external senior resources within five days and implement pair programming for all Critical defect fixes.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "07-11-2026",
+          "status": "Open",
+          "reasoning": "Experience level declined 40.6% during critical UAT phase. Multiple critical roles unassigned. PR/MR closure time increased 4x to 4 hours."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R-006",
+          "subjectArea": "Scope and Contract",
+          "riskDescription": {
+            "context": "Regression testing and extended PAT duration were added after project initiation but are not part of the original SOW (EMS - Risk). Risk status Mitigated but mitigation plan states mitigation needs to be arrived (EMS - Risk).",
+            "condition": "If scope additions are not formalized through change orders before project closure,",
+            "consequence": "Contractual disputes arise and unplanned effort is not compensated."
+          },
+          "category": "Scope creep",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Document regression testing and extended PAT scope additions with effort estimates and submit formal change request by November 10, 2026.",
+          "contingencyCorrectiveAction": "Should client dispute scope additions at closure, escalate to Delivery Manager and provide EMS defect data supporting unplanned regression testing effort.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "10-11-2026",
+          "status": "Open",
+          "reasoning": "Major severity risk documents scope additions post-SOW without documented change control. Mitigation plan incomplete."
+        }
+      ]
+    }
+  ]
+}
