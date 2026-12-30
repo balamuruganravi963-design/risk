@@ -1,0 +1,120 @@
+{
+  "clientName": "",
+  "projects": [
+    {
+      "projectId": "12077",
+      "projectName": "Vivli - Researcher Experience Modernization & Workflow Automation",
+      "projectStatus": "Active",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS"
+      ],
+      "sourcesNotAvailable": [
+        "ART",
+        "ALT"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "EQ Quality Dimension, Valid QE Defects, Valid UAT Defects",
+          "riskDescription": {
+            "context": "The EQ quality dimension dropped from 87.5% in Sprint 5 (28 August 2026) to 23.8% in UAT Support (30 October 2026), a 63.7 percentage point decline (EMS - EQ). Valid QE defects surged from 5 in Sprint 5 to 50 in UAT Support, and valid UAT defects appeared for the first time at 55, totaling 105 defects in a single period compared to 38 cumulative defects across the prior five sprints (EMS - EQ). Zero regression test cases were executed across all six sprints despite a resolved risk citing regression testing as out-of-SOW scope creep (EMS - EQ; EMS - Risk).",
+            "condition": "If the regression testing gap persists and the defect remediation workload continues without restored senior capacity, the defect backlog may grow beyond the team's throughput capacity.",
+            "consequence": "The defect backlog would delay UAT closure and production readiness, pushing the project end date beyond 18 December 2026. The absence of regression coverage increases the likelihood of defect leakage to production, risking post-deployment failures and client escalation."
+          },
+          "category": "Quality",
+          "probability": "Very likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement mandatory regression test suite covering critical workflows before each deployment to prevent defect leakage.",
+          "contingencyCorrectiveAction": "Upon detection of production defects, activate rollback to last stable release and escalate to client within 24 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "15-Nov-2026",
+          "status": "Open",
+          "reasoning": "The quality dimension collapse (87.5% to 23.8%) and 10x defect surge (5 to 50 QE defects) are already occurring in UAT Support. The absence of regression testing across all sprints and the loss of all 7 Ascenders create a high-impact scenario where defect remediation capacity is insufficient to clear the backlog before production deployment."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Number of Ascenders, Average Hours to Close PR/MR, Sprint Velocity",
+          "riskDescription": {
+            "context": "The number of Ascenders dropped from 7 in Sprints 1-5 to 0 in UAT Support (October 2026), removing 64% of the team's senior capacity (EMS - EQ; EMS - Resource). Average hours to close pull/merge requests increased from 1 hour in Sprints 1-5 to 4 hours in UAT Support, a 300% increase (EMS - EQ). Sprint velocity declined from 10.0 story points in Sprints 4-5 to 5.5 in UAT Support, a 45% drop (EMS - EQ).",
+            "condition": "If the Ascender loss is due to attrition or reassignment and no backfills are hired, the team will continue operating with reduced senior expertise and slower code review cycles.",
+            "consequence": "The reduced velocity and increased PR/MR cycle time would extend the defect remediation timeline, delaying UAT closure and production deployment. Knowledge loss from Ascender departures may lead to rework or architectural inconsistencies, further degrading quality and schedule."
+          },
+          "category": "Resource",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Secure backfill hiring for senior roles with onboarding by mid-November to restore code review capacity and velocity.",
+          "contingencyCorrectiveAction": "If backfills are unavailable by target date, reallocate senior resources from adjacent projects and extend project timeline by two weeks.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "10-Nov-2026",
+          "status": "Open",
+          "reasoning": "The Ascender loss has already materialized (7 to 0) and its effects are visible in increased PR/MR cycle time (300%) and reduced velocity (45%). The absence of documented hiring plans or backfill ETAs suggests the gap will persist, creating high impact on schedule and quality. The likelihood is Likely rather than Very likely because the root cause (attrition vs. reassignment) is unconfirmed."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Milestone Schedule, Project End Date",
+          "riskDescription": {
+            "context": "UAT Support was scheduled from 1 October 2026 to 30 October 2026 and is marked Completed, but no milestones are defined for the period from 1 November 2026 to the project end date of 18 December 2026, a 49-day gap (EMS - Milestone; EMS - Project Details). The SOW end date is 31 October 2026, one day after UAT Support completion, but the project end date extends 49 days beyond the SOW (EMS - Project Details). A resolved risk cited Sprint 1 slippage of one week due to broader scope and cloud dependencies, and a 6-week DevOps extension delayed the project during UAT Support (EMS - Risk; EMS - EQ).",
+            "condition": "If post-UAT activities such as production deployment, hypercare, or final acceptance are required but not planned, the 49-day gap may prove insufficient to complete these phases.",
+            "consequence": "The project end date of 18 December 2026 may be missed, requiring a schedule extension or partial delivery. The SOW-project end date mismatch may create contractual ambiguity regarding scope coverage and billing for the final 49 days."
+          },
+          "category": "Schedule",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Define and baseline post-UAT milestones including production deployment and hypercare with client sign-off by early November.",
+          "contingencyCorrectiveAction": "Should milestone definition delay beyond one week, escalate to delivery manager and negotiate SOW extension with client immediately.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "08-Nov-2026",
+          "status": "Open",
+          "reasoning": "The 49-day gap between UAT Support completion and project end date is unplanned, and prior schedule slippages (Sprint 1 one-week delay, 6-week DevOps extension) demonstrate a pattern of underestimated timelines. The SOW-project end date mismatch and absence of future milestones create high impact on contractual clarity and delivery predictability."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "EQ Percentage, EQ RAG",
+          "riskDescription": {
+            "context": "The EQ percentage declined from 69.6% (Amber) in Sprint 3 (31 July 2026) to 55% (Red) in UAT Support (30 October 2026), a 14.6 percentage point drop (EMS - EQ). The EQ RAG moved from Amber in Sprints 1, 3, 4, and 5 to Red in Sprint 2 and UAT Support (EMS - EQ). The overall project RAG status is not available, and the go-green plan contains only incomplete text: 'Code Fixes, ' (EMS - RAG).",
+            "condition": "If the EQ decline continues without a defined recovery plan and the overall RAG status remains unset, project health deterioration may go unescalated to governance or client stakeholders.",
+            "consequence": "The absence of formal RAG tracking and go-green actions would delay corrective interventions, allowing quality and schedule issues to compound. Client confidence may erode if project health is not transparently communicated, risking contract disputes or early termination."
+          },
+          "category": "Process",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish weekly RAG review with delivery manager and document actionable go-green plan addressing quality and velocity recovery.",
+          "contingencyCorrectiveAction": "If EQ remains Red for two consecutive weeks, escalate to governance board with revised delivery plan and resource request.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "12-Nov-2026",
+          "status": "Open",
+          "reasoning": "The EQ decline to Red (55%) is already occurring, and the absence of overall RAG status and actionable go-green plan indicates weak governance. However, the impact is Medium rather than High because the issue is process-related (lack of tracking) rather than a direct delivery failure. The likelihood is Likely because the pattern of incomplete risk management (resolved risks with non-specific mitigations) suggests governance gaps will persist."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Automated Regression Test Cases, Manual Regression Test Cases",
+          "riskDescription": {
+            "context": "Zero automated regression test cases and zero manual regression test cases were executed across all six sprints from Sprint 1 (3 July 2026) through UAT Support (30 October 2026) (EMS - EQ). A resolved risk dated 16 July 2026 stated that regression testing and extended PAT duration were added after project initiation but are not part of the original SOW, creating potential scope creep and contractual ambiguity (EMS - Risk). The risk was marked Mitigated with mitigation status Resolved, but no regression testing was subsequently executed (EMS - Risk; EMS - EQ).",
+            "condition": "If regression testing remains unexecuted through production deployment, previously working functionality may break due to code changes introduced in later sprints.",
+            "consequence": "Defects in previously validated features would surface in production, requiring emergency hotfixes and risking service disruptions. The absence of regression coverage would make root cause analysis difficult, prolonging incident resolution and damaging client trust."
+          },
+          "category": "Quality",
+          "probability": "Very likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Automate regression test suite for core workflows and execute weekly during remaining sprints to catch integration defects early.",
+          "contingencyCorrectiveAction": "Once production defects are detected, invoke emergency hotfix process and deploy backup environment within 48 hours to restore service.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "18-Nov-2026",
+          "status": "Open",
+          "reasoning": "The regression testing gap has persisted across all six sprints despite a resolved risk citing it as a mitigation need. The 55 UAT defects that appeared in UAT Support (first UAT defects in the project) suggest regression issues are already materializing. The likelihood is Very likely because the pattern is established and no corrective action is documented. The impact is High because production defects would trigger client escalation and potential SLA breaches."
+        }
+      ]
+    }
+  ]
+}
