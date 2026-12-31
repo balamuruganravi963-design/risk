@@ -1,0 +1,360 @@
+{
+  "clientName": "Vivli",
+  "projects": [
+    {
+      "projectId": "12077",
+      "projectName": "Vivli - Researcher Experience Modernization & Workflow Automation",
+      "projectStatus": "At Risk",
+      "riskPredictionDate": "",
+      "sourcesUsed": [
+        "EMS",
+        "ALT"
+      ],
+      "sourcesNotAvailable": [
+        "Project artifacts"
+      ],
+      "risks": [
+        {
+          "sNo": 1,
+          "riskId": "R - 001",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Zero regression test cases, automated or manual, were executed across all sprints (Sprint 1 through Sprint 5, July to August 2026) and UAT Support (October 2026). Regression testing remained at 0% throughout the project lifecycle. (EMS - EQ)",
+            "condition": "If regression testing is not implemented before production deployment, changes and bug fixes will not be validated against existing functionality.",
+            "consequence": "Production defect leakage may occur, with regression defects surfacing post-deployment and impacting end-user experience and system stability. The absence of regression coverage increases the likelihood of undetected defects escaping to production."
+          },
+          "category": "Testing Gap",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Implement automated regression test suite covering critical user workflows and integration points before production deployment.",
+          "contingencyCorrectiveAction": "Upon detection of production regression defects, activate emergency rollback to pre-deployment state and escalate to project board within 24 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "20-11-2026",
+          "status": "Open",
+          "reasoning": "Regression testing has been absent for the entire project duration (July to October 2026), and no mitigation plan exists to implement it before production. The defect surge in UAT Support (105 defects, including 25 Critical/High severity) demonstrates the impact of insufficient testing coverage. Without regression testing, the risk of production defect leakage is high and likely."
+        },
+        {
+          "sNo": 2,
+          "riskId": "R - 002",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Engineering Quotient (EQ) dropped from a peak of 69.6% (Amber) in Sprint 3 (July 2026) to 55% (Red) in UAT Support (October 2026), falling 5 percentage points below the baseline of 60% and entering the Red zone. (EMS - EQ)",
+            "condition": "If EQ does not recover above the 60% baseline and underlying quality, velocity, and automation issues persist, overall project health will continue to deteriorate.",
+            "consequence": "Sustained EQ deterioration may lead to further delivery slowdowns, increased defect rates, and heightened risk of missing project milestones and SOW commitments. Governance scrutiny and resource reallocation may be required."
+          },
+          "category": "Delivery Health Deterioration",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Establish weekly EQ review meetings with quality, velocity, and automation metrics to identify improvement actions and track recovery progress.",
+          "contingencyCorrectiveAction": "If EQ remains below 60% for two consecutive weeks, escalate to delivery leadership and deploy additional quality engineering resources.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "10-11-2026",
+          "status": "Open",
+          "reasoning": "EQ has been declining over three months (July to October 2026), driven by quality collapse (87.5% to 23.8%), velocity halving (10-11.1 to 5.5), and DevOps instability. The Go-Green Plan lacks detail and ETAs, reducing confidence in recovery. The trend is likely to continue without a detailed, time-bound recovery plan."
+        },
+        {
+          "sNo": 3,
+          "riskId": "R - 003",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Quality score collapsed from 87.5% in Sprint 5 (August 2026) to 23.8% in UAT Support (October 2026), a 73% decline. The quality score is now 46.2 percentage points below the implicit Amber threshold of 70% and has breached the critical threshold of 50%. (EMS - EQ)",
+            "condition": "If quality does not recover above 70% before production deployment, the application will enter production with systemic quality deficiencies.",
+            "consequence": "Production defect leakage may occur, leading to post-deployment failures, customer escalations, and potential service disruptions. The low quality score increases the likelihood of high-severity defects escaping to production."
+          },
+          "category": "Quality Collapse",
+          "probability": "Very likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Conduct comprehensive quality audit covering code review, unit test coverage, and functional test effectiveness to identify and remediate quality gaps.",
+          "contingencyCorrectiveAction": "Once quality score falls below 50% for two consecutive reporting periods, halt production deployment and initiate emergency quality recovery sprint.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "17-11-2026",
+          "status": "Open",
+          "reasoning": "Quality has collapsed to a critically low level (23.8%, well below the 50% critical threshold) and has not recovered as of October 2026. The defect surge (105 defects in UAT, including 25 Critical/High severity) and absence of regression testing indicate systemic quality gaps. Without a detailed quality recovery plan with ETAs, production defect leakage is very likely."
+        },
+        {
+          "sNo": 4,
+          "riskId": "R - 004",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Defects surged from 5 in Sprint 5 (August 2026) to 105 in UAT Support (October 2026), a 2000% increase. The 105 defects include 50 QE defects and 55 UAT defects, with 25 defects (23.8%) classified as Critical or High severity. (EMS - EQ)",
+            "condition": "If the remaining 5% of defects (approximately 5-6 defects) are not closed by October 30, 2026, UAT sign-off will be delayed.",
+            "consequence": "UAT sign-off delay may cause the project to exceed the SOW end date of October 31, 2026, requiring a SOW extension and potentially impacting contractual commitments under the Fixed Bid contract. Customer satisfaction and relationship may be further strained."
+          },
+          "category": "Defect Leakage",
+          "probability": "Likely",
+          "impact": "High",
+          "rag": "Red",
+          "mitigationPreventiveAction": "Prioritize closure of remaining Critical and High severity defects through daily triage meetings and dedicated defect resolution team.",
+          "contingencyCorrectiveAction": "If defect closure extends beyond October 30, escalate to client for SOW extension approval and deploy backup testing resources within 48 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "30-10-2026",
+          "status": "In Progress",
+          "reasoning": "The defect surge is already realized (105 defects in UAT Support), and 95% have been fixed and signed off by the client as of October 23, 2026. However, the remaining 5% (5-6 defects) have an ETA of October 30, with no specific closure date or owner. Any delay beyond October 30 would delay UAT sign-off, which is already overdue per ALT. The likelihood is high given the tight timeline (7 days from October 23 to October 30)."
+        },
+        {
+          "sNo": 5,
+          "riskId": "R - 005",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "Velocity halved from an average of 10-11.1 story points per sprint (Sprints 2-5, July to August 2026) to 5.5 story points in UAT Support (October 2026), a 50% decline. Productivity remained at 100% across all periods, indicating capacity was fully utilized but consumed by defect rework rather than feature delivery. (EMS - EQ)",
+            "condition": "If velocity does not recover to the 9-11 story point range in subsequent phases, delivery throughput will remain low.",
+            "consequence": "Delivery slowdown may persist, reducing the rate of feature completion and increasing the risk of missing future milestones or project commitments. The project's ability to deliver planned scope within the remaining timeline may be compromised."
+          },
+          "category": "Velocity Decline",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Implement sprint retrospectives focusing on defect root cause analysis and process improvements to restore velocity to baseline levels.",
+          "contingencyCorrectiveAction": "Should velocity remain below 7 story points for two consecutive sprints, reallocate resources from non-critical activities and communicate revised delivery timeline.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "10-11-2026",
+          "status": "Open",
+          "reasoning": "Velocity collapsed in UAT Support due to defect rework (105 defects), but 95% of defects have been fixed as of October 23, 2026. If the remaining 5% are closed by October 30 and no new defects emerge, velocity may recover. However, no velocity recovery plan or ETA is provided, and the absence of regression testing increases the risk of new defects. The likelihood is possible, contingent on defect closure and stabilization."
+        },
+        {
+          "sNo": 6,
+          "riskId": "R - 006",
+          "subjectArea": "Technical and Integration",
+          "riskDescription": {
+            "context": "DevOps process automation regressed from 75% in Sprints 1-3 (July 2026) to 25% in Sprints 4-5 (August 2026), and DevOps maturity lost Continuous Integration and Continuous Testing capabilities during this period. DevOps automation recovered to 100% in UAT Support (October 2026), and a new DevOps resource was added to resolve Azure Portal setup issues. (EMS - EQ; ALT - Project Detail)",
+            "condition": "If ongoing DevOps support from the circle and AI circle is insufficient or withdrawn, DevOps instability may recur.",
+            "consequence": "DevOps instability recurrence could disrupt testing readiness, delay deployments, and impact production release timelines. The project may experience environment downtime, pipeline failures, or deployment delays similar to the 6-week delay observed in UAT Support."
+          },
+          "category": "DevOps Instability",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Maintain continuous DevOps support from circle and AI circle with weekly pipeline health checks and automation monitoring through SOW end.",
+          "contingencyCorrectiveAction": "When pipeline failures or environment downtime exceed 4 hours, activate backup DevOps resource and escalate to infrastructure team for immediate resolution.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "31-10-2026",
+          "status": "In Progress",
+          "reasoning": "DevOps instability occurred in Sprints 4-5 (August 2026) and contributed to the 6-week delay in UAT Support. The issue has been mitigated with a new resource and ongoing circle support as of October 2026. However, the recurrence of instability mid-project (Sprints 4-5) indicates fragility. The likelihood of recurrence is possible, but the impact is medium given the mitigation in place."
+        },
+        {
+          "sNo": 7,
+          "riskId": "R - 007",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "A 33-day gap exists between the scheduled end of Sprint 5 (August 28, 2026) and the scheduled start of UAT Support (October 1, 2026). This gap is unexplained in milestone data and does not correspond to any recorded milestone or activity. (EMS - Milestone)",
+            "condition": "If similar unexplained schedule gaps recur in future phases, the project's remaining schedule buffer will erode.",
+            "consequence": "Schedule buffer erosion may reduce the project's ability to absorb delays or overruns, increasing the risk of missing the project end date of December 18, 2026, or requiring schedule extensions. The project's timeline predictability and planning accuracy may be compromised."
+          },
+          "category": "Schedule Gap",
+          "probability": "Unlikely",
+          "impact": "Low",
+          "rag": "Green",
+          "mitigationPreventiveAction": "Document all milestone gaps in weekly status reports with clear rationale and monitor schedule buffer consumption through project end.",
+          "contingencyCorrectiveAction": "If unexplained schedule gaps exceed 10 days in any future phase, conduct schedule review and communicate revised milestone dates to stakeholders.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "01-12-2026",
+          "status": "Open",
+          "reasoning": "The 33-day gap has already occurred (August 28 to October 1, 2026) and may have been used for integration, environment setup, or the 6-week DevOps delay cited in UAT Support. No evidence suggests similar gaps will recur, as UAT Support is the final recorded milestone before the SOW end (October 31, 2026). The likelihood of recurrence is unlikely, and the impact is low given the project is nearing completion."
+        },
+        {
+          "sNo": 8,
+          "riskId": "R - 008",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "The project's risk score dropped from 70 (A1 - Amber High) on October 2, 2026, to 50 (R2 - Red) on October 16, 2026, a 20-point decline in 14 days. The risk score is now in the Red zone, indicating high risk with significant deviation in scope, budget, or critical resource gaps. (ALT - Risk Score Trend)",
+            "condition": "If underlying issues driving the risk score decline (quality collapse, defect surge, velocity halving) are not resolved, the risk score may deteriorate further.",
+            "consequence": "Further risk escalation could trigger increased governance scrutiny, executive intervention, or resource reallocation. The project may be classified as Deep Red (R1, score <40), requiring C-suite involvement and formal recovery planning."
+          },
+          "category": "Risk Escalation",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Conduct bi-weekly risk score reviews with delivery leadership to track quality, defect, and velocity recovery and prevent further escalation.",
+          "contingencyCorrectiveAction": "Should risk score drop below 40, escalate to C-suite and initiate formal recovery plan with external quality assurance audit.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "10-11-2026",
+          "status": "Open",
+          "reasoning": "The risk score has already dropped to Red (50) as of October 16, 2026, driven by quality collapse, defect surge, and UAT sign-off delays. However, 95% of defects have been fixed as of October 23, 2026, and DevOps issues have been mitigated. If the remaining 5% of defects are closed by October 30 and UAT sign-off is achieved, the risk score may stabilize or improve. The likelihood of further escalation is possible, contingent on defect closure and UAT sign-off."
+        },
+        {
+          "sNo": 9,
+          "riskId": "R - 009",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "The number of ascenders (experienced team members) dropped from 7 in Sprints 2-5 (July to August 2026) to 4.16 (revised) in UAT Support (October 2026), a 41% decline. The team size remained stable at 11 members across all periods. (EMS - EQ)",
+            "condition": "If ascender attrition continues or additional experienced resources are not onboarded, senior capacity during critical phases will remain reduced.",
+            "consequence": "Reduced senior capacity may slow defect resolution, delay UAT sign-off, and impact the project's ability to address complex technical issues or production readiness activities. Velocity and quality recovery may be hindered by the loss of experienced contributors."
+          },
+          "category": "Key-person Dependency",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Engage with remaining ascenders to explore retention options and onboard additional experienced resources to restore senior capacity by early November.",
+          "contingencyCorrectiveAction": "If ascender count drops below 4, deploy backup senior engineers from the circle and conduct knowledge transfer sessions within one week.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "05-11-2026",
+          "status": "In Progress",
+          "reasoning": "The ascender drop occurred in UAT Support (October 2026), suggesting attrition or reassignment during a critical phase. Additional team support has been requested until sign-off (ETA End of Oct / Early Nov 2026), which may mitigate the impact. However, no specific onboarding plan or ETA for additional ascenders is provided. The likelihood is possible, and the impact is medium given the ongoing support request."
+        },
+        {
+          "sNo": 10,
+          "riskId": "R - 010",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Approximately 5% of defects (5-6 defects out of 105 total) remain open as of October 23, 2026. These defects are expected to close by October 30, 2026, but no specific closure date or owner is provided. (ALT - Executive Dashboard)",
+            "condition": "If the remaining 5% of defects are not closed by October 30, 2026, UAT sign-off will be delayed.",
+            "consequence": "UAT sign-off delay will cause the project to exceed the SOW end date of October 31, 2026, requiring a SOW extension and potentially impacting contractual commitments under the Fixed Bid contract. Customer satisfaction may be further strained, and the project may incur additional costs or margin erosion."
+          },
+          "category": "Defect Closure Delay",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Assign dedicated owners to each remaining defect and conduct daily defect closure tracking meetings to ensure October 30 target is met.",
+          "contingencyCorrectiveAction": "If any Critical or High severity defect remains open on October 30, escalate to client for sign-off waiver and deploy emergency fix within 48 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "30-10-2026",
+          "status": "In Progress",
+          "reasoning": "The remaining 5% of defects have an ETA of October 30, 2026, which is 7 days from October 23, 2026. Bug fixes and testing are planned for the week of October 26, 2026, providing a 4-day window for closure. However, no specific defect closure date or owner is provided, and the ETA is tight (1 day before SOW end). The likelihood is possible, and the impact is high given the SOW end date proximity."
+        },
+        {
+          "sNo": 11,
+          "riskId": "R - 011",
+          "subjectArea": "Schedule and Delivery",
+          "riskDescription": {
+            "context": "UAT sign-off is overdue if the remaining 5% of defects are not closed by October 30, 2026. The SOW ends on October 31, 2026, one day after the UAT Support scheduled end date of October 30, 2026. (ALT - Executive Dashboard; EMS - Project Details)",
+            "condition": "If UAT sign-off is not achieved by October 31, 2026, the project will exceed the SOW timeline.",
+            "consequence": "SOW overrun will require a SOW extension, potentially impacting contractual commitments under the Fixed Bid contract. The project may incur additional costs, margin erosion, or customer dissatisfaction. The client relationship may be further strained following the earlier escalation of ongoing delays and impacted release planning."
+          },
+          "category": "Milestone Slippage",
+          "probability": "Possible",
+          "impact": "High",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Coordinate UAT sign-off meeting with client for October 31 contingent on defect closure by October 30 to meet SOW end date.",
+          "contingencyCorrectiveAction": "Should UAT sign-off extend beyond October 31, initiate SOW extension request and communicate revised timeline to client within 24 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "31-10-2026",
+          "status": "In Progress",
+          "reasoning": "UAT sign-off depends on the closure of the remaining 5% of defects by October 30, 2026. The ETA for defect closure is October 30, leaving zero buffer before the SOW end date of October 31. Any delay in defect closure beyond October 30 would cause SOW overrun. The likelihood is possible, and the impact is high given the Fixed Bid contract and tight timeline."
+        },
+        {
+          "sNo": 12,
+          "riskId": "R - 012",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Bug fixes and testing for both streams (Stream 1 – Form Check and Stream 2 – Agentic Chat) are planned to continue, with a target completion of the week of October 26, 2026. No specific completion date or owner is provided. (ALT - Executive Dashboard; ALT - Project Detail)",
+            "condition": "If bug fixes and testing are not completed by the end of the week of October 26, 2026, the remaining 5% of defects will not be closed by the October 30 ETA.",
+            "consequence": "Defect closure delay may push UAT sign-off beyond October 31, 2026, causing SOW overrun and requiring a SOW extension. The project may incur additional costs, margin erosion, or customer dissatisfaction under the Fixed Bid contract."
+          },
+          "category": "Defect Closure Delay",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Assign specific owners to Stream 1 and Stream 2 bug fixes and conduct daily progress reviews to ensure completion by October 28.",
+          "contingencyCorrectiveAction": "If bug fixes extend beyond October 28, reallocate additional testing resources and communicate revised defect closure date to client.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "28-10-2026",
+          "status": "In Progress",
+          "reasoning": "Bug fixes and testing are planned for the week of October 26, 2026, providing a 4-day window before the October 30 defect closure ETA. However, no specific completion date or owner is provided, and the timeline is tight. The likelihood is possible, and the impact is medium given the dependency on defect closure for UAT sign-off."
+        },
+        {
+          "sNo": 13,
+          "riskId": "R - 013",
+          "subjectArea": "Resource and People",
+          "riskDescription": {
+            "context": "The team has requested additional support and coverage until UAT sign-off is received. The ETA for this support is stated as 'End of Oct / Early Nov 2026,' a vague range with no specific date. (ALT - Executive Dashboard; ALT - Project Detail)",
+            "condition": "If additional support is not provided by the end of October 2026, the team may lack sufficient capacity to close the remaining 5% of defects and achieve UAT sign-off by October 31, 2026.",
+            "consequence": "Insufficient support may delay defect closure and UAT sign-off, causing SOW overrun and requiring a SOW extension. The project may incur additional costs, margin erosion, or customer dissatisfaction under the Fixed Bid contract."
+          },
+          "category": "Resource Gap",
+          "probability": "Unlikely",
+          "impact": "Medium",
+          "rag": "Green",
+          "mitigationPreventiveAction": "Confirm availability of additional support resources by October 28 and allocate to defect closure and testing activities through UAT sign-off.",
+          "contingencyCorrectiveAction": "If additional support is unavailable by October 31, extend existing team hours and communicate resource constraint to client.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "31-10-2026",
+          "status": "In Progress",
+          "reasoning": "Additional support has been requested, and ongoing DevOps support from the circle and AI circle is already in place as of October 23, 2026. The vague ETA ('End of Oct / Early Nov') suggests support is expected to be available by the SOW end date. The likelihood of insufficient support is unlikely, and the impact is medium given the existing mitigation."
+        },
+        {
+          "sNo": 14,
+          "riskId": "R - 014",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Stream 1 (Form Check) has 95% of fixes complete as of October 23, 2026, with 5% remaining. Vivli QA Testing is in progress using automated scripts. (ALT - Project Detail)",
+            "condition": "If the remaining 5% of Stream 1 fixes are not completed by October 30, 2026, UAT sign-off for Stream 1 will be delayed.",
+            "consequence": "Stream 1 UAT sign-off delay may delay overall UAT sign-off, causing the project to exceed the SOW end date of October 31, 2026. The project may require a SOW extension and incur additional costs or margin erosion under the Fixed Bid contract."
+          },
+          "category": "Defect Closure Delay",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Prioritize remaining Stream 1 fixes through dedicated team allocation and automated testing to ensure completion by October 30.",
+          "contingencyCorrectiveAction": "If Stream 1 fixes extend beyond October 30, request client approval for conditional sign-off and deploy emergency fix within 48 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "30-10-2026",
+          "status": "In Progress",
+          "reasoning": "Stream 1 has 95% of fixes complete, with 5% remaining as of October 23, 2026. The remaining fixes are part of the overall 5% defect closure target (ETA October 30). The likelihood is possible, and the impact is medium given the dependency on Stream 1 completion for overall UAT sign-off."
+        },
+        {
+          "sNo": 15,
+          "riskId": "R - 015",
+          "subjectArea": "Quality",
+          "riskDescription": {
+            "context": "Stream 2 (Agentic Chat) has 11 bugs remaining as of October 23, 2026. Bug fixes are in progress, and testing is ongoing. (ALT - Project Detail)",
+            "condition": "If the 11 remaining bugs in Stream 2 are not closed by October 30, 2026, UAT sign-off for Stream 2 will be delayed.",
+            "consequence": "Stream 2 UAT sign-off delay may delay overall UAT sign-off, causing the project to exceed the SOW end date of October 31, 2026. The project may require a SOW extension and incur additional costs or margin erosion under the Fixed Bid contract."
+          },
+          "category": "Defect Closure Delay",
+          "probability": "Possible",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Assign dedicated owners to each of the 11 Stream 2 bugs and conduct daily triage meetings to ensure closure by October 30.",
+          "contingencyCorrectiveAction": "If any Stream 2 bug remains open on October 30, request client approval for conditional sign-off and deploy emergency fix within 48 hours.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "30-10-2026",
+          "status": "In Progress",
+          "reasoning": "Stream 2 has 11 bugs remaining as of October 23, 2026, which are part of the overall 5% defect closure target (ETA October 30). The likelihood is possible, and the impact is medium given the dependency on Stream 2 completion for overall UAT sign-off."
+        },
+        {
+          "sNo": 16,
+          "riskId": "R - 016",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "EMS marks the UAT Support milestone (October 1-30, 2026) as 'Completed,' but ALT notes that UAT sign-off is overdue if the remaining 5% of defects are not closed by October 30, 2026. This creates a conflict between milestone status and UAT sign-off readiness. (EMS - Milestone; ALT - Executive Dashboard)",
+            "condition": "If the milestone status conflict is not resolved and UAT sign-off is not achieved by October 31, 2026, governance reporting and project status tracking will be misaligned.",
+            "consequence": "Misaligned status reporting may obscure the true project health and delay escalation or intervention. Stakeholders may have inaccurate visibility into UAT sign-off readiness and SOW overrun risk, potentially impacting decision-making and governance oversight."
+          },
+          "category": "Status Reporting Conflict",
+          "probability": "Unlikely",
+          "impact": "Low",
+          "rag": "Green",
+          "mitigationPreventiveAction": "Align milestone status reporting between EMS and ALT by clarifying that UAT Support completion refers to scheduled period end, not UAT sign-off.",
+          "contingencyCorrectiveAction": "If status conflict persists beyond October 31, issue corrected status report and communicate UAT sign-off status to all stakeholders.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "31-10-2026",
+          "status": "Open",
+          "reasoning": "The conflict is a reporting discrepancy: EMS 'Completed' status refers to the scheduled period end (October 30), while ALT clarifies that UAT sign-off is pending defect closure. The conflict does not directly impact delivery but may cause confusion in governance reporting. The likelihood is unlikely, and the impact is low given the clarification in ALT."
+        },
+        {
+          "sNo": 17,
+          "riskId": "R - 017",
+          "subjectArea": "Governance and Compliance",
+          "riskDescription": {
+            "context": "The Go-Green Plan in EMS states 'Code Fixes' with no further detail, ownership, or ETA. No specific actions, quality recovery targets, or timelines are provided to address the quality collapse (23.8%), defect surge (105 defects), or velocity halving (5.5). (EMS - RAG)",
+            "condition": "If the Go-Green Plan is not expanded with specific actions, owners, ETAs, and quality recovery targets, the project will lack a clear roadmap to return to Green status.",
+            "consequence": "The absence of a detailed recovery plan may prevent the project from recovering quality, velocity, and EQ to acceptable levels. Stakeholders may lack confidence in the project's ability to stabilize, and governance oversight may be insufficient to drive recovery. The project may remain in Red status beyond the SOW end date."
+          },
+          "category": "Weak Recovery Plan",
+          "probability": "Likely",
+          "impact": "Medium",
+          "rag": "Amber",
+          "mitigationPreventiveAction": "Expand Go-Green Plan with specific quality recovery actions, assigned owners, and ETAs for defect closure, regression testing, and velocity improvement.",
+          "contingencyCorrectiveAction": "If Go-Green Plan is not finalized by November 5, escalate to delivery leadership and engage external quality consultant for recovery roadmap.",
+          "owner": "Mona Mohan (EM)",
+          "targetDate": "05-11-2026",
+          "status": "Open",
+          "reasoning": "The Go-Green Plan lacks detail, ownership, and ETAs, and does not address the root causes of the quality collapse, defect surge, or velocity halving. ALT next steps provide some actions (bug fixes, testing, additional support) but lack specific ETAs and owners. Without a detailed, time-bound recovery plan, the likelihood of sustained Red status is high. The impact is medium given the project is nearing SOW end (October 31, 2026)."
+        }
+      ]
+    }
+  ]
+}
